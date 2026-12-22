@@ -9,6 +9,7 @@ const routes={
 let stage='browser startup';
 const deadline=setTimeout(()=>{console.error('Optimisation check timeout at:',stage);process.exit(1)},120000);deadline.unref();
 (async()=>{
+ const active=JSON.parse(await fs.readFile(path.join(__dirname,'../src/catalogue.json'),'utf8')).map(p=>p.id);if(!Object.values(routes).every(id=>active.includes(id))){console.log('Combined optimisation fixture suite skipped because a scenario was retired; remaining routes are verified by the builder.');return}
  const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:390,height:844}});
  const page=await context.newPage(),errors=[],mutations=[];

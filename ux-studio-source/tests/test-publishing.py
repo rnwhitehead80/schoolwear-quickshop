@@ -30,12 +30,37 @@ class Publishing(unittest.TestCase):
     def test_stale_request_rejected(self):
         with self.assertRaises(ValueError):parse(event([],CURRENT['revision']-1))
     def test_invalid_duplicate_and_private_ids_rejected(self):
-        for ids in [['../admin'],['sierra-audit'],['product-load-test'],[next(iter(KNOWN))]*2,[True],{}]:
+        for ids in [['../admin'],['sierra-audit'],['product-load-test'],[next(iter(KNOWN),'unknown')]*2,[True],{}]:
             with self.subTest(ids=ids),self.assertRaises(ValueError):parse(event(ids))
     def test_malformed_or_extra_payload_rejected(self):
         for body in ['not JSON','<!-- ux-gallery-request-v1 -->\n```json\n{}\n```',event()['issue']['body']*2]:
             e=event();e['issue']['body']=body
             with self.subTest(body=body[:20]),self.assertRaises((ValueError,TypeError)):parse(e)
+    @unittest.skipUnless(KNOWN,'No active prototypes to retire')
+    def test_retirement_requires_current_archive_then_removes_source_and_route(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)/'source';shutil.copytree(ROOT,root)
+            (root/'data/archive-manifest.json').unlink(missing_ok=True)
+            options=json.loads((root/'src/catalogue.json').read_text());chosen=next((p for p in options if p['id']=='guide-bras'),options[0])
+            with self.assertRaises(ValueError):settings.retire_prototypes(root,[chosen['id']])
+            self.assertIn(chosen['id'],{p['id'] for p in json.loads((root/'src/catalogue.json').read_text())})
+            spec=importlib.util.spec_from_file_location('archives',root/'scripts/prototype-archives.py');archive=importlib.util.module_from_spec(spec);spec.loader.exec_module(archive)
+            receipts={p['id']:{'savedInChatGPT':True,'fingerprint':archive.fingerprint(root,p),'archiveSha256':'a'*64} for p in options}
+            (root/'data/archive-manifest.json').write_text(json.dumps({'prototypes':receipts}))
+            # A modified source cannot be retired against the old archive.
+            asset=root/'assets/size-guide-tray.js';old=asset.read_text();asset.write_text(old+'\n// changed')
+            with self.assertRaises(ValueError):settings.retire_prototypes(root,[chosen['id']])
+            asset.write_text(old);settings.retire_prototypes(root,[chosen['id']])
+            remaining=json.loads((root/'src/catalogue.json').read_text());self.assertNotIn(chosen['id'],{p['id'] for p in remaining})
+            for p in remaining:self.assertTrue(archive.verified(root,p),'Unchanged archive must remain valid: '+p['id'])
+            config=json.loads((root/'data/gallery-settings.json').read_text());config['visible']=[id for id in config['visible'] if id!=chosen['id']];(root/'data/gallery-settings.json').write_text(json.dumps(config))
+            subprocess.run([sys.executable,str(root/'scripts/build-pages.py'),'--output','../site','--base-path','schoolwear-quickshop/ux-studio'],check=True,stdout=subprocess.DEVNULL)
+            self.assertFalse((Path(td)/'site'/chosen['path'].strip('/')/'index.html').exists())
+            if chosen['id']=='guide-bras':self.assertFalse((root/'assets/guide-606139.jpg').exists())
+            self.assertEqual(json.loads((Path(td)/'site/data/retired-prototypes.json').read_text())['items'][0]['id'],chosen['id'])
+
+    @unittest.skipUnless(KNOWN,'No active prototypes to select')
     def test_gallery_visibility_preserves_all_direct_share_links(self):
         # Use the real builder with a temporary copy of public sources, never production files.
         import shutil
@@ -43,14 +68,14 @@ class Publishing(unittest.TestCase):
             r=Path(td)/'source';r.mkdir()
             for name in ['src','data','scripts','assets']:shutil.copytree(ROOT/name,r/name)
             config=json.loads((r/'data/gallery-settings.json').read_text())
-            chosen=next(p for p in json.loads((r/'src/catalogue.json').read_text()) if p['path'].startswith('/demo/'))
+            chosen=json.loads((r/'src/catalogue.json').read_text())[0]
             for visible in [[chosen['id']],[],CURRENT['visible']]:
                 config['visible']=visible;(r/'data/gallery-settings.json').write_text(json.dumps(config))
                 subprocess.run([sys.executable,str(r/'scripts/build-pages.py'),'--output','../site','--base-path','schoolwear-quickshop/ux-studio'],check=True,stdout=subprocess.DEVNULL)
                 site=Path(td)/'site';d=json.loads((site/'data/catalogue.json').read_text())
                 self.assertEqual([p['id'] for p in d['items']],visible)
                 self.assertTrue((site/'admin/index.html').exists())
-                self.assertTrue((site/'demo'/chosen['id']).exists())
+                self.assertTrue((site/chosen['path'].strip('/')).exists())
                 for row in json.loads((site/'data/admin-catalogue.json').read_text())['items']:
                     target=site/row['path'].removeprefix('/schoolwear-quickshop/ux-studio/').strip('/')
                     self.assertTrue(target.exists(),row['id'])

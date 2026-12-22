@@ -65,6 +65,7 @@
   },
   "items": [
     {
+      "archiveReady": true,
       "id": "homeware-discovery-lab",
       "title": "Homeware discovery lab",
       "bucket": "Social landing & PDP",
@@ -72,6 +73,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/homeware-discovery-lab/"
     },
     {
+      "archiveReady": true,
       "id": "schoolwear-quickshop",
       "title": "Schoolwear Quickshop",
       "bucket": "Guided shopping",
@@ -79,6 +81,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/schoolwear-quickshop/"
     },
     {
+      "archiveReady": true,
       "id": "shopping-memory",
       "title": "Shopping memory",
       "bucket": "Personalisation",
@@ -86,6 +89,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/shopping-memory/"
     },
     {
+      "archiveReady": true,
       "id": "size-and-fit-platform",
       "title": "Size and fit platform",
       "bucket": "Fit & style",
@@ -93,6 +97,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/size-and-fit-platform/"
     },
     {
+      "archiveReady": true,
       "id": "social-context",
       "title": "Stay with the room",
       "bucket": "Innovation",
@@ -100,6 +105,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/social-context"
     },
     {
+      "archiveReady": true,
       "id": "style-room",
       "title": "Style My Room",
       "bucket": "Home inspiration",
@@ -107,6 +113,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/style-room"
     },
     {
+      "archiveReady": true,
       "id": "visual-search-2-0",
       "title": "Visual Search 2.0",
       "bucket": "Innovation",
@@ -114,6 +121,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/visual-search-2-0/"
     },
     {
+      "archiveReady": true,
       "id": "app-shortlist",
       "title": "A room shortlist that travels",
       "bucket": "Innovation",
@@ -121,6 +129,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/app-shortlist"
     },
     {
+      "archiveReady": true,
       "id": "after-checkout",
       "title": "After checkout",
       "bucket": "My Account & service",
@@ -128,6 +137,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/after-checkout/"
     },
     {
+      "archiveReady": true,
       "id": "apple-pay-express-bridge",
       "title": "Apple Pay express bridge",
       "bucket": "Login & checkout",
@@ -135,13 +145,15 @@
       "path": "/schoolwear-quickshop/ux-studio/p/apple-pay-express-bridge/"
     },
     {
+      "archiveReady": true,
       "id": "guide-bedding",
-      "title": "Bedding · Size, fit & style",
+      "title": "Bedding · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-      "path": "/schoolwear-quickshop/ux-studio/demo/guide-bedding"
+      "description": "Open a contextual Size Guide from the bedding PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-bedding/"
     },
     {
+      "archiveReady": true,
       "id": "build-family-profiles",
       "title": "Build family profiles",
       "bucket": "Personalisation",
@@ -149,6 +161,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/build-family-profiles/"
     },
     {
+      "archiveReady": true,
       "id": "checkout-confidence",
       "title": "Check the room before checkout",
       "bucket": "Innovation",
@@ -156,6 +169,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/checkout-confidence"
     },
     {
+      "archiveReady": true,
       "id": "checkout-experience-lab",
       "title": "Checkout experience lab",
       "bucket": "Login & checkout",
@@ -163,6 +177,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/checkout-experience-lab/"
     },
     {
+      "archiveReady": true,
       "id": "colour-refinement",
       "title": "Colour refinement",
       "bucket": "Navigation & discovery",
@@ -170,6 +185,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/colour-refinement/"
     },
     {
+      "archiveReady": true,
       "id": "commerce-vision",
       "title": "Commerce vision",
       "bucket": "Innovation",
@@ -177,6 +193,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/commerce-vision/"
     },
     {
+      "archiveReady": true,
       "id": "complete-the-look",
       "title": "Complete the look",
       "bucket": "Innovation",
@@ -184,6 +201,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/complete-the-look/"
     },
     {
+      "archiveReady": true,
       "id": "cross-brand-journeys",
       "title": "Cross-brand journeys",
       "bucket": "Personalisation",
@@ -191,13 +209,15 @@
       "path": "/schoolwear-quickshop/ux-studio/p/cross-brand-journeys/"
     },
     {
+      "archiveReady": true,
       "id": "guide-curtains",
-      "title": "Curtains · Size, fit & style",
+      "title": "Curtains · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-      "path": "/schoolwear-quickshop/ux-studio/demo/guide-curtains"
+      "description": "Open a contextual Size Guide from the curtains PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-curtains/"
     },
     {
+      "archiveReady": true,
       "id": "curtains",
       "title": "Curtains, Step by Step",
       "bucket": "Home inspiration",
@@ -205,6 +225,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/curtains"
     },
     {
+      "archiveReady": true,
       "id": "customer-checkout-journey",
       "title": "Customer checkout journey",
       "bucket": "Login & checkout",
@@ -212,6 +233,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/customer-checkout-journey/"
     },
     {
+      "archiveReady": true,
       "id": "visual-search",
       "title": "Find It From a Photo",
       "bucket": "Home inspiration",
@@ -219,6 +241,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/visual-search"
     },
     {
+      "archiveReady": true,
       "id": "find-sofa",
       "title": "Find My Sofa",
       "bucket": "Home inspiration",
@@ -226,6 +249,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/find-sofa"
     },
     {
+      "archiveReady": true,
       "id": "gift-finder",
       "title": "Gift finder",
       "bucket": "Guided shopping",
@@ -233,6 +257,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/gift-finder/"
     },
     {
+      "archiveReady": true,
       "id": "home-design-consultancy",
       "title": "Home design consultancy",
       "bucket": "Home inspiration",
@@ -240,6 +265,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/home-design-consultancy/"
     },
     {
+      "archiveReady": true,
       "id": "homeware-pdp-lab",
       "title": "Homeware PDP lab",
       "bucket": "Social landing & PDP",
@@ -247,6 +273,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/homeware-pdp-lab/"
     },
     {
+      "archiveReady": true,
       "id": "inspire-me",
       "title": "Inspire Me",
       "bucket": "Home inspiration",
@@ -254,6 +281,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/inspire-me"
     },
     {
+      "archiveReady": true,
       "id": "intelligent-exchanges",
       "title": "Intelligent exchanges",
       "bucket": "My Account & service",
@@ -261,6 +289,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/intelligent-exchanges/"
     },
     {
+      "archiveReady": true,
       "id": "intuitive-login-optimisations",
       "title": "Intuitive login optimisations",
       "bucket": "Login & checkout",
@@ -268,6 +297,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/intuitive-login-optimisations/"
     },
     {
+      "archiveReady": true,
       "id": "lightweight-checkout",
       "title": "Lightweight checkout",
       "bucket": "Login & checkout",
@@ -275,6 +305,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/lightweight-checkout/"
     },
     {
+      "archiveReady": true,
       "id": "lingerie-expert",
       "title": "Lingerie expert",
       "bucket": "Guided shopping",
@@ -282,6 +313,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/lingerie-expert/"
     },
     {
+      "archiveReady": true,
       "id": "men-s-navigation",
       "title": "Men’s navigation",
       "bucket": "Navigation & discovery",
@@ -289,6 +321,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/men-s-navigation/"
     },
     {
+      "archiveReady": true,
       "id": "mobile-vision",
       "title": "Mobile commerce vision",
       "bucket": "App & omnichannel",
@@ -296,6 +329,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/mobile-vision/"
     },
     {
+      "archiveReady": true,
       "id": "new-baby-expert",
       "title": "New baby expert",
       "bucket": "Guided shopping",
@@ -303,6 +337,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/new-baby-expert/"
     },
     {
+      "archiveReady": true,
       "id": "order-amendments",
       "title": "Order amendments",
       "bucket": "My Account & service",
@@ -310,6 +345,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/order-amendments/"
     },
     {
+      "archiveReady": true,
       "id": "otp-checkout",
       "title": "OTP checkout",
       "bucket": "Login & checkout",
@@ -317,6 +353,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/otp-checkout/"
     },
     {
+      "archiveReady": true,
       "id": "progressive-checkout",
       "title": "Progressive checkout",
       "bucket": "Login & checkout",
@@ -324,6 +361,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/progressive-checkout/"
     },
     {
+      "archiveReady": true,
       "id": "shopping-preferences",
       "title": "Shopping preferences",
       "bucket": "Personalisation",
@@ -331,6 +369,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/shopping-preferences/"
     },
     {
+      "archiveReady": true,
       "id": "social-landing-pdp-lab",
       "title": "Social landing PDP lab",
       "bucket": "Social landing & PDP",
@@ -338,6 +377,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/social-landing-pdp-lab/"
     },
     {
+      "archiveReady": true,
       "id": "sofa-builder",
       "title": "Sofa configuration lab",
       "bucket": "Home inspiration",
@@ -345,13 +385,15 @@
       "path": "/schoolwear-quickshop/ux-studio/p/sofa-builder/"
     },
     {
+      "archiveReady": true,
       "id": "guide-sofas",
-      "title": "Sofas · Size, fit & style",
+      "title": "Sofas · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-      "path": "/schoolwear-quickshop/ux-studio/demo/guide-sofas"
+      "description": "Open a contextual Size Guide from the sofas PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-sofas/"
     },
     {
+      "archiveReady": true,
       "id": "store-to-digital",
       "title": "Store to digital",
       "bucket": "App & omnichannel",
@@ -359,6 +401,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/store-to-digital/"
     },
     {
+      "archiveReady": true,
       "id": "switch-family-profiles",
       "title": "Switch family profiles",
       "bucket": "Personalisation",
@@ -366,6 +409,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/switch-family-profiles/"
     },
     {
+      "archiveReady": true,
       "id": "luxury-occasion-concierge",
       "title": "The Occasion Concierge",
       "bucket": "Reiss & Seasons",
@@ -373,6 +417,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/luxury-occasion-concierge"
     },
     {
+      "archiveReady": true,
       "id": "luxury-wardrobe-atelier",
       "title": "The Wardrobe Atelier",
       "bucket": "Reiss & Seasons",
@@ -380,6 +425,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/luxury-wardrobe-atelier"
     },
     {
+      "archiveReady": true,
       "id": "women-s-navigation",
       "title": "Women’s navigation",
       "bucket": "Navigation & discovery",
@@ -387,6 +433,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/women-s-navigation/"
     },
     {
+      "archiveReady": true,
       "id": "luxury-private-edit",
       "title": "Your Private Edit",
       "bucket": "Reiss & Seasons",
@@ -394,6 +441,7 @@
       "path": "/schoolwear-quickshop/ux-studio/demo/luxury-private-edit"
     },
     {
+      "archiveReady": true,
       "id": "homeware-measure-match",
       "title": "Measure & Match · Homeware",
       "bucket": "Fit & style",
@@ -401,6 +449,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/homeware-measure-match/"
     },
     {
+      "archiveReady": true,
       "id": "bag-budget-edit",
       "title": "Bag Budget Edit",
       "bucket": "Innovation",
@@ -408,6 +457,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/bag-budget-edit/"
     },
     {
+      "archiveReady": true,
       "id": "reiss-material-fit-study",
       "title": "Reiss · The Detail Study",
       "bucket": "Reiss & Seasons",
@@ -415,6 +465,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/reiss-material-fit-study/"
     },
     {
+      "archiveReady": true,
       "id": "test-05-applied-filters",
       "title": "Test 05: Visible applied filters",
       "bucket": "Navigation & discovery",
@@ -422,6 +473,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/test-05-applied-filters/"
     },
     {
+      "archiveReady": true,
       "id": "test-10-delivery-clarity",
       "title": "Test 10: Earlier delivery clarity",
       "bucket": "Social landing & PDP",
@@ -429,6 +481,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/test-10-delivery-clarity/"
     },
     {
+      "archiveReady": true,
       "id": "test-14-checkout-prominence",
       "title": "Test 14: Checkout prominence",
       "bucket": "Login & checkout",
@@ -436,6 +489,7 @@
       "path": "/schoolwear-quickshop/ux-studio/p/test-14-checkout-prominence/"
     },
     {
+      "archiveReady": true,
       "id": "test-18-account-entry",
       "title": "Test 18: Clearer account-entry next steps",
       "bucket": "Login & checkout",
@@ -443,11 +497,28 @@
       "path": "/schoolwear-quickshop/ux-studio/p/test-18-account-entry/"
     },
     {
+      "archiveReady": true,
       "id": "mattress-size-fit-style",
-      "title": "Mattresses · Size, Fit & Style",
+      "title": "Mattresses · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Compare reference sizes with actual product dimensions, retain comfort preferences, and check sheet depth and finished bed height.",
+      "description": "Open a contextual Size Guide from the mattresses PDP, then explore measuring, fit and inspiration in one tray.",
       "path": "/schoolwear-quickshop/ux-studio/p/mattress-size-fit-style/"
+    },
+    {
+      "archiveReady": true,
+      "id": "guide-bras",
+      "title": "Bras · PDP Size Guide Tray",
+      "bucket": "Fit & style",
+      "description": "Open a contextual Size Guide from the bras PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-bras/"
+    },
+    {
+      "archiveReady": true,
+      "id": "guide-jeans",
+      "title": "Jeans · PDP Size Guide Tray",
+      "bucket": "Fit & style",
+      "description": "Open a contextual Size Guide from the jeans PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-jeans/"
     }
   ]
 }

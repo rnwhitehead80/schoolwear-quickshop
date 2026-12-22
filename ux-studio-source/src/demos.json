@@ -1,1 +1,461 @@
-{"style-room": {"id": "style-room", "title": "Style My Room", "intent": "Improve a real room while keeping existing pieces", "steps": [{"agent": "What would you like to change? You can add a photo or describe the room.", "choices": ["Refresh accessories", "Change the colour scheme", "Start with one item", "Describe my room"]}, {"agent": "What would you like to keep?", "choices": ["My sofa", "Most furniture", "Nothing in particular"]}, {"agent": "How much would you like to spend on this refresh?", "choices": ["Under £150", "£150–£400", "Set my budget"]}, {"agent": "Here are three ways to bring the room together. Choose a direction and I’ll refine it.", "choices": ["Warm and textured", "Light and calm", "Colourful contrast"]}, {"agent": "Would you like to swap an item or save this edit?", "choices": ["Swap the rug", "Keep the cushions", "Save this room", "View products"]}], "mode": "chat", "theme": "Next_Revision"}, "visual-search": {"id": "visual-search", "title": "Find It From a Photo", "intent": "Find a product or similar style from inspiration", "steps": [{"agent": "Add your inspiration image. What should I look for?", "choices": ["The sofa", "The lamp", "The rug", "Let me mark an item"]}, {"agent": "I’m looking for an olive curved sofa with a soft textured finish. Is that right?", "choices": ["Yes", "Change the colour", "Choose another item"]}, {"agent": "What matters most in a match?", "choices": ["Shape", "Colour", "Material", "Show the closest matches"]}, {"agent": "These are similar options from the current range.", "choices": ["Closest style", "Lower price", "Smaller size"]}], "mode": "chat", "theme": "Next_Revision"}, "inspire-me": {"id": "inspire-me", "title": "Inspire Me", "intent": "Create a useful starting direction without a questionnaire", "steps": [{"agent": "Let’s start with a few directions. Which feels closest?", "choices": ["Calm and natural", "Cosy and layered", "Bold and colourful", "Surprise me"]}, {"agent": "Would you like a small refresh or a bigger change?", "choices": ["Accessories only", "One key piece", "A complete room"]}, {"agent": "Here’s a first edit. Tell me what you like or want to change.", "choices": ["More colour", "Less pattern", "Lower the total", "Keep exploring"]}, {"agent": "Would you like to see these items or keep this direction for later?", "choices": ["Shop this direction", "Save inspiration", "Start again"]}], "mode": "chat", "theme": "Next_Revision"}, "curtains": {"id": "curtains", "title": "Curtains, Step by Step", "intent": "Choose suitable curtains with reliable measurement guidance", "steps": [{"agent": "Are you choosing for a pole or a track?", "choices": ["Pole", "Track", "I’m not sure"]}, {"agent": "What is the main job for these curtains?", "choices": ["Block more light", "Privacy", "Decorative finish", "Keep the room warmer"]}, {"agent": "Would you prefer ready-made or made-to-measure?", "choices": ["Ready-made", "Made-to-measure", "Help me decide"]}, {"agent": "Let’s check the measurements for this heading type.", "choices": ["Show the measuring guide", "Enter measurements", "Get expert help"]}, {"agent": "Here are options for the measurements and finish you selected. Please check the summary before choosing.", "choices": ["Edit measurements", "Change lining", "View options"]}], "mode": "chat", "theme": "Next_Revision"}, "find-sofa": {"id": "find-sofa", "title": "Find My Sofa", "intent": "Shortlist sofas that meet space and living needs", "steps": [{"agent": "What is the maximum width you have available?", "choices": ["Under 180cm", "180–220cm", "I’ll enter a width", "I’m not sure"]}, {"agent": "How will you use it most?", "choices": ["Everyday lounging", "Family seating", "Guests staying over", "A compact extra seat"]}, {"agent": "Any material or practical needs?", "choices": ["Easy-care fabric", "Leather", "Pet-friendly preference", "Show all finishes"]}, {"agent": "These three fit your width limit. Compare the dimensions and choose your preferred feel.", "choices": ["Compare", "See colours", "Set a budget", "More like this"]}, {"agent": "Before ordering, check the delivery route as well as the room.", "choices": ["Check access", "Order a swatch if available", "View sofa details"]}], "mode": "chat", "theme": "Next_Revision"}, "guide-sofas": {"id": "guide-sofas", "category": "Sofas", "tabs": {"Size": ["Measure the full width, depth and height of the sofa you are considering, not just the seating area.", "Mark the sofa footprint on the floor and leave enough room to walk around it and open nearby doors.", "Measure the complete delivery route, including door openings, hall corners, stairs and lifts.", "Check the product’s own dimensions and delivery guidance. A room photo cannot confirm fit."], "Fit": ["Choose seating capacity and shape to suit how you use the room.", "Compare seat depth and height as well as overall size; these affect how the sofa feels to sit on.", "Consider everyday use when choosing upholstery. Only rely on care or durability claims stated for that exact fabric.", "A sofa fitting in the room does not guarantee it will fit through the delivery route."], "Style": ["Start with the pieces and colours you want to keep.", "Choose a coordinating direction: calm neutrals, warm texture or a deliberate colour contrast.", "Compare fabric swatches in your own lighting before deciding. Screen colour is only a guide.", "Try a rug, cushions and lighting around your shortlist while keeping the total budget visible."]}, "title": "Sofas guide", "mode": "guide", "theme": "Next_Revision"}, "guide-curtains": {"id": "guide-curtains", "category": "Curtains", "tabs": {"Size": ["Choose ready-made or made-to-measure before you start measuring.", "Measure the pole or track that the curtains will hang from, rather than only the window opening.", "Follow the approved measuring method for your heading type and the drop you want.", "Check whether the dimensions refer to one panel or a pair, and review the width and drop before ordering."], "Fit": ["Check whether your selected heading works with your pole or track.", "Consider whether you want a sill-length, below-sill or floor-length finish.", "Allow space for the curtains to draw back without blocking more of the window than you intend.", "For a bespoke order, check the measurement summary and applicable returns terms before confirming."], "Style": ["Think about privacy, light and the atmosphere you want in the room.", "Use colour and texture to link curtains to the room’s existing furnishings.", "Compare swatches in daylight and evening light.", "Check the exact product description for lining, blackout and thermal properties; do not assume them from appearance."]}, "title": "Curtains guide", "mode": "guide", "theme": "Next_Revision"}, "guide-bedding": {"id": "guide-bedding", "category": "Bedding", "tabs": {"Size": ["Start with your mattress size. Mattress size and duvet size describe different items.", "For fitted sheets and protectors, measure the mattress depth as well as its width and length.", "Check the duvet dimensions and pillowcase sizes shown for the exact product.", "Read what is included in a bedset: a fitted sheet is not automatically part of a duvet-cover set."], "Fit": ["Choose a fitted-sheet pocket depth suitable for your mattress and any topper.", "Check the fastening type and care instructions for the exact product.", "Check that pillowcases suit the pillows you already own.", "Do not assume sizes or set contents are identical across brands or countries."], "Style": ["Build around a main colour, then add a complementary texture or pattern.", "Layer cushions or a throw only if they suit how you use the bed.", "Choose materials using the product’s stated composition and care guidance.", "Check each component in your selected size before completing the look."]}, "title": "Bedding guide", "mode": "guide", "theme": "Next_Revision"}, "luxury-occasion-concierge": {"id": "luxury-occasion-concierge", "title": "The Occasion Concierge", "brands": ["Reiss", "Seasons"], "concept": "A quiet guided edit starts with the occasion and dress code, then offers three complete looks. Refine one detail at a time and save the look with size and availability checks.", "steps": ["Choose occasion or enter your own", "Choose dress code and optional budget", "Compare three complete looks", "Swap one item while retaining the outfit", "Save edit or explore the individual pieces"], "mode": "luxury", "theme": "Reiss_Vision"}, "luxury-wardrobe-atelier": {"id": "luxury-wardrobe-atelier", "title": "The Wardrobe Atelier", "brands": ["Reiss"], "concept": "A product-led capsule shows three ways to wear a hero piece using a few curated companions. Customers can mark pieces they already own before seeing the remaining edit.", "steps": ["Keep the hero product in view", "Choose work, weekend or evening", "Mark existing pieces", "See the remaining outfit and total", "Save a capsule or view the products"], "mode": "luxury", "theme": "Seasons"}, "luxury-private-edit": {"id": "luxury-private-edit", "title": "Your Private Edit", "brands": ["Seasons"], "concept": "Translate curated editorial into a saved personal edit. Customers choose what resonates, receive a concise stylist rationale and can request real stylist help only through a supported booking/contact path.", "steps": ["Explore an editorial story", "Choose a direction", "Keep or remove suggested pieces", "Save an edit with current availability", "Use a verified stylist contact or booking route"], "mode": "luxury", "theme": "Reiss_Vision"}, "social-context": {"id": "social-context", "title": "Stay with the room", "intent": "Help a social landing customer explore the room around the product they arrived on.", "steps": [{"agent": "You found the sofa. What would help you decide?", "choices": ["See room ideas", "Compare similar sofas", "Check it fits"]}, {"agent": "Keep the sofa as your starting point. Choose a room direction.", "choices": ["Warm and textured", "Light and calm", "Colour and contrast"]}, {"agent": "What would you like to explore next?", "choices": ["Compare three options", "Refine my budget", "Save this direction"]}], "mode": "chat", "theme": "Next_Revision"}, "app-shortlist": {"id": "app-shortlist", "title": "A room shortlist that travels", "intent": "Save an in-progress homeware mission in the app, with an explicit save action.", "steps": [{"agent": "Pick up your living-room shortlist. What has changed?", "choices": ["My budget", "The room size", "Nothing—continue"]}, {"agent": "Keep or replace your starting point?", "choices": ["Keep the sofa", "Compare chairs", "Explore another palette"]}, {"agent": "Your choices stay editable. Ready to save this version?", "choices": ["Save on this device", "Keep exploring", "Review all products"]}], "mode": "chat", "theme": "Next_Revision"}, "checkout-confidence": {"id": "checkout-confidence", "title": "Check the room before checkout", "intent": "Give homeware customers one concise review of the facts that affect a large purchase.", "steps": [{"agent": "Before you continue, what would you like to check?", "choices": ["Dimensions and access", "Delivery details", "Care and materials"]}, {"agent": "Use verified product dimensions and your own measurements. What do you need?", "choices": ["Review measurements", "See delivery policy", "Get help"]}, {"agent": "Keep your selection while you check the facts.", "choices": ["Save and continue later", "Review product pages", "Return to my selection"]}], "mode": "chat", "theme": "Next_Revision"}}
+{
+  "style-room": {
+    "id": "style-room",
+    "title": "Style My Room",
+    "intent": "Improve a real room while keeping existing pieces",
+    "steps": [
+      {
+        "agent": "What would you like to change? You can add a photo or describe the room.",
+        "choices": [
+          "Refresh accessories",
+          "Change the colour scheme",
+          "Start with one item",
+          "Describe my room"
+        ]
+      },
+      {
+        "agent": "What would you like to keep?",
+        "choices": [
+          "My sofa",
+          "Most furniture",
+          "Nothing in particular"
+        ]
+      },
+      {
+        "agent": "How much would you like to spend on this refresh?",
+        "choices": [
+          "Under £150",
+          "£150–£400",
+          "Set my budget"
+        ]
+      },
+      {
+        "agent": "Here are three ways to bring the room together. Choose a direction and I’ll refine it.",
+        "choices": [
+          "Warm and textured",
+          "Light and calm",
+          "Colourful contrast"
+        ]
+      },
+      {
+        "agent": "Would you like to swap an item or save this edit?",
+        "choices": [
+          "Swap the rug",
+          "Keep the cushions",
+          "Save this room",
+          "View products"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "visual-search": {
+    "id": "visual-search",
+    "title": "Find It From a Photo",
+    "intent": "Find a product or similar style from inspiration",
+    "steps": [
+      {
+        "agent": "Add your inspiration image. What should I look for?",
+        "choices": [
+          "The sofa",
+          "The lamp",
+          "The rug",
+          "Let me mark an item"
+        ]
+      },
+      {
+        "agent": "I’m looking for an olive curved sofa with a soft textured finish. Is that right?",
+        "choices": [
+          "Yes",
+          "Change the colour",
+          "Choose another item"
+        ]
+      },
+      {
+        "agent": "What matters most in a match?",
+        "choices": [
+          "Shape",
+          "Colour",
+          "Material",
+          "Show the closest matches"
+        ]
+      },
+      {
+        "agent": "These are similar options from the current range.",
+        "choices": [
+          "Closest style",
+          "Lower price",
+          "Smaller size"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "inspire-me": {
+    "id": "inspire-me",
+    "title": "Inspire Me",
+    "intent": "Create a useful starting direction without a questionnaire",
+    "steps": [
+      {
+        "agent": "Let’s start with a few directions. Which feels closest?",
+        "choices": [
+          "Calm and natural",
+          "Cosy and layered",
+          "Bold and colourful",
+          "Surprise me"
+        ]
+      },
+      {
+        "agent": "Would you like a small refresh or a bigger change?",
+        "choices": [
+          "Accessories only",
+          "One key piece",
+          "A complete room"
+        ]
+      },
+      {
+        "agent": "Here’s a first edit. Tell me what you like or want to change.",
+        "choices": [
+          "More colour",
+          "Less pattern",
+          "Lower the total",
+          "Keep exploring"
+        ]
+      },
+      {
+        "agent": "Would you like to see these items or keep this direction for later?",
+        "choices": [
+          "Shop this direction",
+          "Save inspiration",
+          "Start again"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "curtains": {
+    "id": "curtains",
+    "title": "Curtains, Step by Step",
+    "intent": "Choose suitable curtains with reliable measurement guidance",
+    "steps": [
+      {
+        "agent": "Are you choosing for a pole or a track?",
+        "choices": [
+          "Pole",
+          "Track",
+          "I’m not sure"
+        ]
+      },
+      {
+        "agent": "What is the main job for these curtains?",
+        "choices": [
+          "Block more light",
+          "Privacy",
+          "Decorative finish",
+          "Keep the room warmer"
+        ]
+      },
+      {
+        "agent": "Would you prefer ready-made or made-to-measure?",
+        "choices": [
+          "Ready-made",
+          "Made-to-measure",
+          "Help me decide"
+        ]
+      },
+      {
+        "agent": "Let’s check the measurements for this heading type.",
+        "choices": [
+          "Show the measuring guide",
+          "Enter measurements",
+          "Get expert help"
+        ]
+      },
+      {
+        "agent": "Here are options for the measurements and finish you selected. Please check the summary before choosing.",
+        "choices": [
+          "Edit measurements",
+          "Change lining",
+          "View options"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "find-sofa": {
+    "id": "find-sofa",
+    "title": "Find My Sofa",
+    "intent": "Shortlist sofas that meet space and living needs",
+    "steps": [
+      {
+        "agent": "What is the maximum width you have available?",
+        "choices": [
+          "Under 180cm",
+          "180–220cm",
+          "I’ll enter a width",
+          "I’m not sure"
+        ]
+      },
+      {
+        "agent": "How will you use it most?",
+        "choices": [
+          "Everyday lounging",
+          "Family seating",
+          "Guests staying over",
+          "A compact extra seat"
+        ]
+      },
+      {
+        "agent": "Any material or practical needs?",
+        "choices": [
+          "Easy-care fabric",
+          "Leather",
+          "Pet-friendly preference",
+          "Show all finishes"
+        ]
+      },
+      {
+        "agent": "These three fit your width limit. Compare the dimensions and choose your preferred feel.",
+        "choices": [
+          "Compare",
+          "See colours",
+          "Set a budget",
+          "More like this"
+        ]
+      },
+      {
+        "agent": "Before ordering, check the delivery route as well as the room.",
+        "choices": [
+          "Check access",
+          "Order a swatch if available",
+          "View sofa details"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "guide-sofas": {
+    "id": "guide-sofas",
+    "mode": "guide",
+    "category": "sofas",
+    "title": "Sofas · PDP Size Guide Tray",
+    "theme": "Next_Revision",
+    "tabs": [
+      "Size charts & measuring",
+      "Fit & buying guide",
+      "Space check",
+      "Inspiration & guide"
+    ],
+    "description": "Open a contextual Size Guide from the sofas PDP, then explore measuring, fit and inspiration in one tray."
+  },
+  "guide-curtains": {
+    "id": "guide-curtains",
+    "mode": "guide",
+    "category": "curtains",
+    "title": "Curtains · PDP Size Guide Tray",
+    "theme": "Next_Revision",
+    "tabs": [
+      "Size charts & measuring",
+      "Fit & buying guide",
+      "Size calculator",
+      "Inspiration & guide"
+    ],
+    "description": "Open a contextual Size Guide from the curtains PDP, then explore measuring, fit and inspiration in one tray."
+  },
+  "guide-bedding": {
+    "id": "guide-bedding",
+    "mode": "guide",
+    "category": "bedding",
+    "title": "Bedding · PDP Size Guide Tray",
+    "theme": "Next_Revision",
+    "tabs": [
+      "Size charts & measuring",
+      "Fit & buying guide",
+      "Inspiration & guide"
+    ],
+    "description": "Open a contextual Size Guide from the bedding PDP, then explore measuring, fit and inspiration in one tray."
+  },
+  "luxury-occasion-concierge": {
+    "id": "luxury-occasion-concierge",
+    "title": "The Occasion Concierge",
+    "brands": [
+      "Reiss",
+      "Seasons"
+    ],
+    "concept": "A quiet guided edit starts with the occasion and dress code, then offers three complete looks. Refine one detail at a time and save the look with size and availability checks.",
+    "steps": [
+      "Choose occasion or enter your own",
+      "Choose dress code and optional budget",
+      "Compare three complete looks",
+      "Swap one item while retaining the outfit",
+      "Save edit or explore the individual pieces"
+    ],
+    "mode": "luxury",
+    "theme": "Reiss_Vision"
+  },
+  "luxury-wardrobe-atelier": {
+    "id": "luxury-wardrobe-atelier",
+    "title": "The Wardrobe Atelier",
+    "brands": [
+      "Reiss"
+    ],
+    "concept": "A product-led capsule shows three ways to wear a hero piece using a few curated companions. Customers can mark pieces they already own before seeing the remaining edit.",
+    "steps": [
+      "Keep the hero product in view",
+      "Choose work, weekend or evening",
+      "Mark existing pieces",
+      "See the remaining outfit and total",
+      "Save a capsule or view the products"
+    ],
+    "mode": "luxury",
+    "theme": "Seasons"
+  },
+  "luxury-private-edit": {
+    "id": "luxury-private-edit",
+    "title": "Your Private Edit",
+    "brands": [
+      "Seasons"
+    ],
+    "concept": "Translate curated editorial into a saved personal edit. Customers choose what resonates, receive a concise stylist rationale and can request real stylist help only through a supported booking/contact path.",
+    "steps": [
+      "Explore an editorial story",
+      "Choose a direction",
+      "Keep or remove suggested pieces",
+      "Save an edit with current availability",
+      "Use a verified stylist contact or booking route"
+    ],
+    "mode": "luxury",
+    "theme": "Reiss_Vision"
+  },
+  "social-context": {
+    "id": "social-context",
+    "title": "Stay with the room",
+    "intent": "Help a social landing customer explore the room around the product they arrived on.",
+    "steps": [
+      {
+        "agent": "You found the sofa. What would help you decide?",
+        "choices": [
+          "See room ideas",
+          "Compare similar sofas",
+          "Check it fits"
+        ]
+      },
+      {
+        "agent": "Keep the sofa as your starting point. Choose a room direction.",
+        "choices": [
+          "Warm and textured",
+          "Light and calm",
+          "Colour and contrast"
+        ]
+      },
+      {
+        "agent": "What would you like to explore next?",
+        "choices": [
+          "Compare three options",
+          "Refine my budget",
+          "Save this direction"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "app-shortlist": {
+    "id": "app-shortlist",
+    "title": "A room shortlist that travels",
+    "intent": "Save an in-progress homeware mission in the app, with an explicit save action.",
+    "steps": [
+      {
+        "agent": "Pick up your living-room shortlist. What has changed?",
+        "choices": [
+          "My budget",
+          "The room size",
+          "Nothing—continue"
+        ]
+      },
+      {
+        "agent": "Keep or replace your starting point?",
+        "choices": [
+          "Keep the sofa",
+          "Compare chairs",
+          "Explore another palette"
+        ]
+      },
+      {
+        "agent": "Your choices stay editable. Ready to save this version?",
+        "choices": [
+          "Save on this device",
+          "Keep exploring",
+          "Review all products"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "checkout-confidence": {
+    "id": "checkout-confidence",
+    "title": "Check the room before checkout",
+    "intent": "Give homeware customers one concise review of the facts that affect a large purchase.",
+    "steps": [
+      {
+        "agent": "Before you continue, what would you like to check?",
+        "choices": [
+          "Dimensions and access",
+          "Delivery details",
+          "Care and materials"
+        ]
+      },
+      {
+        "agent": "Use verified product dimensions and your own measurements. What do you need?",
+        "choices": [
+          "Review measurements",
+          "See delivery policy",
+          "Get help"
+        ]
+      },
+      {
+        "agent": "Keep your selection while you check the facts.",
+        "choices": [
+          "Save and continue later",
+          "Review product pages",
+          "Return to my selection"
+        ]
+      }
+    ],
+    "mode": "chat",
+    "theme": "Next_Revision"
+  },
+  "guide-bras": {
+    "id": "guide-bras",
+    "mode": "guide",
+    "category": "bras",
+    "title": "Bras · PDP Size Guide Tray",
+    "theme": "Next_Revision",
+    "tabs": [
+      "Size charts & measuring",
+      "Fit & buying guide",
+      "Size calculator",
+      "Inspiration & guide"
+    ],
+    "description": "Open a contextual Size Guide from the bras PDP, then explore measuring, fit and inspiration in one tray."
+  },
+  "guide-jeans": {
+    "id": "guide-jeans",
+    "mode": "guide",
+    "category": "jeans",
+    "title": "Jeans · PDP Size Guide Tray",
+    "theme": "Next_Revision",
+    "tabs": [
+      "Size charts & measuring",
+      "Fit & buying guide",
+      "Inspiration & guide"
+    ],
+    "description": "Open a contextual Size Guide from the jeans PDP, then explore measuring, fit and inspiration in one tray."
+  }
+}

@@ -280,30 +280,56 @@
   },
   {
     "id": "guide-sofas",
-    "title": "Sofas · Size, fit & style",
-    "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-    "path": "/demo/guide-sofas",
+    "title": "Sofas · PDP Size Guide Tray",
+    "description": "Open a contextual Size Guide from the sofas PDP, then explore measuring, fit and inspiration in one tray.",
+    "path": "/demo/guide-sofas/",
     "visible": true,
     "featured": false,
-    "bucket": "Fit & style"
+    "bucket": "Fit & style",
+    "customerBenefit": "Check the actual footprint, route questions and room styling without losing the chosen sofa.",
+    "businessBenefit": "Hypothesis: improve qualified selection and reduce size/access-related cancellations.",
+    "risks": "A two-dimensional rectangle is not a delivery guarantee. Packaging, turns, stairs and manoeuvring space require separate verified data.",
+    "evidenceStatus": "Researched Next UK product snapshots; UX and benefits are hypotheses. Checked 22 December 2026.",
+    "designerBrief": "/assets/size-guide-designer-brief.md",
+    "sources": [
+      "https://www.next.co.uk/homeware/sofas-chairs/stamford/size-3-seater-sofa-fabric-chunky-weave-mid-natural-feet-large-square-angle-brushed-brass",
+      "https://xcdn.next.co.uk/pdfs/buyingguide/furniture.pdf"
+    ]
   },
   {
     "id": "guide-curtains",
-    "title": "Curtains · Size, fit & style",
-    "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-    "path": "/demo/guide-curtains",
+    "title": "Curtains · PDP Size Guide Tray",
+    "description": "Open a contextual Size Guide from the curtains PDP, then explore measuring, fit and inspiration in one tray.",
+    "path": "/demo/guide-curtains/",
     "visible": true,
     "featured": false,
-    "bucket": "Fit & style"
+    "bucket": "Fit & style",
+    "customerBenefit": "See panel sizes, heading compatibility and finished length in one tray.",
+    "businessBenefit": "Hypothesis: reduce specification mistakes and measurement-related exits.",
+    "risks": "Keep per-panel/pair units explicit. Published pole ranges overlap. A non-matching desired drop is not silently rounded into a guaranteed fit.",
+    "evidenceStatus": "Researched Next UK product snapshots; UX and benefits are hypotheses. Checked 22 December 2026.",
+    "designerBrief": "/assets/size-guide-designer-brief.md",
+    "sources": [
+      "https://www.next.co.uk/edited/how-to-measure-curtains",
+      "https://www.next.co.uk/style/su356062/f77988"
+    ]
   },
   {
     "id": "guide-bedding",
-    "title": "Bedding · Size, fit & style",
-    "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-    "path": "/demo/guide-bedding",
+    "title": "Bedding · PDP Size Guide Tray",
+    "description": "Open a contextual Size Guide from the bedding PDP, then explore measuring, fit and inspiration in one tray.",
+    "path": "/demo/guide-bedding/",
     "visible": true,
     "featured": false,
-    "bucket": "Fit & style"
+    "bucket": "Fit & style",
+    "customerBenefit": "See cover/insert compatibility and exactly what comes in the set from the PDP.",
+    "businessBenefit": "Hypothesis: reduce wrong-component purchases and uncertainty.",
+    "risks": "Do not use mattress dimensions to recommend duvet covers. Check fabric/care labels and regional naming; do not invent cooling or health claims.",
+    "evidenceStatus": "Researched Next UK product snapshots; UX and benefits are hypotheses. Checked 22 December 2026.",
+    "designerBrief": "/assets/size-guide-designer-brief.md",
+    "sources": [
+      "https://www.next.co.uk/style/st218391/138927"
+    ]
   },
   {
     "id": "luxury-occasion-concierge",
@@ -451,12 +477,21 @@
   },
   {
     "id": "mattress-size-fit-style",
-    "title": "Mattresses · Size, Fit & Style",
+    "title": "Mattresses · PDP Size Guide Tray",
     "bucket": "Fit & style",
-    "description": "Compare reference sizes with actual product dimensions, retain comfort preferences, and check sheet depth and finished bed height.",
+    "description": "Open a contextual Size Guide from the mattresses PDP, then explore measuring, fit and inspiration in one tray.",
     "path": "/p/mattress-size-fit-style/",
     "visible": false,
-    "featured": false
+    "featured": false,
+    "customerBenefit": "Distinguish the bed-size label, actual mattress dimensions and sheet depth before choosing.",
+    "businessBenefit": "Hypothesis: reduce compatibility errors and avoidable purchase hesitation.",
+    "risks": "Do not normalise actual dimensions into nominal names or imply a mattress treats a health condition. Bed-maker tolerances and sheet allowances still need checking.",
+    "evidenceStatus": "Researched Next UK product snapshots; UX and benefits are hypotheses. Checked 22 December 2026.",
+    "designerBrief": "/assets/size-guide-designer-brief.md",
+    "sources": [
+      "https://www.next.co.uk/inspire/mattress-guide/mattress-care",
+      "https://www.next.co.uk/style/st097212/a05646"
+    ]
   },
   {
     "id": "test-05-applied-filters",
@@ -529,5 +564,42 @@
     "customerBenefit": "Understand which existing account route to take and what happens next. Hypothesis.",
     "businessBenefit": "Reduce inactive checkout-entry exits. Hypothesis.",
     "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
+  },
+  {
+    "id": "guide-bras",
+    "visible": false,
+    "featured": false,
+    "title": "Bras · PDP Size Guide Tray",
+    "bucket": "Fit & style",
+    "description": "Open a contextual Size Guide from the bras PDP, then explore measuring, fit and inspiration in one tray.",
+    "path": "/demo/guide-bras/",
+    "customerBenefit": "Get measuring, fit checks and neckline advice without leaving the product.",
+    "businessBenefit": "Hypothesis: reduce size uncertainty and unnecessary PDP exits.",
+    "risks": "Approve the complete bra-sizing rule set and brand scope. Fractional/odd-band measurements and unsupported cup ranges must not produce invented results.",
+    "evidenceStatus": "Researched Next UK product snapshots; UX and benefits are hypotheses. Checked 22 December 2026.",
+    "designerBrief": "/assets/size-guide-designer-brief.md",
+    "sources": [
+      "https://www.next.co.uk/edited/fashion/women/bra-size-calculator",
+      "https://www.bravissimo.com/bra-fitting-guide/"
+    ]
+  },
+  {
+    "id": "guide-jeans",
+    "visible": false,
+    "featured": false,
+    "title": "Jeans · PDP Size Guide Tray",
+    "bucket": "Fit & style",
+    "description": "Open a contextual Size Guide from the jeans PDP, then explore measuring, fit and inspiration in one tray.",
+    "path": "/demo/guide-jeans/",
+    "customerBenefit": "Compare measuring, leg shape, rise and outfit ideas from the same PDP.",
+    "businessBenefit": "Hypothesis: improve confident size/length selection and qualified add-to-bag.",
+    "risks": "Use product-specific lengths and verified brand charts; do not apply a Tops & Dresses chart to jeans or make universal fit/body-shape claims.",
+    "evidenceStatus": "Researched Next UK product snapshots; UX and benefits are hypotheses. Checked 22 December 2026.",
+    "designerBrief": "/assets/size-guide-designer-brief.md",
+    "sources": [
+      "https://www.next.co.uk/style/su807196/y11679",
+      "https://www.next.co.uk/edited/fashion/women/denim-guide",
+      "https://zendesk.next.co.uk/hc/en-gb/articles/28403405069073-Women-s-Sizing-Guides"
+    ]
   }
 ]

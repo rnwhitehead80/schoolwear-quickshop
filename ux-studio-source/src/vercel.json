@@ -1,0 +1,35 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/prototypes/:asset*/",
+      "destination": "/:asset*/"
+    },
+    {
+      "source": "/prototypes/:asset*",
+      "destination": "/:asset*"
+    },
+    {
+      "source": "/schoolwear-quickshop/ux-studio/:asset*/",
+      "destination": "/:asset*/"
+    },
+    {
+      "source": "/schoolwear-quickshop/ux-studio/:asset*",
+      "destination": "/:asset*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

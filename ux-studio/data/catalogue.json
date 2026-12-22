@@ -73,10 +73,10 @@
     },
     {
       "id": "guide-bedding",
-      "title": "Bedding · Size, fit & style",
+      "title": "Bedding · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-      "path": "/schoolwear-quickshop/ux-studio/demo/guide-bedding"
+      "description": "Open a contextual Size Guide from the bedding PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-bedding/"
     },
     {
       "id": "build-family-profiles",
@@ -129,10 +129,10 @@
     },
     {
       "id": "guide-curtains",
-      "title": "Curtains · Size, fit & style",
+      "title": "Curtains · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-      "path": "/schoolwear-quickshop/ux-studio/demo/guide-curtains"
+      "description": "Open a contextual Size Guide from the curtains PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-curtains/"
     },
     {
       "id": "curtains",
@@ -283,10 +283,10 @@
     },
     {
       "id": "guide-sofas",
-      "title": "Sofas · Size, fit & style",
+      "title": "Sofas · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
-      "path": "/schoolwear-quickshop/ux-studio/demo/guide-sofas"
+      "description": "Open a contextual Size Guide from the sofas PDP, then explore measuring, fit and inspiration in one tray.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-sofas/"
     },
     {
       "id": "store-to-digital",
@@ -381,9 +381,9 @@
     },
     {
       "id": "mattress-size-fit-style",
-      "title": "Mattresses · Size, Fit & Style",
+      "title": "Mattresses · PDP Size Guide Tray",
       "bucket": "Fit & style",
-      "description": "Compare reference sizes with actual product dimensions, retain comfort preferences, and check sheet depth and finished bed height.",
+      "description": "Open a contextual Size Guide from the mattresses PDP, then explore measuring, fit and inspiration in one tray.",
       "path": "/schoolwear-quickshop/ux-studio/p/mattress-size-fit-style/"
     }
   ]

@@ -36,7 +36,9 @@ t=(root/'src/demo.js').read_text();t=t.replace("fetch('/api/demo/'+id)","fetch(S
 admin=out/'admin';admin.mkdir();(admin/'index.html').write_text(rewrite_html((root/'src/admin.html').read_text()))
 (out/'admin.js').write_text('const SITE_BASE='+json.dumps(base)+';\n'+(root/'src/admin.js').read_text())
 ordered=list(dict.fromkeys(visible+list(known)))
-admin_items=[{**{k:known[id][k] for k in ['id','title','bucket','description']},'path':base+known[id]['path']} for id in ordered]
+import importlib.util
+archive_spec=importlib.util.spec_from_file_location('archives',root/'scripts/prototype-archives.py');archives=importlib.util.module_from_spec(archive_spec);archive_spec.loader.exec_module(archives)
+admin_items=[{'archiveReady':archives.verified(root,known[id]),**{k:known[id][k] for k in ['id','title','bucket','description']},'path':base+known[id]['path']} for id in ordered]
 (out/'data/admin-catalogue.json').write_text(json.dumps({'settings':settings,'items':admin_items},ensure_ascii=False,indent=2))
 # Homepage visibility never breaks a direct link already shared with the design team.
 models=json.loads((root/'src/demos.json').read_text())
@@ -49,7 +51,12 @@ for p in known.values():
   id=p['id'];folder=out/'demo'/id;folder.mkdir(parents=True);(folder/'index.html').write_text(demo_html);(out/'data/demos'/f'{id}.json').write_text(json.dumps(models[id],ensure_ascii=False))
  else:raise ValueError('Unknown prototype path')
 (out/'data/catalogue.json').write_text(json.dumps({'revision':catalogue.get('revision',0),'items':public},ensure_ascii=False,indent=2))
+retired=root/'data/retired-prototypes.json'
+(out/'data/retired-prototypes.json').write_text(retired.read_text() if retired.exists() else '{"items":[]}')
 if (root/'data/products-sofas.json').exists():shutil.copy(root/'data/products-sofas.json',out/'data/products-sofas.json')
 else:(out/'data/products-sofas.json').write_text(json.dumps({'source':'unavailable','products':[],'cards':[]}))
+shutil.copy(root/'src/vercel.json',out/'vercel.json')
 (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n');(out/'.nojekyll').touch();(out/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Prototype unavailable</title><h1>This prototype is unavailable</h1><p><a href="'+base+'/">Return to the prototype gallery</a></p></html>')
+import subprocess,sys
+subprocess.run([sys.executable,str(root/'scripts/build-guide-pages.py'),'--base-path',base,'--output',str(out.resolve())],check=True)
 print('Built',len(known),'shareable prototypes;',len(public),'gallery cards at',str(out),'with base path',base or '/')

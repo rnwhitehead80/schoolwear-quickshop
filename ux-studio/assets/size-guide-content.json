@@ -1,0 +1,1386 @@
+{
+  "version": "pdp-tray-2026-12-22",
+  "checked": "2026-12-22",
+  "market": "UK",
+  "sources": {
+    "bras-next": {
+      "title": "Next bra fit guide and calculator",
+      "url": "https://www.next.co.uk/edited/fashion/women/bra-size-calculator",
+      "checked": "2026-12-22",
+      "note": "Live calculator examples observed: 36/37 → 36A; 34/37 → 34C; 36/42 → 36E. Only whole-inch even-band A–E examples are implemented; odd/fractional cases need fitting advice."
+    },
+    "bras-fit": {
+      "title": "Bravissimo: bra fitting guide",
+      "url": "https://www.bravissimo.com/bra-fitting-guide/",
+      "checked": "2026-12-22",
+      "note": "General band, cup, wire and strap checks; not a Next-specific size algorithm."
+    },
+    "curtains-next": {
+      "title": "Next: how to measure curtains",
+      "url": "https://www.next.co.uk/edited/how-to-measure-curtains",
+      "checked": "2026-12-22",
+      "note": "Heading/track/pole guidance. Made-to-measure fullness percentages are not used for this ready-made SKU calculator."
+    },
+    "curtains-product": {
+      "title": "Next F77-988: eyelet curtains",
+      "url": "https://www.next.co.uk/style/su356062/f77988",
+      "checked": "2026-12-22",
+      "note": "Dimensions are each panel; pole ranges 117cm panel:120–165cm, 168:165–250, 228:230–360, 284:360–480. Overlaps are presented as choices."
+    },
+    "jeans-next": {
+      "title": "Next: denim fit guide",
+      "url": "https://www.next.co.uk/edited/fashion/women/denim-guide",
+      "checked": "2026-12-22",
+      "note": "Fit shapes and styling reference, with original concise prototype copy."
+    },
+    "jeans-product": {
+      "title": "Next Y11-679: stretch wide-leg jeans",
+      "url": "https://www.next.co.uk/style/su807196/y11679",
+      "checked": "2026-12-22",
+      "note": "Inside leg: Short27in/69cm, Regular29/74, Long31/79, XL Tall33/84, XXL Tall35/89. Use PDP values instead of the generic help table."
+    },
+    "jeans-help": {
+      "title": "Next women's sizing guides",
+      "url": "https://zendesk.next.co.uk/hc/en-gb/articles/28403405069073-Women-s-Sizing-Guides",
+      "checked": "2026-12-22",
+      "note": "Generic petite inches differ from the selected PDP. Tops/Dresses waist/hip rows are not repurposed as a jeans chart."
+    },
+    "sofa-measure": {
+      "title": "Next furniture measuring guide",
+      "url": "https://xcdn.next.co.uk/pdfs/buyingguide/furniture.pdf",
+      "checked": "2026-12-22",
+      "note": "Room footprint and delivery-route measurement. Historical guide is not a source of current delivery prices."
+    },
+    "sofa-product": {
+      "title": "Next Stamford, selected 3-seater configuration",
+      "url": "https://www.next.co.uk/homeware/sofas-chairs/stamford/size-3-seater-sofa-fabric-chunky-weave-mid-natural-feet-large-square-angle-brushed-brass",
+      "checked": "2026-12-22",
+      "note": "Selected configuration: W225 H95 D102cm, Chunky Weave Mid Natural; no packaged/minimum access dimension inferred."
+    },
+    "mattress-next": {
+      "title": "Next mattress guide",
+      "url": "https://www.next.co.uk/inspire/mattress-guide/mattress-care",
+      "checked": "2026-12-22",
+      "note": "UK nominal size references and preference-led firmness. No medical treatment claims are carried into the prototype."
+    },
+    "mattress-product": {
+      "title": "Next A05-646: Slumber Essentials mattress",
+      "url": "https://www.next.co.uk/style/st097212/a05646",
+      "checked": "2026-12-22",
+      "note": "Actual API dimensions differ from UK nominal names: e.g. Double137×192×25cm. Differences are kept visible."
+    },
+    "bedding-product": {
+      "title": "Next 138-927: Oxford bed set",
+      "url": "https://www.next.co.uk/style/st218391/138927",
+      "checked": "2026-12-22",
+      "note": "Duvet-cover and pillowcase dimensions and set contents. These are not mattress sizes."
+    },
+    "accessibility-dialog": {
+      "title": "WAI-ARIA modal dialog pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "checked": "2026-12-22"
+    },
+    "accessibility-tabs": {
+      "title": "WAI-ARIA tabs pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+      "checked": "2026-12-22"
+    }
+  },
+  "categories": {
+    "bras": {
+      "id": "bras",
+      "name": "Bras",
+      "prototypeId": "guide-bras",
+      "path": "/demo/guide-bras/",
+      "product": {
+        "id": "606139",
+        "title": "Push Up Plunge Lace Bras 2 Pack Black/White",
+        "colour": "Black/White",
+        "price": {
+          "minPrice": 26,
+          "maxPrice": 26
+        },
+        "image": "guide-606139.jpg",
+        "source": "https://www.next.co.uk/style/st133229/606139",
+        "captured": "2026-12-22",
+        "options": [
+          {
+            "label": "30 A",
+            "code": "13",
+            "price": 26
+          },
+          {
+            "label": "30 B",
+            "code": "14",
+            "price": 26
+          },
+          {
+            "label": "30 C",
+            "code": "15",
+            "price": 26
+          },
+          {
+            "label": "30 D",
+            "code": "16",
+            "price": 26
+          },
+          {
+            "label": "30 DD",
+            "code": "17",
+            "price": 26
+          },
+          {
+            "label": "30 E",
+            "code": "18",
+            "price": 26
+          },
+          {
+            "label": "32 A",
+            "code": "25",
+            "price": 26
+          },
+          {
+            "label": "32 B",
+            "code": "26",
+            "price": 26
+          },
+          {
+            "label": "32 C",
+            "code": "27",
+            "price": 26
+          },
+          {
+            "label": "32 D",
+            "code": "28",
+            "price": 26
+          },
+          {
+            "label": "32 DD",
+            "code": "29",
+            "price": 26
+          },
+          {
+            "label": "32 E",
+            "code": "30",
+            "price": 26
+          },
+          {
+            "label": "34 A",
+            "code": "41",
+            "price": 26
+          },
+          {
+            "label": "34 B",
+            "code": "42",
+            "price": 26
+          },
+          {
+            "label": "34 C",
+            "code": "43",
+            "price": 26
+          },
+          {
+            "label": "34 D",
+            "code": "44",
+            "price": 26
+          },
+          {
+            "label": "34 DD",
+            "code": "45",
+            "price": 26
+          },
+          {
+            "label": "34 E",
+            "code": "46",
+            "price": 26
+          },
+          {
+            "label": "36 A",
+            "code": "56",
+            "price": 26
+          },
+          {
+            "label": "36 B",
+            "code": "57",
+            "price": 26
+          },
+          {
+            "label": "36 C",
+            "code": "58",
+            "price": 26
+          },
+          {
+            "label": "36 D",
+            "code": "59",
+            "price": 26
+          },
+          {
+            "label": "36 DD",
+            "code": "60",
+            "price": 26
+          },
+          {
+            "label": "36 E",
+            "code": "61",
+            "price": 26
+          },
+          {
+            "label": "38 B",
+            "code": "71",
+            "price": 26
+          },
+          {
+            "label": "38 C",
+            "code": "72",
+            "price": 26
+          },
+          {
+            "label": "38 D",
+            "code": "73",
+            "price": 26
+          },
+          {
+            "label": "38 DD",
+            "code": "74",
+            "price": 26
+          },
+          {
+            "label": "38 E",
+            "code": "75",
+            "price": 26
+          },
+          {
+            "label": "40 B",
+            "code": "85",
+            "price": 26
+          },
+          {
+            "label": "40 C",
+            "code": "86",
+            "price": 26
+          },
+          {
+            "label": "40 D",
+            "code": "87",
+            "price": 26
+          },
+          {
+            "label": "40 DD",
+            "code": "88",
+            "price": 26
+          },
+          {
+            "label": "40 E",
+            "code": "89",
+            "price": 26
+          }
+        ],
+        "measurements": [],
+        "care": "Machine washable.",
+        "composition": "2 x Bra 58% Nylon, 29% Polyester, 13% Elastane.",
+        "fitNote": ""
+      },
+      "guideLabel": "Size Guide & Bra Calculator",
+      "fitLink": "Not sure how your bra should fit? Explore our Fit Guide.",
+      "styleLink": "Explore our bra style guide",
+      "tabs": [
+        "Size charts & measuring",
+        "Fit & buying guide",
+        "Size calculator",
+        "Inspiration & guide"
+      ],
+      "units": "in",
+      "sources": [
+        "bras-next",
+        "bras-fit"
+      ],
+      "intro": "Find a starting size, then check how the bra feels and sits. This guide is for the Next UK product shown.",
+      "chartNote": "Even whole-inch underband examples from the current Next guide. A size label is a starting point; brands and shapes can fit differently.",
+      "chartColumns": [
+        "Underband measurement",
+        "UK band"
+      ],
+      "chartRows": [
+        [
+          {
+            "cm": 76.2,
+            "in": 30
+          },
+          "30"
+        ],
+        [
+          {
+            "cm": 81.28,
+            "in": 32
+          },
+          "32"
+        ],
+        [
+          {
+            "cm": 86.36,
+            "in": 34
+          },
+          "34"
+        ],
+        [
+          {
+            "cm": 91.44,
+            "in": 36
+          },
+          "36"
+        ],
+        [
+          {
+            "cm": 96.52,
+            "in": 38
+          },
+          "38"
+        ],
+        [
+          {
+            "cm": 101.6,
+            "in": 40
+          },
+          "40"
+        ]
+      ],
+      "customer": "Get measuring, fit checks and neckline advice without leaving the product.",
+      "business": "Hypothesis: reduce size uncertainty and unnecessary PDP exits.",
+      "risks": "Approve the complete bra-sizing rule set and brand scope. Fractional/odd-band measurements and unsupported cup ranges must not produce invented results."
+    },
+    "curtains": {
+      "id": "curtains",
+      "name": "Curtains",
+      "prototypeId": "guide-curtains",
+      "path": "/demo/guide-curtains/",
+      "product": {
+        "id": "F77988",
+        "title": "Natural Soft Weave Linen Blend Blackout/Thermal Eyelet Curtains",
+        "colour": "Natural",
+        "price": {
+          "minPrice": 70,
+          "maxPrice": 190
+        },
+        "image": "guide-f77988.jpg",
+        "source": "https://www.next.co.uk/style/su356062/f77988",
+        "captured": "2026-12-22",
+        "options": [
+          {
+            "label": "117Wx137D",
+            "code": "60",
+            "price": 70
+          },
+          {
+            "label": "117Wx183D",
+            "code": "61",
+            "price": 85
+          },
+          {
+            "label": "117Wx229D",
+            "code": "62",
+            "price": 100
+          },
+          {
+            "label": "168Wx137D",
+            "code": "72",
+            "price": 100
+          },
+          {
+            "label": "168Wx183D",
+            "code": "73",
+            "price": 115
+          },
+          {
+            "label": "168Wx229D",
+            "code": "74",
+            "price": 130
+          },
+          {
+            "label": "228Wx183D",
+            "code": "82",
+            "price": 140
+          },
+          {
+            "label": "228Wx229D",
+            "code": "83",
+            "price": 145
+          },
+          {
+            "label": "228Wx274D",
+            "code": "84",
+            "price": 165
+          },
+          {
+            "label": "284Wx183D",
+            "code": "09",
+            "price": 160
+          },
+          {
+            "label": "284Wx229D",
+            "code": "92",
+            "price": 170
+          },
+          {
+            "label": "284Wx274D",
+            "code": "95",
+            "price": 190
+          },
+          {
+            "label": "310Wx229D",
+            "code": "99",
+            "price": 185
+          }
+        ],
+        "measurements": [],
+        "care": "Dry clean only.",
+        "composition": "2 x Curtains Main 60% Recycled polyester, 35% Polyester, 5% Linen. Lining 100% Recycled polyester with acrylic backing.",
+        "fitNote": ""
+      },
+      "guideLabel": "Size Guide & Calculator",
+      "fitLink": "Not sure which heading suits your pole or track? View the Fit & Buying Guide.",
+      "styleLink": "Curtains & blinds style inspiration",
+      "tabs": [
+        "Size charts & measuring",
+        "Fit & buying guide",
+        "Size calculator",
+        "Inspiration & guide"
+      ],
+      "units": "cm",
+      "sources": [
+        "curtains-next",
+        "curtains-product"
+      ],
+      "intro": "Start with your pole or track and the finished drop. The shown product is an eyelet pair for a curtain pole.",
+      "chartNote": "Each size is the flat width and drop of ONE panel. The product contains two panels. Compare the published pole ranges rather than doubling a window measurement.",
+      "chartColumns": [
+        "Panel width",
+        "Suggested pole width"
+      ],
+      "chartRows": [
+        [
+          {
+            "cm": 117
+          },
+          {
+            "rangeCm": [
+              120,
+              165
+            ]
+          }
+        ],
+        [
+          {
+            "cm": 168
+          },
+          {
+            "rangeCm": [
+              165,
+              250
+            ]
+          }
+        ],
+        [
+          {
+            "cm": 228
+          },
+          {
+            "rangeCm": [
+              230,
+              360
+            ]
+          }
+        ],
+        [
+          {
+            "cm": 284
+          },
+          {
+            "rangeCm": [
+              360,
+              480
+            ]
+          }
+        ]
+      ],
+      "poleRanges": [
+        [
+          117,
+          120,
+          165
+        ],
+        [
+          168,
+          165,
+          250
+        ],
+        [
+          228,
+          230,
+          360
+        ],
+        [
+          284,
+          360,
+          480
+        ]
+      ],
+      "customer": "See panel sizes, heading compatibility and finished length in one tray.",
+      "business": "Hypothesis: reduce specification mistakes and measurement-related exits.",
+      "risks": "Keep per-panel/pair units explicit. Published pole ranges overlap. A non-matching desired drop is not silently rounded into a guaranteed fit."
+    },
+    "jeans": {
+      "id": "jeans",
+      "name": "Jeans",
+      "prototypeId": "guide-jeans",
+      "path": "/demo/guide-jeans/",
+      "product": {
+        "id": "Y11679",
+        "title": "Indigo Rinse Blue High Rise Stretch Wide Leg Jeans",
+        "colour": "Indigo Rinse Blue",
+        "price": {
+          "minPrice": 32,
+          "maxPrice": 32
+        },
+        "image": "guide-y11679.jpg",
+        "source": "https://www.next.co.uk/style/su807196/y11679",
+        "captured": "2026-12-22",
+        "options": [
+          {
+            "label": "8 S",
+            "code": "03",
+            "price": 32
+          },
+          {
+            "label": "10 S",
+            "code": "04",
+            "price": 32
+          },
+          {
+            "label": "12 S",
+            "code": "05",
+            "price": 32
+          },
+          {
+            "label": "14 S",
+            "code": "06",
+            "price": 32
+          },
+          {
+            "label": "16 S",
+            "code": "07",
+            "price": 32
+          },
+          {
+            "label": "18 S",
+            "code": "08",
+            "price": 32
+          },
+          {
+            "label": "6 R",
+            "code": "10",
+            "price": 32
+          },
+          {
+            "label": "8 R",
+            "code": "11",
+            "price": 32
+          },
+          {
+            "label": "10 R",
+            "code": "12",
+            "price": 32
+          },
+          {
+            "label": "12 R",
+            "code": "13",
+            "price": 32
+          },
+          {
+            "label": "14 R",
+            "code": "14",
+            "price": 32
+          },
+          {
+            "label": "16 R",
+            "code": "15",
+            "price": 32
+          },
+          {
+            "label": "18 R",
+            "code": "16",
+            "price": 32
+          },
+          {
+            "label": "20 R",
+            "code": "17",
+            "price": 32
+          },
+          {
+            "label": "22 R",
+            "code": "18",
+            "price": 32
+          },
+          {
+            "label": "8 L",
+            "code": "30",
+            "price": 32
+          },
+          {
+            "label": "10 L",
+            "code": "31",
+            "price": 32
+          },
+          {
+            "label": "12 L",
+            "code": "32",
+            "price": 32
+          },
+          {
+            "label": "14 L",
+            "code": "33",
+            "price": 32
+          },
+          {
+            "label": "16 L",
+            "code": "34",
+            "price": 32
+          },
+          {
+            "label": "18 L",
+            "code": "35",
+            "price": 32
+          },
+          {
+            "label": "20 L",
+            "code": "36",
+            "price": 32
+          },
+          {
+            "label": "10 XL Tall",
+            "code": "51",
+            "price": 32
+          },
+          {
+            "label": "12 XL Tall",
+            "code": "52",
+            "price": 32
+          },
+          {
+            "label": "14 XL Tall",
+            "code": "53",
+            "price": 32
+          },
+          {
+            "label": "16 XL Tall",
+            "code": "54",
+            "price": 32
+          },
+          {
+            "label": "18 XL Tall",
+            "code": "55",
+            "price": 32
+          },
+          {
+            "label": "10XXL Tall",
+            "code": "71",
+            "price": 32
+          },
+          {
+            "label": "12XXL Tall",
+            "code": "72",
+            "price": 32
+          },
+          {
+            "label": "14XXL Tall",
+            "code": "73",
+            "price": 32
+          },
+          {
+            "label": "16XXL Tall",
+            "code": "74",
+            "price": 32
+          }
+        ],
+        "measurements": [
+          {
+            "name": "Short to fit inside leg",
+            "units": [
+              {
+                "name": "\"",
+                "value": "27",
+                "type": null
+              },
+              {
+                "name": "cm.",
+                "value": "69",
+                "type": null
+              }
+            ]
+          },
+          {
+            "name": "Regular to fit inside leg",
+            "units": [
+              {
+                "name": "\"",
+                "value": "29",
+                "type": null
+              },
+              {
+                "name": "cm.",
+                "value": "74",
+                "type": null
+              }
+            ]
+          },
+          {
+            "name": "Long to fit inside leg",
+            "units": [
+              {
+                "name": "\"",
+                "value": "31",
+                "type": null
+              },
+              {
+                "name": "cm.",
+                "value": "79",
+                "type": null
+              }
+            ]
+          },
+          {
+            "name": "XL Tall to fit inside leg",
+            "units": [
+              {
+                "name": "\"",
+                "value": "33",
+                "type": null
+              },
+              {
+                "name": "cm.",
+                "value": "84",
+                "type": null
+              }
+            ]
+          },
+          {
+            "name": "XXL Tall to fit inside leg",
+            "units": [
+              {
+                "name": "\"",
+                "value": "35",
+                "type": null
+              },
+              {
+                "name": "cm.",
+                "value": "89",
+                "type": null
+              }
+            ]
+          }
+        ],
+        "care": "Machine washable.",
+        "composition": "98% Cotton, 2% Elastane.",
+        "fitNote": "This item runs large."
+      },
+      "guideLabel": "Size Guide",
+      "fitLink": "Not sure what the right fit is for you? Take a look at our Fit Guide.",
+      "styleLink": "Denim style inspiration",
+      "tabs": [
+        "Size charts & measuring",
+        "Fit & buying guide",
+        "Inspiration & guide"
+      ],
+      "units": "cm",
+      "sources": [
+        "jeans-product",
+        "jeans-next",
+        "jeans-help"
+      ],
+      "intro": "Compare size, length and shape separately. The figures below belong to this wide-leg product.",
+      "chartNote": "Inside-leg guidance from this PDP. The generic Next help chart differs for petite inches; the product values are retained. No unverified waist-to-UK-size calculator is included.",
+      "chartColumns": [
+        "Length",
+        "To fit inside leg"
+      ],
+      "chartRows": [
+        [
+          "Short",
+          {
+            "cm": 69,
+            "in": 27
+          }
+        ],
+        [
+          "Regular",
+          {
+            "cm": 74,
+            "in": 29
+          }
+        ],
+        [
+          "Long",
+          {
+            "cm": 79,
+            "in": 31
+          }
+        ],
+        [
+          "XL Tall",
+          {
+            "cm": 84,
+            "in": 33
+          }
+        ],
+        [
+          "XXL Tall",
+          {
+            "cm": 89,
+            "in": 35
+          }
+        ]
+      ],
+      "fits": [
+        {
+          "name": "Wide Leg",
+          "image": "guide-y11679.jpg",
+          "copy": "A wider leg from hip towards the hem. Check the selected product’s rise and inside-leg length.",
+          "url": "https://www.next.co.uk/style/su807196/y11679"
+        },
+        {
+          "name": "Straight",
+          "image": "guide-h21347.jpg",
+          "copy": "A straighter line through the leg. Compare the thigh and hem shape with the pair you already like.",
+          "url": "https://www.next.co.uk/style/sv149379/h21347"
+        },
+        {
+          "name": "Barrel",
+          "image": "guide-h24008.jpg",
+          "copy": "A curved leg shape that narrows towards the ankle. Notice where the hem sits with your chosen shoes.",
+          "url": "https://www.next.co.uk/style/su901444/h24008"
+        },
+        {
+          "name": "Flare",
+          "image": "guide-f35057.jpg",
+          "copy": "A closer upper leg with a hem that opens out. Check the intended length with the footwear you will wear.",
+          "url": "https://www.next.co.uk/style/su758700/f35057"
+        }
+      ],
+      "customer": "Compare measuring, leg shape, rise and outfit ideas from the same PDP.",
+      "business": "Hypothesis: improve confident size/length selection and qualified add-to-bag.",
+      "risks": "Use product-specific lengths and verified brand charts; do not apply a Tops & Dresses chart to jeans or make universal fit/body-shape claims."
+    },
+    "sofas": {
+      "id": "sofas",
+      "name": "Sofas",
+      "prototypeId": "guide-sofas",
+      "path": "/demo/guide-sofas/",
+      "product": {
+        "id": "G15391 / 28 / T24085",
+        "title": "Stamford 3 Seater Sofa",
+        "colour": "Chunky Weave Mid Natural",
+        "price": {
+          "minPrice": 1325.0,
+          "maxPrice": 1325.0
+        },
+        "image": "guide-stamford.jpg",
+        "source": "https://www.next.co.uk/homeware/sofas-chairs/stamford/size-3-seater-sofa-fabric-chunky-weave-mid-natural-feet-large-square-angle-brushed-brass",
+        "captured": "2026-12-22",
+        "options": [
+          {
+            "label": "3 Seater Sofa",
+            "code": "28",
+            "price": 1325.0
+          }
+        ],
+        "dimensions": {
+          "width": 225,
+          "height": 95,
+          "depth": 102
+        }
+      },
+      "guideLabel": "Size & Measuring Guide",
+      "fitLink": "Will it fit your room and get through the door? Open our Fit & Buying Guide.",
+      "styleLink": "Sofa styling inspiration",
+      "tabs": [
+        "Size charts & measuring",
+        "Fit & buying guide",
+        "Space check",
+        "Inspiration & guide"
+      ],
+      "units": "cm",
+      "sources": [
+        "sofa-product",
+        "sofa-measure"
+      ],
+      "intro": "Check the assembled sofa footprint and your delivery route as two separate decisions.",
+      "chartNote": "Selected 3-seater configuration. These assembled dimensions do not specify the packaged delivery size or minimum access requirement.",
+      "chartColumns": [
+        "Assembled measurement",
+        "Size"
+      ],
+      "chartRows": [
+        [
+          "Width",
+          {
+            "cm": 225
+          }
+        ],
+        [
+          "Height",
+          {
+            "cm": 95
+          }
+        ],
+        [
+          "Depth",
+          {
+            "cm": 102
+          }
+        ]
+      ],
+      "customer": "Check the actual footprint, route questions and room styling without losing the chosen sofa.",
+      "business": "Hypothesis: improve qualified selection and reduce size/access-related cancellations.",
+      "risks": "A two-dimensional rectangle is not a delivery guarantee. Packaging, turns, stairs and manoeuvring space require separate verified data."
+    },
+    "mattresses": {
+      "id": "mattresses",
+      "name": "Mattresses",
+      "prototypeId": "mattress-size-fit-style",
+      "path": "/p/mattress-size-fit-style/",
+      "product": {
+        "id": "A05646",
+        "title": "1000 Pocket Sprung Slumber Essentials Firm Mattress with Memory Foam Topper",
+        "colour": "White",
+        "price": {
+          "minPrice": 180,
+          "maxPrice": 349
+        },
+        "image": "guide-a05646.jpg",
+        "source": "https://www.next.co.uk/style/st097212/a05646",
+        "captured": "2026-12-22",
+        "options": [
+          {
+            "label": "SINGLE",
+            "code": "19",
+            "price": 180
+          },
+          {
+            "label": "SMALL DBLE",
+            "code": "25",
+            "price": 230
+          },
+          {
+            "label": "DOUBLE",
+            "code": "20",
+            "price": 230
+          },
+          {
+            "label": "KING",
+            "code": "21",
+            "price": 290
+          },
+          {
+            "label": "SUPER KING",
+            "code": "22",
+            "price": 349
+          }
+        ],
+        "measurements": [
+          {
+            "name": "SINGLE",
+            "units": [
+              {
+                "name": "cm",
+                "value": "25",
+                "type": "Height"
+              },
+              {
+                "name": "cm",
+                "value": "92",
+                "type": "Width"
+              },
+              {
+                "name": "cm",
+                "value": "192",
+                "type": "Depth"
+              }
+            ]
+          },
+          {
+            "name": "SMALL DBLE",
+            "units": [
+              {
+                "name": "cm",
+                "value": "25",
+                "type": "Height"
+              },
+              {
+                "name": "cm",
+                "value": "122",
+                "type": "Width"
+              },
+              {
+                "name": "cm",
+                "value": "192",
+                "type": "Depth"
+              }
+            ]
+          },
+          {
+            "name": "DOUBLE",
+            "units": [
+              {
+                "name": "cm",
+                "value": "25",
+                "type": "Height"
+              },
+              {
+                "name": "cm",
+                "value": "137",
+                "type": "Width"
+              },
+              {
+                "name": "cm",
+                "value": "192",
+                "type": "Depth"
+              }
+            ]
+          },
+          {
+            "name": "KING",
+            "units": [
+              {
+                "name": "cm",
+                "value": "25",
+                "type": "Height"
+              },
+              {
+                "name": "cm",
+                "value": "152",
+                "type": "Width"
+              },
+              {
+                "name": "cm",
+                "value": "202",
+                "type": "Depth"
+              }
+            ]
+          },
+          {
+            "name": "SUPER KING",
+            "units": [
+              {
+                "name": "cm",
+                "value": "25",
+                "type": "Height"
+              },
+              {
+                "name": "cm",
+                "value": "183",
+                "type": "Width"
+              },
+              {
+                "name": "cm",
+                "value": "202",
+                "type": "Depth"
+              }
+            ]
+          }
+        ],
+        "care": "",
+        "composition": "",
+        "fitNote": ""
+      },
+      "guideLabel": "Size, Fit & Mattress Guide",
+      "fitLink": "Check your bed, mattress depth and comfort preference in our Fit & Buying Guide.",
+      "styleLink": "Build your bed: styling & care",
+      "tabs": [
+        "Size charts & measuring",
+        "Fit & buying guide",
+        "Bed & depth check",
+        "Inspiration & guide"
+      ],
+      "units": "cm",
+      "sources": [
+        "mattress-next",
+        "mattress-product"
+      ],
+      "intro": "A UK size name is a reference. Compare your bed with the actual mattress dimensions for the chosen size.",
+      "chartNote": "UK nominal references are shown first. This mattress’s actual dimensions are deliberately shown separately below; for example its Double is 137 × 192cm, not 135 × 190cm.",
+      "chartColumns": [
+        "UK nominal size",
+        "Width",
+        "Length"
+      ],
+      "chartRows": [
+        [
+          "Single",
+          {
+            "cm": 90
+          },
+          {
+            "cm": 190
+          }
+        ],
+        [
+          "Small double",
+          {
+            "cm": 120
+          },
+          {
+            "cm": 190
+          }
+        ],
+        [
+          "Double",
+          {
+            "cm": 135
+          },
+          {
+            "cm": 190
+          }
+        ],
+        [
+          "King",
+          {
+            "cm": 150
+          },
+          {
+            "cm": 200
+          }
+        ],
+        [
+          "Super king",
+          {
+            "cm": 180
+          },
+          {
+            "cm": 200
+          }
+        ]
+      ],
+      "actual": {
+        "Single": {
+          "width": 92.0,
+          "length": 192.0,
+          "depth": 25.0
+        },
+        "Small double": {
+          "width": 122.0,
+          "length": 192.0,
+          "depth": 25.0
+        },
+        "Double": {
+          "width": 137.0,
+          "length": 192.0,
+          "depth": 25.0
+        },
+        "King": {
+          "width": 152.0,
+          "length": 202.0,
+          "depth": 25.0
+        },
+        "Super king": {
+          "width": 183.0,
+          "length": 202.0,
+          "depth": 25.0
+        }
+      },
+      "customer": "Distinguish the bed-size label, actual mattress dimensions and sheet depth before choosing.",
+      "business": "Hypothesis: reduce compatibility errors and avoidable purchase hesitation.",
+      "risks": "Do not normalise actual dimensions into nominal names or imply a mattress treats a health condition. Bed-maker tolerances and sheet allowances still need checking."
+    },
+    "bedding": {
+      "id": "bedding",
+      "name": "Bedding",
+      "prototypeId": "guide-bedding",
+      "path": "/demo/guide-bedding/",
+      "product": {
+        "id": "138927",
+        "title": "White Cotton Rich Oxford Bed Set",
+        "colour": "White",
+        "price": {
+          "minPrice": 25,
+          "maxPrice": 55
+        },
+        "image": "guide-138927.jpg",
+        "source": "https://www.next.co.uk/style/st218391/138927",
+        "captured": "2026-12-22",
+        "options": [
+          {
+            "label": "SINGLE",
+            "code": "19",
+            "price": 25
+          },
+          {
+            "label": "DOUBLE",
+            "code": "20",
+            "price": 40
+          },
+          {
+            "label": "KING",
+            "code": "21",
+            "price": 45
+          },
+          {
+            "label": "SUPER KING",
+            "code": "22",
+            "price": 55
+          }
+        ],
+        "measurements": [],
+        "care": "Machine washable.",
+        "composition": "Duvet Cover and Pillowcase:80% Cotton,20% Recycled polyester",
+        "fitNote": ""
+      },
+      "guideLabel": "Size & Bedding Guide",
+      "fitLink": "What is included, and will it fit your duvet? Read our Fit & Buying Guide.",
+      "styleLink": "Bedroom styling inspiration",
+      "tabs": [
+        "Size charts & measuring",
+        "Fit & buying guide",
+        "Inspiration & guide"
+      ],
+      "units": "cm",
+      "sources": [
+        "bedding-product"
+      ],
+      "intro": "Match a duvet cover to the duvet insert. Mattress and fitted-sheet dimensions answer a different question.",
+      "chartNote": "Duvet-cover dimensions and set contents from product 138-927. Pillowcases are 75 × 50cm.",
+      "chartColumns": [
+        "Set",
+        "Duvet-cover width",
+        "Duvet-cover length",
+        "Pillowcases"
+      ],
+      "chartRows": [
+        [
+          "Single",
+          {
+            "cm": 135
+          },
+          {
+            "cm": 200
+          },
+          "1"
+        ],
+        [
+          "Double",
+          {
+            "cm": 200
+          },
+          {
+            "cm": 200
+          },
+          "2"
+        ],
+        [
+          "King",
+          {
+            "cm": 230
+          },
+          {
+            "cm": 220
+          },
+          "2"
+        ],
+        [
+          "Super king",
+          {
+            "cm": 260
+          },
+          {
+            "cm": 220
+          },
+          "2"
+        ]
+      ],
+      "customer": "See cover/insert compatibility and exactly what comes in the set from the PDP.",
+      "business": "Hypothesis: reduce wrong-component purchases and uncertainty.",
+      "risks": "Do not use mattress dimensions to recommend duvet covers. Check fabric/care labels and regional naming; do not invent cooling or health claims."
+    }
+  },
+  "imageProvenance": [
+    {
+      "id": "606139",
+      "title": "Push Up Plunge Lace Bras 2 Pack Black/White",
+      "image": "guide-606139.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/606139s.jpg?im=Resize,width=840",
+      "bytes": 59224,
+      "hero_name": "606139s"
+    },
+    {
+      "id": "F77988",
+      "title": "Natural Soft Weave Linen Blend Blackout/Thermal Eyelet Curtains",
+      "image": "guide-f77988.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F77988s.jpg?im=Resize,width=840",
+      "bytes": 230461,
+      "hero_name": "F77988s"
+    },
+    {
+      "id": "Y11679",
+      "title": "Indigo Rinse Blue High Rise Stretch Wide Leg Jeans",
+      "image": "guide-y11679.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/Y11679s.jpg?im=Resize,width=840",
+      "bytes": 92074,
+      "hero_name": "Y11679s"
+    },
+    {
+      "id": "A05646",
+      "title": "1000 Pocket Sprung Slumber Essentials Firm Mattress with Memory Foam Topper",
+      "image": "guide-a05646.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/A05646s.jpg?im=Resize,width=840",
+      "bytes": 137516,
+      "hero_name": "A05646s"
+    },
+    {
+      "id": "138927",
+      "title": "White Cotton Rich Oxford Bed Set",
+      "image": "guide-138927.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/138927s.jpg?im=Resize,width=840",
+      "bytes": 98631,
+      "hero_name": "138927s"
+    },
+    {
+      "id": "H21347",
+      "title": "Black Straight Leg Jeans",
+      "image": "guide-h21347.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/H21347s.jpg?im=Resize,width=840",
+      "bytes": 146247,
+      "hero_name": "H21347s"
+    },
+    {
+      "id": "H24008",
+      "title": "Washed Black Seam Front Barrel Leg Jeans",
+      "image": "guide-h24008.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/H24008s.jpg?im=Resize,width=840",
+      "bytes": 89147,
+      "hero_name": "H24008s"
+    },
+    {
+      "id": "F35057",
+      "title": "Black High Rise Stretch Flare Jeans",
+      "image": "guide-f35057.jpg",
+      "source": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F35057s.jpg?im=Resize,width=840",
+      "bytes": 116626,
+      "hero_name": "F35057s"
+    }
+  ],
+  "braObservedExamples": [
+    {
+      "band": 36,
+      "bust": 37,
+      "result": "36A"
+    },
+    {
+      "band": 34,
+      "bust": 37,
+      "result": "34C"
+    },
+    {
+      "band": 36,
+      "bust": 42,
+      "result": "36E"
+    }
+  ]
+}
