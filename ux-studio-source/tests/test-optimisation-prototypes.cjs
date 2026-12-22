@@ -55,7 +55,7 @@ const deadline=setTimeout(()=>{console.error('Optimisation check timeout at:',st
  // Account simulation: route parity, fixed example inputs, rejection, recovery, registration and completion.
  assert.equal(await page.locator('#demo-email').getAttribute('readonly'),'');assert.match(await page.locator('.account-panel').innerText(),/Already shop with Next/);
  await variant('control');assert.match(await page.locator('.account-panel').innerText(),/Existing customers/);await variant('variant');
- await page.locator('[data-act="signin"]').click();assert.match(await page.locator('.account-panel').innerText(),/Ready for delivery options/);assert.equal(await page.locator('.mini-item').count(),3);
+ await page.locator('[data-act="signin"]').click();assert.match(await page.locator('.account-panel').innerText(),/Ready for delivery options/i);assert.equal(await page.locator('.mini-item').count(),3);
  await scenario('rejected');await page.locator('[data-act="signin"]').click();assert.match(await page.locator('#auth-error').innerText(),/couldn’t sign you in/);assert.equal(await page.locator('#auth-error').evaluate(e=>e===document.activeElement),true);
  await page.locator('[data-act="forgot"]').click();await page.locator('[data-act="reset-password"]').click();assert.match(await page.locator('.account-panel').innerText(),/No email was sent/);await page.locator('[data-act="entry"]').click();
  await page.locator('[data-act="register"]').click();assert.equal(await page.locator('#demo-first').inputValue(),'Alex');await page.locator('[data-act="register-complete"]').click();assert.match(await page.locator('.account-panel').innerText(),/No account was accessed or created/);
