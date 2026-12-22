@@ -1,25 +1,21 @@
 from pathlib import Path
-import json,re,shutil,argparse,urllib.request,urllib.error
-parser=argparse.ArgumentParser();parser.add_argument('--base-path',default='');parser.add_argument('--output',default='docs');parser.add_argument('--refresh-catalogue',action='store_true');args=parser.parse_args()
+import json,re,shutil,argparse
+parser=argparse.ArgumentParser();parser.add_argument('--base-path',default='');parser.add_argument('--output',default='docs');args=parser.parse_args()
 root=Path(__file__).resolve().parents[1];base='/'+args.base_path.strip('/') if args.base_path.strip('/') else '';out=root/args.output
 if out.resolve() in [root.resolve(),(root/'assets').resolve(),(root/'src').resolve()]:raise ValueError('Unsafe output path')
-catalogue=json.loads((root/'data/catalogue-snapshot.json').read_text())
-if args.refresh_catalogue:
- try:
-  with urllib.request.urlopen('https://next-ux-prototypes.rn-whitehead.chatgpt.site/api/catalogue',timeout=20) as r:fresh=json.loads(r.read())
-  if not isinstance(fresh.get('items'),list):raise ValueError('Invalid source catalogue')
-  catalogue=fresh
- except Exception:
-  previous=out/'data/catalogue.json'
-  if previous.exists():catalogue=json.loads(previous.read_text());print('Keeping the last published selection; update source unavailable.')
-  else:print('Using the checked-in public selection snapshot; update source unavailable.')
-known={p['id']:p for p in json.loads((root/'src/catalogue.json').read_text())};public=[]
-for p in catalogue['items']:
- if p['id'] not in known:continue
- if not re.fullmatch(r'[a-z0-9-]+',p['id']):raise ValueError('Invalid prototype ID')
- q={k:known[p['id']][k] for k in ['id','title','bucket','description','path']};q['path']=base+q['path'];public.append(q)
+# GitHub settings are the sole authority. Never overwrite them from the old Sites feed.
+known={p['id']:p for p in json.loads((root/'src/catalogue.json').read_text())}
+settings=json.loads((root/'data/gallery-settings.json').read_text())
+if settings.get('version') != 1 or type(settings.get('revision')) is not int:raise ValueError('Invalid gallery settings')
+visible=settings.get('visible')
+if not isinstance(visible,list) or any(not isinstance(id,str) or id not in known for id in visible) or len(set(visible)) != len(visible):raise ValueError('Unreviewed or duplicate prototype ID')
+public=[]
+for id in visible:
+ if not re.fullmatch(r'[a-z0-9-]+',id):raise ValueError('Invalid prototype ID')
+ q={k:known[id][k] for k in ['id','title','bucket','description','path']};q['path']=base+q['path'];public.append(q)
+catalogue={'revision':settings['revision'],'items':public}
 shutil.rmtree(out,ignore_errors=True);out.mkdir(parents=True);(out/'data/demos').mkdir(parents=True);(out/'assets').mkdir()
-# These are the only top-level assets included; no Workers, studio data, admin or credentials.
+# Only reviewed public assets; the static admin contains no credentials or private studio data.
 for f in (root/'assets').iterdir():
  if f.is_file():shutil.copy(f,out/'assets'/f.name)
 def rewrite_html(text):
@@ -32,9 +28,14 @@ for name in ['index.html','demo.html']:
  t=rewrite_html((root/'src'/name).read_text())
  if name=='index.html':(out/name).write_text(t)
  else:demo_html=t
-for name in ['gallery.css','studio.css']:(out/name).write_text((root/'src'/name).read_text())
+for name in ['gallery.css','studio.css','admin.css']:(out/name).write_text((root/'src'/name).read_text())
 t=(root/'src/gallery.js').read_text().replace("fetch('/api/catalogue')","fetch(SITE_BASE+'/data/catalogue.json')");(out/'gallery.js').write_text('const SITE_BASE='+json.dumps(base)+';\n'+t)
 t=(root/'src/demo.js').read_text();t=t.replace("fetch('/api/demo/'+id)","fetch(SITE_BASE+'/data/demos/'+id+'.json')").replace("location.pathname.split('/').pop()","location.pathname.split('/').filter(Boolean).pop()");t=t.replace("fetch('/api/products?category=sofas')","fetch(SITE_BASE+'/data/products-sofas.json')");t=t.replace('Refresh live catalogue','Load catalogue examples').replace('Checking catalogue…','Loading examples…').replace('Live catalogue','Saved catalogue').replace('Live Next catalogue checked ','Catalogue examples captured ');t=t.replace('new Date(d.checked).toLocaleTimeString()',"new Date(d.checked).toLocaleDateString('en-GB')");(out/'demo.js').write_text('const SITE_BASE='+json.dumps(base)+';\n'+t)
+admin=out/'admin';admin.mkdir();(admin/'index.html').write_text(rewrite_html((root/'src/admin.html').read_text()))
+(out/'admin.js').write_text('const SITE_BASE='+json.dumps(base)+';\n'+(root/'src/admin.js').read_text())
+ordered=list(dict.fromkeys(visible+list(known)))
+admin_items=[{k:known[id][k] for k in ['id','title','bucket','description']} for id in ordered]
+(out/'data/admin-catalogue.json').write_text(json.dumps({'settings':settings,'items':admin_items},ensure_ascii=False,indent=2))
 models=json.loads((root/'src/demos.json').read_text());visible_ids={p['id'] for p in public}
 for p in public:
  original=known[p['id']]['path']

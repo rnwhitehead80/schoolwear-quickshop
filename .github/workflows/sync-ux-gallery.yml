@@ -1,8 +1,8 @@
-name: Refresh UX prototype gallery
+name: Publish UX prototype gallery
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '7,22,37,52 * * * *'
+  issues:
+    types: [opened, edited, reopened]
   push:
     branches: [main]
     paths:
@@ -11,30 +11,62 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: write
 concurrency:
-  group: ux-gallery-refresh
-  cancel-in-progress: true
+  group: ux-gallery-publish
+  cancel-in-progress: false
 jobs:
-  refresh:
+  publish:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.actor == 'rnwhitehead80' &&
+       github.event.sender.id == 345174031 &&
+       github.event.issue.user.id == 345174031 &&
+       github.event.issue.title == 'Publish UX gallery selection')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Refresh public prototype selections
+        with:
+          ref: main
+      - name: Verify publishing permissions and selection behaviour
+        run: python3 ux-studio-source/tests/test-publishing.py
+      - name: Apply owner-confirmed selection
+        if: github.event_name == 'issues'
+        run: python3 ux-studio-source/scripts/gallery-settings.py
+      - name: Build the public gallery and admin
         run: |
-          python3 ux-studio-source/scripts/build-pages.py --base-path schoolwear-quickshop/ux-studio --output ../ux-studio --refresh-catalogue
+          python3 ux-studio-source/scripts/build-pages.py --base-path schoolwear-quickshop/ux-studio --output ../ux-studio
           python3 ux-studio-source/scripts/verify-pages.py --directory ../ux-studio --base-path schoolwear-quickshop/ux-studio
-      - name: Publish changed selections
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test admin controls on desktop and mobile
+        env:
+          NODE_PATH: ${{ runner.temp }}/ux-browser-test/node_modules
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ux-browser-test" --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/ux-browser-test/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/ux-pages-preview/schoolwear-quickshop"
+          ln -s "$GITHUB_WORKSPACE/ux-studio" "$RUNNER_TEMP/ux-pages-preview/schoolwear-quickshop/ux-studio"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ux-pages-preview" >/tmp/ux-admin-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          node ux-studio-source/tests/test-admin-browser.cjs
+      - name: Save the selection and publish
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          if git diff --quiet -- ux-studio; then
-            echo 'Published selection is already up to date.'
-            exit 0
+          if ! git diff --quiet -- ux-studio ux-studio-source/data/gallery-settings.json; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git add -- ux-studio ux-studio-source/data/gallery-settings.json
+            git commit -m 'Publish owner-selected UX prototypes'
+            git push
           fi
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add ux-studio
-          git commit -m 'Refresh published UX prototype selections'
-          git push
           gh api --method POST "repos/$REPOSITORY/pages/builds"
+      - name: Verify deployment and finish the publishing request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: python3 ux-studio-source/scripts/confirm-deployment.py

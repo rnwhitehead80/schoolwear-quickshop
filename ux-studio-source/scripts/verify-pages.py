@@ -17,7 +17,7 @@ for f in out.rglob('*.html'):
 for row in catalogue['items']:
  target=resolve(row['path'],out/'index.html')
  if not target or not target.exists():errors.append('Missing prototype '+row['id'])
-for f in [out/'gallery.js',out/'demo.js']:
+for f in [out/'gallery.js',out/'demo.js',out/'admin.js']:
  t=f.read_text()
  for bad in ['chatgpt.site','/api/catalogue','/api/demo/','/api/products?']:
   if bad in t:errors.append('Unexpected runtime dependency: '+str(f.name)+' '+bad)
@@ -26,6 +26,6 @@ for f in out.rglob('*'):
  t=html.unescape(f.read_text(errors='ignore'))
  for bad in ['rn_whitehead@hotmail.com','richard@next.co.uk','eu.sierra.chat','OGDh1KkBnJ','sierra-unexpected-end-20261222','GALLERY_SYNC_SECRET','PRIVATE_KEY']:
   if bad in t:errors.append('Private content: '+str(f.relative_to(out)))
-for bad in ['admin','worker','drizzle','.openai','source/sierra-audit.json']:
+for bad in ['worker','drizzle','.openai','source/sierra-audit.json']:
  if (out/bad).exists():errors.append('Private route present: '+bad)
 assert not errors,'\n'.join(errors[:25]);print('Verified',len(catalogue['items']),'static prototype routes, local asset links, base paths, sanitisation and no blocked runtime host.')
