@@ -6,6 +6,8 @@ const base=process.env.ADMIN_TEST_URL||'http://127.0.0.1:8765/schoolwear-quicksh
 const routes={
  '05':'test-05-applied-filters','10':'test-10-delivery-clarity','14':'test-14-checkout-prominence','18':'test-18-account-entry'
 };
+let stage='browser startup';
+const deadline=setTimeout(()=>{console.error('Optimisation check timeout at:',stage);process.exit(1)},120000);deadline.unref();
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:390,height:844}});
@@ -15,6 +17,7 @@ const routes={
  const variant=async(v)=>page.locator(`[data-variant="${v}"]`).click();
  const scenario=async(s)=>{await page.locator('[data-act="review"]').first().click();await page.locator('#scenario').selectOption(s);await page.waitForFunction(()=>!document.querySelector('#drawer').open);};
 
+ stage='filter interactions';console.log(stage);
  // Filter state must survive independent removal, cancellation and treatment changes.
  await go('05');assert.equal(await page.locator('#result-count').innerText(),'1 product');
  await page.locator('#chip-colour').click();assert.equal(await page.locator('#result-count').innerText(),'2 products');assert(await page.locator('#chip-length').isVisible());
@@ -27,6 +30,7 @@ const routes={
  assert.match(await page.locator('.results-area').innerText(),/No products match/);await page.locator('#chip-max').click();assert.equal(await page.locator('#result-count').innerText(),'2 products');
  await page.locator('[data-product="W02532"]').first().click();await page.locator('[data-act="quick-add"]').click();assert(await page.locator('#quick-error').isVisible());await page.locator('#quick-size').selectOption('12 R');await page.locator('[data-act="quick-add"]').click();assert.match(await page.locator('#drawer').innerText(),/Added to your bag/);await page.locator('[data-act="close"]').first().click();
 
+ stage='delivery treatments';console.log(stage);
  // Delivery treatment moves the same information and handles unknown values without a fabricated fee.
  await go('10');assert.match(await page.locator('.pdp-content>.delivery-summary').innerText(),/£30/);
  await variant('control');assert.equal(await page.locator('.pdp-content>.delivery-summary').count(),0);await page.locator('.product-details').filter({hasText:'Delivery information'}).locator('summary').click();assert.match(await page.locator('.product-details .delivery-summary').innerText(),/£30/);
@@ -34,6 +38,7 @@ const routes={
  await scenario('unavailable');assert.match(await page.locator('.delivery-summary').innerText(),/temporarily unavailable/);
  await scenario('fashion');await page.locator('#pdp-add').click();assert(await page.locator('#size-error').isVisible());await page.locator('#pdp-size').selectOption('12 R');await variant('control');assert.equal(await page.locator('#pdp-size').inputValue(),'12 R');await variant('variant');await page.locator('#pdp-add').click();assert.match(await page.locator('#drawer').innerText(),/Added to your bag/);await page.locator('[data-act="close"]').first().click();
 
+ stage='bag operations';console.log(stage);
  // Checkout prominence is a layout experiment. All bag operations and the downstream context still work.
  await go('14');await scenario('fashion');assert.equal(await page.locator('#optional-recs').evaluate(e=>e.open),false);
  assert.match(await page.locator('.grand-total').innerText(),/£48.95/);
@@ -46,6 +51,7 @@ const routes={
  await scenario('empty');assert.equal(await page.locator('[data-act="checkout"]').count(),0);assert.match(await page.locator('main').innerText(),/Your bag is empty/);
  await scenario('fashion');await page.locator('#optional-recs summary').click();await page.locator('[data-act="add-recommendation"]').click();assert.equal(await page.locator('.bag-line').count(),3);await page.locator('[data-act="checkout"]').click();await page.waitForURL('**/test-18-account-entry/**');assert.equal(await page.locator('.mini-item').count(),3);
 
+ stage='account recovery';console.log(stage);
  // Account simulation: route parity, fixed example inputs, rejection, recovery, registration and completion.
  assert.equal(await page.locator('#demo-email').getAttribute('readonly'),'');assert.match(await page.locator('.account-panel').innerText(),/Already shop with Next/);
  await variant('control');assert.match(await page.locator('.account-panel').innerText(),/Existing customers/);await variant('variant');
@@ -55,20 +61,22 @@ const routes={
  await page.locator('[data-act="register"]').click();assert.equal(await page.locator('#demo-first').inputValue(),'Alex');await page.locator('[data-act="register-complete"]').click();assert.match(await page.locator('.account-panel').innerText(),/No account was accessed or created/);
  await scenario('service');await page.locator('[data-act="signin"]').click();assert.match(await page.locator('#auth-error').innerText(),/temporarily unavailable/);
 
+ stage='network recovery';console.log(stage);
  // True network failure, then retry with state preserved.
  const failed=await context.newPage();await failed.route('**/assets/optimisation-products.json',r=>r.fulfill({status:503,body:'Unavailable'}));await failed.goto(`${base}/p/${routes['05']}/`);await failed.locator('[data-act="retry"]').waitFor();await failed.unroute('**/assets/optimisation-products.json');await failed.locator('[data-act="retry"]').click();await failed.locator('#result-count').waitFor();assert.equal(await failed.locator('#result-count').innerText(),'1 product');await failed.close();
 
+ stage='responsive layout and assets';console.log(stage);
  // Responsive fit, actual fonts/images, share parameters and reference links.
  const screenshotDir=process.env.OPTIMISATION_SCREENSHOT_DIR;
  if(screenshotDir)await fs.mkdir(screenshotDir,{recursive:true});
  for(const test of Object.keys(routes)){
   await context.clearCookies();await go(test);await page.locator('[data-act="reset"]').click();await variant('variant');
   for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Horizontal overflow: ${test} at ${width}`);}
-  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>document.fonts.ready);assert.match(await page.locator('body').evaluate(e=>getComputedStyle(e).fontFamily),/Next Display Text/);
-  const images=page.locator('main img');for(let i=0;i<await images.count();i++)await images.nth(i).evaluate(e=>e.decode());
+  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Font load timeout')),8000))]));assert.match(await page.locator('body').evaluate(e=>getComputedStyle(e).fontFamily),/Next Display Text/);
+  const images=page.locator('main img');for(let i=0;i<await images.count();i++){await images.nth(i).scrollIntoViewIfNeeded();await images.nth(i).evaluate(e=>Promise.race([e.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Image decode timeout')),8000))]));}await page.evaluate(()=>window.scrollTo(0,0));
   assert(new URL(page.url()).searchParams.get('variant')==='variant');
   if(screenshotDir)await page.screenshot({path:path.join(screenshotDir,`test-${test}-mobile.png`),fullPage:true});
  }
  assert.deepEqual(errors,[]);assert.deepEqual(mutations,[]);
- await browser.close();console.log('Passed four prototypes: filters, focus/cancel, truthful delivery states, bag arithmetic/undo/save, checkout context, account simulations, network recovery, 320–1440px layouts, fonts/images and GET-only requests.');
+ await browser.close();clearTimeout(deadline);console.log('Passed four prototypes: filters, focus/cancel, truthful delivery states, bag arithmetic/undo/save, checkout context, account simulations, network recovery, 320–1440px layouts, fonts/images and GET-only requests.');
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -14,7 +14,7 @@ permissions:
   issues: write
 concurrency:
   group: ux-gallery-publish
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   publish:
     if: >-
@@ -41,6 +41,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test admin controls on desktop and mobile
+        timeout-minutes: 5
         env:
           NODE_PATH: ${{ runner.temp }}/ux-browser-test/node_modules
         run: |
