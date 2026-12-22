@@ -1,0 +1,153 @@
+{
+  "captured": "2026-12-22",
+  "market": "UK",
+  "referenceSource": "https://www.next.co.uk/inspire/mattress-guide/mattress-care",
+  "referenceSizes": {
+    "Single": [
+      90,
+      190
+    ],
+    "Small double": [
+      120,
+      190
+    ],
+    "Double": [
+      135,
+      190
+    ],
+    "King": [
+      150,
+      200
+    ],
+    "Super king": [
+      180,
+      200
+    ]
+  },
+  "items": [
+    {
+      "id": "A05646",
+      "title": "1000 Pocket Sprung Slumber Essentials Firm Mattress with Memory Foam Topper",
+      "firmness": "Firm",
+      "image": "A05646.jpg",
+      "imageSource": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/A05646s.jpg?im=Resize,width=600",
+      "source": "https://www.next.co.uk/style/st097212/a05646",
+      "apiSource": "https://api.nextdirect.com/api/product-aggregator/aggregator/A05646?id=GetStyleByItemNumberForApps_V2&Variables=%7B%22itemNumber%22%3A%22A05646%22%2C%22language%22%3A%22en%22%2C%22realm%22%3A%22next%22%2C%22territory%22%3A%22gb%22%7D",
+      "sizes": {
+        "Single": {
+          "width": 92.0,
+          "length": 192.0,
+          "thickness": 25.0,
+          "status": "captured",
+          "price": 180
+        },
+        "Small double": {
+          "width": 122.0,
+          "length": 192.0,
+          "thickness": 25.0,
+          "status": "captured",
+          "price": 230
+        },
+        "Double": {
+          "width": 137.0,
+          "length": 192.0,
+          "thickness": 25.0,
+          "status": "captured",
+          "price": 230
+        },
+        "King": {
+          "width": 152.0,
+          "length": 202.0,
+          "thickness": 25.0,
+          "status": "captured",
+          "price": 290
+        },
+        "Super king": {
+          "width": 183.0,
+          "length": 202.0,
+          "thickness": 25.0,
+          "status": "captured",
+          "price": 349
+        }
+      }
+    },
+    {
+      "id": "229721",
+      "title": "Laura Ashley White Emsworth 2500 Pocket Sprung Medium Mattress",
+      "firmness": "Medium",
+      "image": "229721.jpg",
+      "imageSource": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/229721s.jpg?im=Resize,width=600",
+      "source": "https://www.next.co.uk/style/es820214/229721",
+      "apiSource": "https://api.nextdirect.com/api/product-aggregator/aggregator/229721?id=GetStyleByItemNumberForApps_V2&Variables=%7B%22itemNumber%22%3A%22229721%22%2C%22language%22%3A%22en%22%2C%22realm%22%3A%22next%22%2C%22territory%22%3A%22gb%22%7D",
+      "sizes": {
+        "Small double": {
+          "width": 120.0,
+          "length": 190.0,
+          "thickness": 28.0,
+          "status": "captured",
+          "price": 699
+        },
+        "Double": {
+          "width": 135.0,
+          "length": 190.0,
+          "thickness": 28.0,
+          "status": "captured",
+          "price": 725
+        },
+        "King": {
+          "width": 150.0,
+          "length": 200.0,
+          "thickness": 28.0,
+          "status": "captured",
+          "price": 799
+        },
+        "Super king": {
+          "width": 180.0,
+          "length": 200.0,
+          "thickness": 28.0,
+          "status": "captured",
+          "price": 875
+        }
+      }
+    },
+    {
+      "id": "G95972",
+      "title": "Sleep Soul Comfort 800 Pocket Sprung Mattress",
+      "firmness": null,
+      "image": "G95972.jpg",
+      "imageSource": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/G95972s.jpg?im=Resize,width=600",
+      "source": "https://www.next.co.uk/style/sv025022/g95972",
+      "apiSource": "https://api.nextdirect.com/api/product-aggregator/aggregator/G95972?id=GetStyleByItemNumberForApps_V2&Variables=%7B%22itemNumber%22%3A%22G95972%22%2C%22language%22%3A%22en%22%2C%22realm%22%3A%22next%22%2C%22territory%22%3A%22gb%22%7D",
+      "sizes": {
+        "Single": {
+          "width": 90.0,
+          "length": 190.0,
+          "thickness": 22.0,
+          "status": "captured",
+          "price": 170
+        },
+        "Small double": {
+          "width": 120.0,
+          "length": 190.0,
+          "thickness": 22.0,
+          "status": "captured",
+          "price": 205
+        },
+        "Double": {
+          "width": null,
+          "length": null,
+          "thickness": null,
+          "status": "confirmation-required",
+          "price": 220
+        },
+        "King": {
+          "width": 150.0,
+          "length": 200.0,
+          "thickness": 22.0,
+          "status": "captured",
+          "price": 280
+        }
+      }
+    }
+  ]
+}

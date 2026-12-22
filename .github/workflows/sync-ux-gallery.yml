@@ -53,6 +53,7 @@ jobs:
           trap 'kill "$SERVER_PID"' EXIT
           node ux-studio-source/tests/test-admin-browser.cjs
           node ux-studio-source/tests/test-first-run-prototypes.cjs
+          node ux-studio-source/tests/test-mattress-prototype.cjs
       - name: Save the selection and publish
         env:
           GH_TOKEN: ${{ github.token }}

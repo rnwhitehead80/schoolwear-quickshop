@@ -408,6 +408,13 @@
       "bucket": "Reiss & Seasons",
       "description": "Compare verified material, silhouette and care facts, retain a size preference, and surface fit and availability uncertainty.",
       "path": "/schoolwear-quickshop/ux-studio/p/reiss-material-fit-study/"
+    },
+    {
+      "id": "mattress-size-fit-style",
+      "title": "Mattresses · Size, Fit & Style",
+      "bucket": "Fit & style",
+      "description": "Compare reference sizes with actual product dimensions, retain comfort preferences, and check sheet depth and finished bed height.",
+      "path": "/schoolwear-quickshop/ux-studio/p/mattress-size-fit-style/"
     }
   ]
 }

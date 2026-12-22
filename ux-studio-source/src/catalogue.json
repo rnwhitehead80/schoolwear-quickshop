@@ -448,5 +448,14 @@
     "path": "/p/reiss-material-fit-study/",
     "visible": false,
     "featured": false
+  },
+  {
+    "id": "mattress-size-fit-style",
+    "title": "Mattresses · Size, Fit & Style",
+    "bucket": "Fit & style",
+    "description": "Compare reference sizes with actual product dimensions, retain comfort preferences, and check sheet depth and finished bed height.",
+    "path": "/p/mattress-size-fit-style/",
+    "visible": false,
+    "featured": false
   }
 ]
