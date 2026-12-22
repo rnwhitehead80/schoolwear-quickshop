@@ -47,6 +47,25 @@ const deadline=setTimeout(()=>{console.error('Optimisation check timeout at:',st
  await variant('variant');assert((await page.locator('.summary-slot').evaluate(e=>e.getBoundingClientRect().top))<(await page.locator('.bag-recs').evaluate(e=>e.getBoundingClientRect().top)));assert.equal(await page.locator('[data-qty-index="0"]').inputValue(),'2');
  await page.locator('[data-remove-index="0"]').click();assert.equal(await page.locator('.bag-line').count(),1);await page.locator('[data-act="undo"]').click();assert.equal(await page.locator('.bag-line').count(),2);assert.equal(await page.locator('[data-qty-index="0"]').inputValue(),'2');
  await page.locator('[data-save-index="0"]').click();assert.equal(await page.locator('.saved-row').count(),1);await page.locator('[data-restore-index="0"]').click();assert.equal(await page.locator('.bag-line').count(),2);
+ // Undo must reverse only its own operation, not a later bag edit, in either treatment.
+ for(const arm of ['control','variant']){
+  await scenario('fashion');await variant(arm);
+  await page.locator('[data-save-index="0"]').click();
+  await page.locator('[data-qty-index="0"]').selectOption('3');
+  await page.locator('[data-act="undo"]').click();
+  assert.equal(await page.locator('.bag-line').count(),2);
+  assert.equal(await page.getByLabel('Quantity for Chocolate Brown Ponte Wide Leg Trousers').inputValue(),'3');
+  assert.equal(await page.locator('.saved-row').count(),0);
+  assert.match(await page.locator('.grand-total').innerText(),/£92.95/);
+  await page.locator('[data-remove-index="0"]').click();
+  await page.getByLabel('Quantity for Chocolate Brown Ponte Wide Leg Trousers').selectOption('2');
+  await page.locator('[data-act="undo"]').click();
+  assert.equal(await page.getByLabel('Quantity for Chocolate Brown Ponte Wide Leg Trousers').inputValue(),'2');
+  assert.match(await page.locator('.grand-total').innerText(),/£70.95/);
+  await page.locator('[data-save-index="0"]').click();
+  await page.locator('[data-restore-index="0"]').click();
+  assert.equal(await page.locator('[data-act="undo"]').count(),0);
+ }
  await scenario('mixed');assert.match(await page.locator('.grand-total').innerText(),/Total before delivery/);assert.match(await page.locator('.order-summary').innerText(),/Confirmed at checkout/);
  await scenario('empty');assert.equal(await page.locator('[data-act="checkout"]').count(),0);assert.match(await page.locator('main').innerText(),/Your bag is empty/);
  await scenario('fashion');await page.locator('#optional-recs summary').click();await page.locator('[data-act="add-recommendation"]').click();assert.equal(await page.locator('.bag-line').count(),3);await page.locator('[data-act="checkout"]').click();await page.waitForURL('**/test-18-account-entry/**');assert.equal(await page.locator('.mini-item').count(),3);
