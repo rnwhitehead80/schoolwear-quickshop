@@ -14,7 +14,7 @@ permissions:
   issues: write
 concurrency:
   group: ux-gallery-publish
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   publish:
     if: >-
