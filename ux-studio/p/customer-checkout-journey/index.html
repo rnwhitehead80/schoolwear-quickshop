@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Checkout Customer Flow V2</title>
+  <style>
+    :root{
+      --ink:#111;
+      --muted:#686868;
+      --line:#dedede;
+      --soft:#f6f6f6;
+      --softer:#fafafa;
+      --ok:#0b6b3a;
+      --warn:#9a5b00;
+      --blue:#0a55c2;
+      --radius:18px;
+      --shadow:0 24px 80px rgba(0,0,0,.16);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Arial, Helvetica, sans-serif;color:var(--ink);background:linear-gradient(135deg,#f4f4f4,#fff 45%,#eeeeee)}
+    button,input{font-family:inherit}
+    .page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;gap:34px}
+    .studio{width:min(1240px,100%);display:grid;grid-template-columns:390px 1fr;gap:34px;align-items:center}
+    .left{display:flex;flex-direction:column;gap:18px}
+    .brand{font-size:34px;letter-spacing:9px;font-weight:700;margin:0}
+    .headline{font-size:40px;line-height:1.02;margin:0;font-weight:700;letter-spacing:-1.4px}
+    .sub{font-size:16px;line-height:1.55;color:var(--muted);margin:0;max-width:360px}
+    .routeSwitch{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.06);width:max-content}
+    .routeSwitch button{border:0;background:transparent;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;color:#555}
+    .routeSwitch button.active{background:#111;color:#fff}
+    .stepList{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,.06);max-width:350px}
+    .stepItem{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;color:#737373;cursor:pointer}
+    .stepItem.active{background:#111;color:#fff}
+    .stepItem.done{color:#111}
+    .dot{width:24px;height:24px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto}
+    .helper{font-size:12px;color:#777;line-height:1.45;max-width:350px;margin:0}
+    .deviceWrap{display:flex;justify-content:center;align-items:center;position:relative}
+    .phone{width:420px;height:858px;background:#111;border-radius:44px;padding:12px;box-shadow:var(--shadow);position:relative}
+    .screen{height:100%;background:#fff;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+    .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:28px;background:#111;border-radius:0 0 18px 18px;z-index:20}
+    .status{height:38px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 7px;font-size:12px;font-weight:700;letter-spacing:.2px}
+    .appHeader{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#fff;flex:0 0 auto}
+    .appLogo{letter-spacing:5px;font-size:17px;font-weight:700}
+    .bagMini{font-size:12px;font-weight:700;border:1px solid #111;border-radius:999px;padding:7px 10px}
+    .viewport{flex:1;overflow:auto;background:#fff;scrollbar-width:none}
+    .viewport::-webkit-scrollbar{display:none}
+    .screenInner{padding:20px 18px 110px;animation:fade .22s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{font-size:12px;color:#777;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+    .title{font-size:28px;line-height:1.06;letter-spacing:-.7px;margin:0 0 10px;font-weight:700}
+    .body{font-size:14px;line-height:1.48;color:#666;margin:0 0 18px}
+    .card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:15px;margin:12px 0}
+    .softCard{border:1px solid #e6e6e6;border-radius:18px;background:#f8f8f8;padding:15px;margin:12px 0}
+    .product{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center}
+    .thumb{height:92px;border-radius:12px;background:linear-gradient(140deg,#ddd,#f7f7f7);position:relative;overflow:hidden}
+    .thumb:before{content:"";position:absolute;width:52px;height:78px;background:#222;left:13px;top:10px;border-radius:18px 18px 8px 8px;box-shadow:0 0 0 16px rgba(0,0,0,.04)}
+    .thumb.home:before{width:58px;height:58px;border-radius:8px;background:#b7aaa2;left:8px;top:18px;box-shadow:50px 10px 0 #d9d2cd}
+    .prodTitle{font-size:14px;font-weight:700;margin:0 0 5px;line-height:1.25}
+    .prodMeta{font-size:12px;color:#777;margin:0 0 5px;line-height:1.4}
+    .price{font-size:15px;font-weight:700;margin:0}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+    .row:last-child{border-bottom:0}
+    .label{font-size:12px;font-weight:700;margin:15px 0 7px;color:#333}
+    input{width:100%;border:1px solid #cfcfcf;border-radius:13px;padding:14px 12px;font-size:15px;background:#fff;outline:none}
+    input:focus{border-color:#111;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+    .inputLine{display:flex;gap:8px}
+    .primary,.secondary,.ghost,.wallet{width:100%;border-radius:14px;border:1px solid #111;padding:15px 14px;font-size:15px;font-weight:700;cursor:pointer;transition:.12s ease}
+    .primary{background:#111;color:#fff}
+    .secondary{background:#fff;color:#111}
+    .ghost{background:#f7f7f7;border-color:#d8d8d8;color:#111}
+    .wallet{display:flex;align-items:center;justify-content:center;gap:8px;background:#111;color:#fff;border-color:#111;margin:8px 0}
+    .wallet.light{background:#fff;color:#111;border-color:#cfcfcf}
+    .appleIcon{font-size:17px;line-height:1}
+    .divider{display:flex;align-items:center;gap:12px;color:#999;font-size:12px;font-weight:700;margin:15px 0}
+    .divider:before,.divider:after{content:"";height:1px;background:#e5e5e5;flex:1}
+    .choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer}
+    .choice.selected{border-color:#111;box-shadow:inset 0 0 0 1px #111;background:#fbfbfb}
+    .choice strong{display:block;font-size:14px;margin-bottom:4px}
+    .choice span{display:block;font-size:12px;color:#777;line-height:1.35}
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #ddd;background:#f7f7f7;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0;color:#333}
+    .ok{color:var(--ok)}
+    .warn{color:var(--warn)}
+    .blue{color:var(--blue)}
+    .suggestions{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:8px;background:#fff}
+    .suggestion{padding:12px 13px;border-bottom:1px solid #eee;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+    .suggestion:last-child{border-bottom:0}
+    .suggestion span{color:#777;font-size:12px}
+    .otp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+    .otp div{height:54px;border:1px solid #111;border-radius:13px;display:grid;place-items:center;font-size:24px;font-weight:700;background:#fff}
+    .sheet{position:absolute;left:14px;right:14px;bottom:86px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 20px 70px rgba(0,0,0,.24);z-index:5;animation:rise .25s ease}
+    @keyframes rise{from{transform:translateY(40px);opacity:.3}to{transform:translateY(0);opacity:1}}
+    .face{width:76px;height:76px;border:3px solid #111;border-radius:22px;margin:6px auto 14px;position:relative}
+    .face:before,.face:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#111;top:22px}.face:before{left:19px}.face:after{right:19px}
+    .face i{position:absolute;width:28px;height:12px;border-bottom:3px solid #111;border-radius:0 0 20px 20px;left:50%;bottom:17px;transform:translateX(-50%)}
+    .bottomNav{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 14px 18px;display:grid;grid-template-columns:1fr 1.5fr;gap:10px;z-index:30}
+    .bottomNav.single{grid-template-columns:1fr}
+    .tiny{font-size:11px;color:#777;line-height:1.4;margin:10px 0 0}
+    .summaryBlock{background:#f7f7f7;border:1px solid #e5e5e5;border-radius:18px;padding:14px;margin:12px 0}
+    .summaryLine{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0}.summaryLine.total{font-size:17px;font-weight:700;border-top:1px solid #ddd;margin-top:8px;padding-top:12px}
+    .progress{height:3px;background:#eee;position:relative}.progress span{position:absolute;left:0;top:0;height:100%;background:#111;transition:.25s ease}
+    .confetti{height:90px;border-radius:20px;background:radial-gradient(circle at 20% 35%,#111 0 4px,transparent 5px),radial-gradient(circle at 65% 20%,#111 0 3px,transparent 4px),radial-gradient(circle at 85% 65%,#111 0 4px,transparent 5px),radial-gradient(circle at 35% 75%,#111 0 3px,transparent 4px),linear-gradient(135deg,#f5f5f5,#fff);display:grid;place-items:center;font-size:32px;margin:14px 0;border:1px solid #e4e4e4}
+    .toast{position:absolute;top:104px;left:20px;right:20px;background:#111;color:#fff;border-radius:16px;padding:13px 14px;font-size:13px;box-shadow:0 16px 50px rgba(0,0,0,.22);z-index:6;animation:fade .22s ease}
+    .miniLink{border:0;background:none;text-decoration:underline;color:#111;font-weight:700;font-size:13px;padding:0;cursor:pointer}
+    .paymentGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.paymentGrid button{min-height:56px}
+    .routeCaption{font-size:12px;color:#777;margin-top:6px;line-height:1.35;display:none}
+    @media (max-width:930px){.page{padding:18px}.studio{grid-template-columns:1fr}.left{align-items:center;text-align:center}.sub,.helper{max-width:560px}.stepList{display:none}.headline{font-size:30px}.phone{width:min(420px,100%);height:810px}.routeCaption{display:block}}
+    @media (max-width:470px){.page{padding:0}.studio{gap:0}.left{padding:18px}.deviceWrap{width:100%}.phone{width:100%;height:calc(100vh - 190px);min-height:640px;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}.notch{display:none}.screenInner{padding-left:16px;padding-right:16px}.headline{display:none}.brand{font-size:24px}.routeSwitch{width:100%;display:grid;grid-template-columns:1fr 1fr}.routeSwitch button{padding:11px 8px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="studio">
+      <aside class="left">
+        <h1 class="brand">NEXT</h1>
+        <h2 class="headline">Checkout as the customer sees it.</h2>
+        <p class="sub">A cleaner, flow-led version with no UX commentary on the customer screens. Toggle between the near-term and medium-term checkout journeys.</p>
+        <div class="routeSwitch" aria-label="Route switch">
+          <button id="nearBtn" class="active">Near-term</button>
+          <button id="mediumBtn">Medium-term</button>
+        </div>
+        <p id="routeCaption" class="routeCaption"></p>
+        <div class="stepList" id="stepList"></div>
+        <p class="helper">Use the phone controls to step through each journey. The screens are intentionally simple and customer-facing only.</p>
+      </aside>
+      <main class="deviceWrap">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="status"><span>9:41</span><span>5G  ◒</span></div>
+            <header class="appHeader"><div class="appLogo">NEXT</div><div class="bagMini">Bag £118</div></header>
+            <div class="progress"><span id="progressBar"></span></div>
+            <div class="viewport" id="viewport"><div class="screenInner" id="screenInner"></div></div>
+            <div id="overlay"></div>
+            <div class="bottomNav" id="bottomNav"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+<script>
+const state = {
+  route:'near',
+  step:0,
+  selectedDelivery:'standard',
+  selectedPayment:'card',
+  addressPicked:false,
+  showSheet:false,
+  toast:''
+};
+
+const routes = {
+  near: {
+    caption:'Near-term: email-first, guest-friendly, OTP, address typeahead, express payments.',
+    steps:[
+      {name:'Bag', render: nearBag, cta:'Checkout'},
+      {name:'Sign in', render: nearSignIn, cta:'Continue'},
+      {name:'One-time code', render: nearOtp, cta:'Verify'},
+      {name:'Delivery address', render: nearAddress, cta:'Use this address'},
+      {name:'Delivery', render: nearDelivery, cta:'Continue'},
+      {name:'Payment', render: nearPayment, cta:'Review order'},
+      {name:'Review', render: nearReview, cta:'Place order'},
+      {name:'Complete', render: complete, cta:'Start again'}
+    ]
+  },
+  medium: {
+    caption:'Medium-term: passkey-first, recognised profile, delivery intelligence and contextual account value.',
+    steps:[
+      {name:'Bag', render: mediumBag, cta:'Checkout faster'},
+      {name:'Recognised', render: mediumRecognised, cta:'Continue'},
+      {name:'Passkey', render: mediumPasskey, cta:'Use Face ID'},
+      {name:'Smart delivery', render: mediumSmartDelivery, cta:'Continue'},
+      {name:'Account value', render: mediumAccountValue, cta:'Continue'},
+      {name:'Payment', render: mediumPayment, cta:'Review order'},
+      {name:'Review', render: mediumReview, cta:'Place order'},
+      {name:'Complete', render: complete, cta:'Start again'}
+    ]
+  }
+};
+
+function money(n){return '£' + n.toFixed(2)}
+function productCard(home=false){return `
+  <div class="card product">
+    <div class="thumb ${home?'home':''}"></div>
+    <div>
+      <p class="prodTitle">${home?'Milan Storage Side Table':'Black Tailored Midi Dress'}</p>
+      <p class="prodMeta">${home?'Oak effect · Qty 1':'Size 12 · Qty 1'}</p>
+      <p class="price">${home?'£45.00':'£73.00'}</p>
+    </div>
+  </div>`}
+function summary(total='£118.00', delivery='Free'){return `
+  <div class="summaryBlock">
+    <div class="summaryLine"><span>Items</span><strong>£118.00</strong></div>
+    <div class="summaryLine"><span>Delivery</span><strong>${delivery}</strong></div>
+    <div class="summaryLine"><span>Returns</span><strong>Free</strong></div>
+    <div class="summaryLine total"><span>Total</span><span>${total}</span></div>
+  </div>`}
+function trust(){return `<span class="pill ok">✓ Free returns</span><span class="pill">Secure checkout</span><span class="pill">Delivery options saved</span>`}
+
+function nearBag(){return `
+  <p class="eyebrow">Shopping bag</p><h2 class="title">Ready to checkout?</h2><p class="body">Choose a faster payment or continue to checkout.</p>
+  ${productCard()}${productCard(true)}
+  <button class="wallet" onclick="toast('Apple Pay selected — customer would confirm in Apple Pay tray')"><span class="appleIcon"></span> Pay</button>
+  <button class="wallet light" onclick="toast('PayPal selected')">PayPal</button>
+  <div class="divider">or</div>
+  ${summary('£118.00','Choose at checkout')}
+  ${trust()}
+`}
+function nearSignIn(){return `
+  <p class="eyebrow">Checkout</p><h2 class="title">What’s your email?</h2><p class="body">We’ll check whether you already have an account. You can still checkout as a guest.</p>
+  <label class="label">Email address</label><input value="alex@example.com" />
+  <div class="softCard"><strong>Welcome back</strong><p class="tiny">Use a one-time code, your password, or continue as a guest.</p></div>
+  <button class="primary" onclick="go(2)">Send one-time code</button>
+  <button class="secondary" onclick="toast('Password reset link sent without leaving checkout')">Forgot password?</button>
+  <button class="ghost" onclick="toast('Guest checkout selected')">Continue as guest</button>
+  <p class="tiny">You can create an account after placing your order.</p>
+`}
+function nearOtp(){return `
+  <p class="eyebrow">One-time password</p><h2 class="title">Enter your code</h2><p class="body">We’ve sent a 4-digit code to alex@example.com.</p>
+  <div class="otp"><div>4</div><div>9</div><div>2</div><div>8</div></div>
+  <button class="secondary" onclick="toast('New code sent')">Send a new code</button>
+  <p class="tiny">This keeps checkout moving even when the customer cannot remember their password.</p>
+`}
+function nearAddress(){return `
+  <p class="eyebrow">Delivery address</p><h2 class="title">Where should we deliver?</h2><p class="body">Search by postcode, street or house name.</p>
+  <label class="label">Address search</label><input value="LE9 9" />
+  <div class="suggestions">
+    <div class="suggestion" onclick="pickAddress()"><strong>12 Brook Lane, Leicester</strong><span>LE9 9AB</span></div>
+    <div class="suggestion" onclick="pickAddress()"><strong>14 Brook Lane, Leicester</strong><span>LE9 9AB</span></div>
+    <div class="suggestion" onclick="pickAddress()"><strong>Brook Lane Farm, Leicester</strong><span>LE9 9AD</span></div>
+  </div>
+  ${state.addressPicked?'<div class="softCard"><strong>12 Brook Lane</strong><p class="tiny">Leicester, LE9 9AB<br/>United Kingdom</p></div>':''}
+  <button class="ghost" onclick="toast('Manual address entry opened')">Enter address manually</button>
+`}
+function nearDelivery(){return `
+  <p class="eyebrow">Delivery</p><h2 class="title">Choose delivery</h2><p class="body">Available options for 12 Brook Lane.</p>
+  ${deliveryChoice('standard','Standard delivery','Arrives Thu 25 Jun · Free')}
+  ${deliveryChoice('nominated','Nominated day','Choose a day from Fri 26 Jun · £4.95')}
+  ${deliveryChoice('collect','Collect from store','Available tomorrow from 2pm · Free')}
+  <div class="softCard"><strong class="ok">Good news</strong><p class="tiny">Your full order can arrive together.</p></div>
+`}
+function deliveryChoice(id,title,desc){return `<button class="choice ${state.selectedDelivery===id?'selected':''}" onclick="selectDelivery('${id}')"><span><strong>${title}</strong><span>${desc}</span></span><b>${state.selectedDelivery===id?'✓':'›'}</b></button>`}
+function nearPayment(){return `
+  <p class="eyebrow">Payment</p><h2 class="title">How would you like to pay?</h2><p class="body">Use an express payment or pay by card.</p>
+  <div class="paymentGrid">
+    <button class="wallet" onclick="selectPayment('Apple Pay')"> Pay</button>
+    <button class="wallet light" onclick="selectPayment('PayPal')">PayPal</button>
+  </div>
+  <div class="divider">or card</div>
+  <label class="label">Card number</label><input value="••••  ••••  ••••  4242" />
+  <div class="inputLine"><div><label class="label">Expiry</label><input value="03/29" /></div><div><label class="label">CVV</label><input value="123" /></div></div>
+  <button class="ghost" onclick="toast('NextPay application shown only when eligible')">Pay with NextPay</button>
+  <p class="tiny">Selected: ${state.selectedPayment==='card'?'Card ending 4242':state.selectedPayment}</p>
+`}
+function nearReview(){return `
+  <p class="eyebrow">Review</p><h2 class="title">Check your order</h2><p class="body">You can still edit delivery, address or payment before placing the order.</p>
+  <div class="card"><div class="row"><span>Deliver to</span><strong>12 Brook Lane</strong></div><div class="row"><span>Delivery</span><strong>${state.selectedDelivery==='standard'?'Thu 25 Jun':state.selectedDelivery==='collect'?'Collect tomorrow':'Nominated day'}</strong></div><div class="row"><span>Payment</span><strong>${state.selectedPayment==='card'?'Card •••• 4242':state.selectedPayment}</strong></div></div>
+  ${summary('£118.00', state.selectedDelivery==='nominated'?'£4.95':'Free')}
+  <p class="tiny">By placing your order, you agree to Next’s terms and returns policy.</p>
+`}
+
+function mediumBag(){return `
+  <p class="eyebrow">Shopping bag</p><h2 class="title">Checkout faster with Next.</h2><p class="body">Your bag is ready. Sign in securely to use saved delivery and payment preferences.</p>
+  ${productCard()}${productCard(true)}
+  <button class="wallet" onclick="go(1)">Continue with Next</button>
+  <button class="wallet light" onclick="toast('Apple Pay selected — customer would confirm in Apple Pay tray')"> Pay</button>
+  ${summary('£118.00','Choose at checkout')}
+`}
+function mediumRecognised(){return `
+  <p class="eyebrow">Welcome back</p><h2 class="title">Hi Alex.</h2><p class="body">We’ve found your Next account. Use Face ID to continue.</p>
+  <div class="card"><div class="row"><span>Email</span><strong>r••••••@email.com</strong></div><div class="row"><span>Saved address</span><strong>Leicester</strong></div><div class="row"><span>Usual delivery</span><strong>Home delivery</strong></div></div>
+  <button class="primary" onclick="openPasskey()">Use Face ID</button>
+  <button class="secondary" onclick="toast('One-time code sent')">Use one-time code instead</button>
+  <button class="ghost" onclick="toast('Guest checkout selected')">Checkout as guest</button>
+`}
+function mediumPasskey(){return `
+  <p class="eyebrow">Secure sign in</p><h2 class="title">Confirm it’s you.</h2><p class="body">Use your device passkey to sign in without a password.</p>
+  <div class="softCard" style="text-align:center;padding:28px 15px"><div class="face"><i></i></div><strong>Face ID for Next</strong><p class="tiny">Continue as Alex Morgan</p></div>
+  <button class="primary" onclick="toast('Face ID confirmed'); setTimeout(()=>go(3),300)">Confirm with Face ID</button>
+  ${state.showSheet?passkeySheet():''}
+`}
+function passkeySheet(){return `<div class="sheet"><div class="face"><i></i></div><h3 style="margin:0;text-align:center">Face ID</h3><p class="body" style="text-align:center;margin:8px 0 16px">Sign in to Next with your saved passkey.</p><button class="primary" onclick="closePasskeyAndGo()">Continue</button></div>`}
+function mediumSmartDelivery(){return `
+  <p class="eyebrow">Delivery</p><h2 class="title">Best delivery for this order.</h2><p class="body">Based on your saved preferences and item availability.</p>
+  ${deliveryChoice('standard','Recommended: Home delivery','Arrives together Thu 25 Jun · Free with Unlimited')}
+  ${deliveryChoice('collect','Collect from store','Available tomorrow from 2pm · Free')}
+  ${deliveryChoice('nominated','Nominated day','Choose a date · £4.95')}
+  <div class="softCard"><span class="pill ok">✓ Next Unlimited applied</span><span class="pill">Saved safe place</span><p class="tiny">Leave with neighbour if not in.</p></div>
+`}
+function mediumAccountValue(){return `
+  <p class="eyebrow">Your Next benefits</p><h2 class="title">A few useful options.</h2><p class="body">Only the relevant benefits are shown before payment.</p>
+  <button class="choice selected"><span><strong>Next Unlimited active</strong><span>Free delivery applied to this order.</span></span><b>✓</b></button>
+  <button class="choice" onclick="toast('NextPay shown as a contextual payment option')"><span><strong>Use NextPay?</strong><span>Spread the cost with your existing account.</span></span><b>›</b></button>
+  <button class="choice" onclick="toast('Updates will be sent by email and app notification')"><span><strong>Order updates</strong><span>Email and app notifications.</span></span><b>✓</b></button>
+`}
+function mediumPayment(){return `
+  <p class="eyebrow">Payment</p><h2 class="title">Choose payment.</h2><p class="body">Your most likely payment is ready. Other options are available.</p>
+  <button class="choice selected" onclick="selectPayment('Apple Pay')"><span><strong>Apple Pay</strong><span>Fastest for this device</span></span><b>✓</b></button>
+  <button class="choice" onclick="selectPayment('NextPay')"><span><strong>NextPay</strong><span>Use your Next credit account</span></span><b>›</b></button>
+  <button class="choice" onclick="selectPayment('Card ending 4242')"><span><strong>Card ending 4242</strong><span>Saved card</span></span><b>›</b></button>
+  <button class="choice" onclick="selectPayment('PayPal')"><span><strong>PayPal</strong><span>Alternative payment</span></span><b>›</b></button>
+`}
+function mediumReview(){return `
+  <p class="eyebrow">Review</p><h2 class="title">Ready to place order.</h2><p class="body">Delivery, address and payment are set from your saved preferences.</p>
+  <div class="card"><div class="row"><span>Deliver to</span><strong>12 Brook Lane</strong></div><div class="row"><span>Delivery</span><strong>Thu 25 Jun</strong></div><div class="row"><span>Benefit</span><strong>Unlimited applied</strong></div><div class="row"><span>Payment</span><strong>${state.selectedPayment==='card'?'Apple Pay':state.selectedPayment}</strong></div></div>
+  ${summary('£118.00','Free')}
+  <p class="tiny">You’ll get app and email updates after purchase.</p>
+`}
+function complete(){return `
+  <p class="eyebrow">Order placed</p><h2 class="title">Thanks, Alex.</h2><p class="body">Your order has been placed and confirmation has been sent by email.</p>
+  <div class="confetti">✓</div>
+  <div class="card"><div class="row"><span>Order number</span><strong>NXT-284719</strong></div><div class="row"><span>Delivery</span><strong>Thu 25 Jun</strong></div><div class="row"><span>Total</span><strong>£118.00</strong></div></div>
+  <button class="primary" onclick="toast('Track order opened')">Track order</button>
+  ${state.route==='near'?'<button class="secondary" onclick="toast(\'Account created from order details\')">Create an account from this order</button>':'<button class="secondary" onclick="toast(\'Saved to your Next account\')">View in My Account</button>'}
+`}
+
+function render(){
+  const route = routes[state.route];
+  const step = route.steps[state.step];
+  document.getElementById('routeCaption').textContent = route.caption;
+  document.getElementById('screenInner').innerHTML = step.render();
+  document.getElementById('progressBar').style.width = ((state.step+1)/route.steps.length*100)+'%';
+  document.getElementById('nearBtn').classList.toggle('active',state.route==='near');
+  document.getElementById('mediumBtn').classList.toggle('active',state.route==='medium');
+  document.getElementById('stepList').innerHTML = route.steps.map((s,i)=>`<div class="stepItem ${i===state.step?'active':''} ${i<state.step?'done':''}" onclick="jump(${i})"><span class="dot">${i<state.step?'✓':i+1}</span><span>${s.name}</span></div>`).join('');
+  document.getElementById('bottomNav').className = 'bottomNav '+(state.step===0?'single':'');
+  document.getElementById('bottomNav').innerHTML = (state.step===0?'':`<button class="secondary" onclick="back()">Back</button>`) + `<button class="primary" onclick="nextAction()">${step.cta}</button>`;
+  document.getElementById('overlay').innerHTML = state.toast?`<div class="toast">${state.toast}</div>`:'';
+  const vp = document.getElementById('viewport'); vp.scrollTop=0;
+}
+function go(i){state.step=i;state.showSheet=false;render()}
+function jump(i){state.step=i;state.showSheet=false;render()}
+function back(){if(state.step>0){state.step--;state.showSheet=false;render()}}
+function nextAction(){
+  const max = routes[state.route].steps.length-1;
+  if(state.step===max){state.step=0;state.selectedPayment='card';state.selectedDelivery='standard';state.addressPicked=false;state.showSheet=false;render();return}
+  if(state.route==='medium' && state.step===2){state.showSheet=true;render();return}
+  state.step++;state.showSheet=false;render();
+}
+function selectDelivery(id){state.selectedDelivery=id;render()}
+function selectPayment(id){state.selectedPayment=id;toast(id+' selected')}
+function pickAddress(){state.addressPicked=true;toast('Address selected')}
+function openPasskey(){state.showSheet=true;render()}
+function closePasskeyAndGo(){state.showSheet=false;state.step=3;render()}
+function toast(msg){state.toast=msg;render();setTimeout(()=>{state.toast='';render()},1500)}
+document.getElementById('nearBtn').addEventListener('click',()=>{state.route='near';state.step=0;state.showSheet=false;render()});
+document.getElementById('mediumBtn').addEventListener('click',()=>{state.route='medium';state.step=0;state.showSheet=false;render()});
+render();
+</script>
+</body>
+</html>

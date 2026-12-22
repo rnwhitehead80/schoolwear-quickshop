@@ -1,0 +1,1212 @@
+{
+  "source": "Saved Next catalogue examples; not live stock or delivery",
+  "checked": "2026-12-22T10:56:55.661Z",
+  "filters": [
+    {
+      "options": [
+        {
+          "n": "New In",
+          "v": "feat:newin",
+          "c": 43
+        }
+      ],
+      "name": "feat",
+      "displayName": "Feat",
+      "type": "feat"
+    },
+    {
+      "options": [
+        {
+          "n": "Corner",
+          "v": "sofatype:corner",
+          "c": 26026
+        },
+        {
+          "n": "Chair",
+          "v": "sofatype:chair",
+          "c": 12019
+        },
+        {
+          "n": "3 Seater Sofa",
+          "v": "sofatype:3seatersofa",
+          "c": 11068
+        },
+        {
+          "n": "2 Seater Sofa",
+          "v": "sofatype:2seatersofa",
+          "c": 9703
+        },
+        {
+          "n": "Foot Stool",
+          "v": "sofatype:footstool",
+          "c": 5740
+        },
+        {
+          "n": "4 Seater Sofa",
+          "v": "sofatype:4seatersofa",
+          "c": 4310
+        },
+        {
+          "n": "Fabric By The Roll",
+          "v": "sofatype:fabricbytheroll",
+          "c": 2127
+        },
+        {
+          "n": "Chaise",
+          "v": "sofatype:chaise",
+          "c": 845
+        }
+      ],
+      "name": "sofatype",
+      "displayName": "Sofa Type",
+      "type": "filter"
+    },
+    {
+      "options": [
+        {
+          "n": "Natural",
+          "v": "fabriccolour:natural",
+          "c": 24798
+        },
+        {
+          "n": "Green",
+          "v": "fabriccolour:green",
+          "c": 11456
+        },
+        {
+          "n": "Blue",
+          "v": "fabriccolour:blue",
+          "c": 11200
+        },
+        {
+          "n": "Grey",
+          "v": "fabriccolour:grey",
+          "c": 10518
+        },
+        {
+          "n": "Pink",
+          "v": "fabriccolour:pink",
+          "c": 3788
+        },
+        {
+          "n": "Orange",
+          "v": "fabriccolour:orange",
+          "c": 2263
+        },
+        {
+          "n": "Purple",
+          "v": "fabriccolour:purple",
+          "c": 2088
+        },
+        {
+          "n": "Brown",
+          "v": "fabriccolour:brown",
+          "c": 1905
+        },
+        {
+          "n": "Red",
+          "v": "fabriccolour:red",
+          "c": 1823
+        },
+        {
+          "n": "Yellow",
+          "v": "fabriccolour:yellow",
+          "c": 1676
+        },
+        {
+          "n": "Black",
+          "v": "fabriccolour:black",
+          "c": 675
+        },
+        {
+          "n": "Teal",
+          "v": "fabriccolour:teal",
+          "c": 259
+        },
+        {
+          "n": "Cream",
+          "v": "fabriccolour:cream",
+          "c": 97
+        },
+        {
+          "n": "White",
+          "v": "fabriccolour:white",
+          "c": 46
+        },
+        {
+          "n": "Mink",
+          "v": "fabriccolour:mink",
+          "c": 28
+        }
+      ],
+      "name": "fabriccolour",
+      "displayName": "Fabric Colour",
+      "type": "filter"
+    },
+    {
+      "options": [
+        {
+          "n": "Stamford",
+          "v": "sofarange:stamford",
+          "c": 5722
+        },
+        {
+          "n": "Houghton",
+          "v": "sofarange:houghton",
+          "c": 5013
+        },
+        {
+          "n": "Noa",
+          "v": "sofarange:noa",
+          "c": 4105
+        },
+        {
+          "n": "Orlo",
+          "v": "sofarange:orlo",
+          "c": 3153
+        },
+        {
+          "n": "Wilson",
+          "v": "sofarange:wilson",
+          "c": 2967
+        },
+        {
+          "n": "Lynden By Laura Ashley",
+          "v": "sofarange:lyndenbylauraashley",
+          "c": 2934
+        },
+        {
+          "n": "Ashford",
+          "v": "sofarange:ashford",
+          "c": 2816
+        },
+        {
+          "n": "Hartley",
+          "v": "sofarange:hartley",
+          "c": 2368
+        },
+        {
+          "n": "Gosford II",
+          "v": "sofarange:gosfordii",
+          "c": 2262
+        },
+        {
+          "n": "Hutton",
+          "v": "sofarange:hutton",
+          "c": 2251
+        },
+        {
+          "n": "Novella",
+          "v": "sofarange:novella",
+          "c": 2244
+        },
+        {
+          "n": "Campbell",
+          "v": "sofarange:campbell",
+          "c": 2001
+        },
+        {
+          "n": "The Snuggle Grand",
+          "v": "sofarange:thesnugglegrand",
+          "c": 1992
+        },
+        {
+          "n": "Michigan II",
+          "v": "sofarange:michiganii",
+          "c": 1951
+        },
+        {
+          "n": "Fabric by Metre",
+          "v": "sofarange:fabricbymetre",
+          "c": 1814
+        },
+        {
+          "n": "Marford By Laura Ashley",
+          "v": "sofarange:marfordbylauraashley",
+          "c": 1541
+        },
+        {
+          "n": "Bodie",
+          "v": "sofarange:bodie",
+          "c": 1506
+        },
+        {
+          "n": "Parker",
+          "v": "sofarange:parker",
+          "c": 1462
+        },
+        {
+          "n": "Gloucester By Laura Ashley",
+          "v": "sofarange:gloucesterbylauraashley",
+          "c": 1403
+        },
+        {
+          "n": "nomad",
+          "v": "sofarange:nomad",
+          "c": 1312
+        },
+        {
+          "n": "Heath",
+          "v": "sofarange:heath",
+          "c": 1249
+        },
+        {
+          "n": "Farndon Grand",
+          "v": "sofarange:farndongrand",
+          "c": 1165
+        },
+        {
+          "n": "Sadie",
+          "v": "sofarange:sadie",
+          "c": 1019
+        },
+        {
+          "n": "Mallory",
+          "v": "sofarange:mallory",
+          "c": 1007
+        },
+        {
+          "n": "Erin",
+          "v": "sofarange:erin",
+          "c": 994
+        },
+        {
+          "n": "Ingrid",
+          "v": "sofarange:ingrid",
+          "c": 960
+        },
+        {
+          "n": "Hayden",
+          "v": "sofarange:hayden",
+          "c": 830
+        },
+        {
+          "n": "The Cuddle",
+          "v": "sofarange:thecuddle",
+          "c": 777
+        },
+        {
+          "n": "Beaumaris By Laura Ashley",
+          "v": "sofarange:beaumarisbylauraashley",
+          "c": 730
+        },
+        {
+          "n": "Kingston By Laura Ashley",
+          "v": "sofarange:kingstonbylauraashley",
+          "c": 668
+        },
+        {
+          "n": "Penarth By Laura Ashley",
+          "v": "sofarange:penarthbylauraashley",
+          "c": 597
+        },
+        {
+          "n": "Arden by Laura Ashley",
+          "v": "sofarange:ardenbylauraashley",
+          "c": 591
+        },
+        {
+          "n": "Chatsworth By Laura Ashley",
+          "v": "sofarange:chatsworthbylauraashley",
+          "c": 591
+        },
+        {
+          "n": "Melbourne by Made",
+          "v": "sofarange:melbournebymade",
+          "c": 585
+        },
+        {
+          "n": "Padstow By Laura Ashley",
+          "v": "sofarange:padstowbylauraashley",
+          "c": 570
+        },
+        {
+          "n": "Westerham by Laura Ashley",
+          "v": "sofarange:westerhambylauraashley",
+          "c": 559
+        },
+        {
+          "n": "Odin by Made",
+          "v": "sofarange:odinbymade",
+          "c": 504
+        },
+        {
+          "n": "Hathersage by Laura Ashley",
+          "v": "sofarange:hathersagebylauraashley",
+          "c": 469
+        },
+        {
+          "n": "Casterton By Laura Ashley",
+          "v": "sofarange:castertonbylauraashley",
+          "c": 458
+        },
+        {
+          "n": "Westley By Laura Ashley",
+          "v": "sofarange:westleybylauraashley",
+          "c": 449
+        },
+        {
+          "n": "Ambersham by Laura Ashley",
+          "v": "sofarange:ambershambylauraashley",
+          "c": 444
+        },
+        {
+          "n": "Otis by Made",
+          "v": "sofarange:otisbymade",
+          "c": 354
+        },
+        {
+          "n": "Fabric by the Metre",
+          "v": "sofarange:fabricbythemetre",
+          "c": 313
+        },
+        {
+          "n": "Holloway By Made",
+          "v": "sofarange:hollowaybymade",
+          "c": 294
+        },
+        {
+          "n": "Avalon by Made",
+          "v": "sofarange:avalonbymade",
+          "c": 292
+        },
+        {
+          "n": "Alec by Made",
+          "v": "sofarange:alecbymade",
+          "c": 265
+        },
+        {
+          "n": "Scott by Made",
+          "v": "sofarange:scottbymade",
+          "c": 264
+        },
+        {
+          "n": "Turin by Made",
+          "v": "sofarange:turinbymade",
+          "c": 228
+        },
+        {
+          "n": "Harlow by Made",
+          "v": "sofarange:harlowbymade",
+          "c": 227
+        },
+        {
+          "n": "Flint by Made",
+          "v": "sofarange:flintbymade",
+          "c": 205
+        },
+        {
+          "n": "Rosebury By Nina Campbell",
+          "v": "sofarange:roseburybyninacampbell",
+          "c": 199
+        },
+        {
+          "n": "Brooklyn Leather",
+          "v": "sofarange:brooklynleather",
+          "c": 175
+        },
+        {
+          "n": "Enderby By Laura Ashley",
+          "v": "sofarange:enderbybylauraashley",
+          "c": 147
+        },
+        {
+          "n": "Cambridge By Laura Ashley",
+          "v": "sofarange:cambridgebylauraashley",
+          "c": 145
+        },
+        {
+          "n": "Sweet Pea by Cath Kidston",
+          "v": "sofarange:sweetpeabycathkidston",
+          "c": 145
+        },
+        {
+          "n": "Orlo Leather",
+          "v": "sofarange:orloleather",
+          "c": 135
+        },
+        {
+          "n": "Soma by Made",
+          "v": "sofarange:somabymade",
+          "c": 134
+        },
+        {
+          "n": "Upholstery Cushions",
+          "v": "sofarange:upholsterycushions",
+          "c": 131
+        },
+        {
+          "n": "Campbell Leather",
+          "v": "sofarange:campbellleather",
+          "c": 127
+        },
+        {
+          "n": "The Grace by Rockett St George",
+          "v": "sofarange:thegracebyrockettstgeorge",
+          "c": 127
+        },
+        {
+          "n": "The Bowie by Rockett St George",
+          "v": "sofarange:thebowiebyrockettstgeorge",
+          "c": 118
+        },
+        {
+          "n": "Mallow By Cath Kidston",
+          "v": "sofarange:mallowbycathkidston",
+          "c": 112
+        },
+        {
+          "n": "Malvern",
+          "v": "sofarange:malvern",
+          "c": 111
+        },
+        {
+          "n": "Tedworth by Nina Campbell",
+          "v": "sofarange:tedworthbyninacampbell",
+          "c": 110
+        },
+        {
+          "n": "Whitby by Made",
+          "v": "sofarange:whitbybymade",
+          "c": 106
+        },
+        {
+          "n": "Milner by Nina Campbell",
+          "v": "sofarange:milnerbyninacampbell",
+          "c": 101
+        },
+        {
+          "n": "Bramerton By Nina Campbell",
+          "v": "sofarange:bramertonbyninacampbell",
+          "c": 88
+        },
+        {
+          "n": "Bronx Ii Leather",
+          "v": "sofarange:bronxiileather",
+          "c": 87
+        },
+        {
+          "n": "The Lola by Rockett St George",
+          "v": "sofarange:thelolabyrockettstgeorge",
+          "c": 87
+        },
+        {
+          "n": "Beverley By Laura Ashley",
+          "v": "sofarange:beverleybylauraashley",
+          "c": 67
+        },
+        {
+          "n": "Odella",
+          "v": "sofarange:odella",
+          "c": 34
+        },
+        {
+          "n": "Sherlock",
+          "v": "sofarange:sherlock",
+          "c": 33
+        },
+        {
+          "n": "Haru",
+          "v": "sofarange:haru",
+          "c": 32
+        },
+        {
+          "n": "Odella Leather",
+          "v": "sofarange:odellaleather",
+          "c": 28
+        },
+        {
+          "n": "The Sumptuous",
+          "v": "sofarange:thesumptuous",
+          "c": 25
+        },
+        {
+          "n": "Conway",
+          "v": "sofarange:conway",
+          "c": 24
+        },
+        {
+          "n": "Novara",
+          "v": "sofarange:novara",
+          "c": 18
+        },
+        {
+          "n": "Hampton",
+          "v": "sofarange:hampton",
+          "c": 16
+        },
+        {
+          "n": "Jackson by Made",
+          "v": "sofarange:jacksonbymade",
+          "c": 15
+        },
+        {
+          "n": "Jefferson Leather",
+          "v": "sofarange:jeffersonleather",
+          "c": 15
+        },
+        {
+          "n": "Madeline",
+          "v": "sofarange:madeline",
+          "c": 12
+        },
+        {
+          "n": "Jude",
+          "v": "sofarange:jude",
+          "c": 10
+        },
+        {
+          "n": "Crosby",
+          "v": "sofarange:crosby",
+          "c": 9
+        },
+        {
+          "n": "Maxton",
+          "v": "sofarange:maxton",
+          "c": 9
+        },
+        {
+          "n": "The Stevie by Rockett St George",
+          "v": "sofarange:thesteviebyrockettstgeorge",
+          "c": 8
+        },
+        {
+          "n": "Bronx",
+          "v": "sofarange:bronx",
+          "c": 6
+        },
+        {
+          "n": "Carter",
+          "v": "sofarange:carter",
+          "c": 6
+        },
+        {
+          "n": "Madris by Made",
+          "v": "sofarange:madrisbymade",
+          "c": 6
+        },
+        {
+          "n": "Bronx Hampton",
+          "v": "sofarange:bronxhampton",
+          "c": 4
+        },
+        {
+          "n": "Ellio",
+          "v": "sofarange:ellio",
+          "c": 4
+        },
+        {
+          "n": "Kuta",
+          "v": "sofarange:kuta",
+          "c": 4
+        },
+        {
+          "n": "Alba",
+          "v": "sofarange:alba",
+          "c": 3
+        },
+        {
+          "n": "Bingham",
+          "v": "sofarange:bingham",
+          "c": 3
+        },
+        {
+          "n": "Fran",
+          "v": "sofarange:fran",
+          "c": 3
+        },
+        {
+          "n": "Lars",
+          "v": "sofarange:lars",
+          "c": 3
+        },
+        {
+          "n": "Leonie",
+          "v": "sofarange:leonie",
+          "c": 3
+        },
+        {
+          "n": "Lugani by Made",
+          "v": "sofarange:luganibymade",
+          "c": 3
+        },
+        {
+          "n": "Oakley Leather",
+          "v": "sofarange:oakleyleather",
+          "c": 3
+        },
+        {
+          "n": "Penarth Leather By Laura Ashley",
+          "v": "sofarange:penarthleatherbylauraashley",
+          "c": 3
+        },
+        {
+          "n": "Elara",
+          "v": "sofarange:elara",
+          "c": 2
+        },
+        {
+          "n": "Evie",
+          "v": "sofarange:evie",
+          "c": 2
+        },
+        {
+          "n": "Gosford Leather",
+          "v": "sofarange:gosfordleather",
+          "c": 2
+        },
+        {
+          "n": "Monroe",
+          "v": "sofarange:monroe",
+          "c": 2
+        },
+        {
+          "n": "Seattle",
+          "v": "sofarange:seattle",
+          "c": 2
+        },
+        {
+          "n": "Sierra",
+          "v": "sofarange:sierra",
+          "c": 2
+        },
+        {
+          "n": "Delilah",
+          "v": "sofarange:delilah",
+          "c": 1
+        },
+        {
+          "n": "Elwen",
+          "v": "sofarange:elwen",
+          "c": 1
+        },
+        {
+          "n": "Eva",
+          "v": "sofarange:eva",
+          "c": 1
+        },
+        {
+          "n": "Kimpton",
+          "v": "sofarange:kimpton",
+          "c": 1
+        },
+        {
+          "n": "Lilly",
+          "v": "sofarange:lilly",
+          "c": 1
+        },
+        {
+          "n": "Lina",
+          "v": "sofarange:lina",
+          "c": 1
+        },
+        {
+          "n": "Maya",
+          "v": "sofarange:maya",
+          "c": 1
+        },
+        {
+          "n": "Monaco",
+          "v": "sofarange:monaco",
+          "c": 1
+        },
+        {
+          "n": "Oakham Leather",
+          "v": "sofarange:oakhamleather",
+          "c": 1
+        },
+        {
+          "n": "perfect",
+          "v": "sofarange:perfect",
+          "c": 1
+        },
+        {
+          "n": "Piero",
+          "v": "sofarange:piero",
+          "c": 1
+        },
+        {
+          "n": "Topeka",
+          "v": "sofarange:topeka",
+          "c": 1
+        },
+        {
+          "n": "Willa",
+          "v": "sofarange:willa",
+          "c": 1
+        }
+      ],
+      "name": "sofarange",
+      "displayName": "Sofa Range",
+      "type": "filter"
+    },
+    {
+      "options": [
+        {
+          "n": "Fabric",
+          "v": "fabrictype:fabric",
+          "c": 68126
+        },
+        {
+          "n": "Leather",
+          "v": "fabrictype:leather",
+          "c": 1705
+        },
+        {
+          "n": "Faux Leather",
+          "v": "fabrictype:fauxleather",
+          "c": 1269
+        }
+      ],
+      "name": "fabrictype",
+      "displayName": "Fabric Type",
+      "type": "filter"
+    },
+    {
+      "options": [
+        {
+          "n": "Next",
+          "v": "brand:next",
+          "c": 54059
+        },
+        {
+          "n": "Laura Ashley",
+          "v": "brand:lauraashley",
+          "c": 12426
+        },
+        {
+          "n": "Made.com",
+          "v": "brand:madecom",
+          "c": 3609
+        },
+        {
+          "n": "Nina Campbell",
+          "v": "brand:ninacampbell",
+          "c": 525
+        },
+        {
+          "n": "Rockett St George",
+          "v": "brand:rockettstgeorge",
+          "c": 368
+        },
+        {
+          "n": "Harlequin",
+          "v": "brand:harlequin",
+          "c": 266
+        },
+        {
+          "n": "Cath Kidston",
+          "v": "brand:cathkidston",
+          "c": 263
+        },
+        {
+          "n": "Willow Hall",
+          "v": "brand:willowhall",
+          "c": 190
+        },
+        {
+          "n": "Swoon",
+          "v": "brand:swoon",
+          "c": 180
+        },
+        {
+          "n": "Morris and Co",
+          "v": "brand:morrisandco",
+          "c": 112
+        },
+        {
+          "n": "Gallery Home",
+          "v": "brand:galleryhome",
+          "c": 100
+        },
+        {
+          "n": "Barker and Stonehouse",
+          "v": "brand:barkerandstonehouse",
+          "c": 68
+        },
+        {
+          "n": "Jay-Be",
+          "v": "brand:jaybe",
+          "c": 64
+        },
+        {
+          "n": "Aspire Furniture",
+          "v": "brand:aspirefurniture",
+          "c": 63
+        },
+        {
+          "n": "Julian Bowen",
+          "v": "brand:julianbowen",
+          "c": 60
+        },
+        {
+          "n": "Dorel Home",
+          "v": "brand:dorelhome",
+          "c": 54
+        },
+        {
+          "n": "Furniture Box",
+          "v": "brand:furniturebox",
+          "c": 38
+        },
+        {
+          "n": "Desser",
+          "v": "brand:desser",
+          "c": 29
+        },
+        {
+          "n": "Bentley Designs",
+          "v": "brand:bentleydesigns",
+          "c": 15
+        },
+        {
+          "n": "Fifty Five South",
+          "v": "brand:fiftyfivesouth",
+          "c": 13
+        },
+        {
+          "n": "CuddleCo",
+          "v": "brand:cuddleco",
+          "c": 12
+        },
+        {
+          "n": "Obaby",
+          "v": "brand:obaby",
+          "c": 12
+        },
+        {
+          "n": "Novogratz",
+          "v": "brand:novogratz",
+          "c": 10
+        },
+        {
+          "n": "Birlea",
+          "v": "brand:birlea",
+          "c": 9
+        },
+        {
+          "n": "Cotswold Company",
+          "v": "brand:cotswoldcompany",
+          "c": 9
+        },
+        {
+          "n": "Koble",
+          "v": "brand:koble",
+          "c": 9
+        },
+        {
+          "n": "Baby More",
+          "v": "brand:babymore",
+          "c": 8
+        },
+        {
+          "n": "Cult Furniture",
+          "v": "brand:cultfurniture",
+          "c": 8
+        },
+        {
+          "n": "Pacific",
+          "v": "brand:pacific",
+          "c": 8
+        },
+        {
+          "n": "Mamas & Papas",
+          "v": "brand:mamaspapas",
+          "c": 7
+        },
+        {
+          "n": "Nkuku",
+          "v": "brand:nkuku",
+          "c": 7
+        },
+        {
+          "n": "Royalcraft",
+          "v": "brand:royalcraft",
+          "c": 6
+        },
+        {
+          "n": "Cosmo Living",
+          "v": "brand:cosmoliving",
+          "c": 5
+        },
+        {
+          "n": "The Conran Shop",
+          "v": "brand:theconranshop",
+          "c": 5
+        },
+        {
+          "n": "Gaia Baby",
+          "v": "brand:gaiababy",
+          "c": 4
+        },
+        {
+          "n": "Tutti Bambini",
+          "v": "brand:tuttibambini",
+          "c": 4
+        },
+        {
+          "n": "Time4Sleep",
+          "v": "brand:time4sleep",
+          "c": 3
+        },
+        {
+          "n": "Actona",
+          "v": "brand:actona",
+          "c": 2
+        },
+        {
+          "n": "Alphason",
+          "v": "brand:alphason",
+          "c": 2
+        },
+        {
+          "n": "Clarke and Clarke",
+          "v": "brand:clarkeandclarke",
+          "c": 2
+        },
+        {
+          "n": "French Connection",
+          "v": "brand:frenchconnection",
+          "c": 2
+        },
+        {
+          "n": "Ickle Bubba",
+          "v": "brand:icklebubba",
+          "c": 2
+        },
+        {
+          "n": "Shabby Chic by Rachel Ashwell",
+          "v": "brand:shabbychicbyrachelashwell",
+          "c": 2
+        },
+        {
+          "n": "Sosandar",
+          "v": "brand:sosandar",
+          "c": 2
+        },
+        {
+          "n": "Eleanor Bowmer",
+          "v": "brand:eleanorbowmer",
+          "c": 1
+        },
+        {
+          "n": "Lia Gold x Next",
+          "v": "brand:liagoldxnext",
+          "c": 1
+        },
+        {
+          "n": "Little Seeds",
+          "v": "brand:littleseeds",
+          "c": 1
+        },
+        {
+          "n": "Poodle Blonde",
+          "v": "brand:poodleblonde",
+          "c": 1
+        },
+        {
+          "n": "Willis & Gambier",
+          "v": "brand:willisgambier",
+          "c": 1
+        }
+      ],
+      "name": "brand",
+      "displayName": "Brand",
+      "type": "filter"
+    },
+    {
+      "options": [
+        {
+          "n": "Sofa Bed",
+          "v": "feature:sofabed",
+          "c": 3739
+        },
+        {
+          "n": "Recliner",
+          "v": "feature:recliner",
+          "c": 88
+        },
+        {
+          "n": "Highback",
+          "v": "feature:highback",
+          "c": 46
+        },
+        {
+          "n": "Nursing Chairs",
+          "v": "feature:nursingchairs",
+          "c": 39
+        },
+        {
+          "n": "Modular",
+          "v": "feature:modular",
+          "c": 34
+        },
+        {
+          "n": "Swivel",
+          "v": "feature:swivel",
+          "c": 33
+        },
+        {
+          "n": "Rocking Chair",
+          "v": "feature:rockingchair",
+          "c": 13
+        },
+        {
+          "n": "Snuggle",
+          "v": "feature:snuggle",
+          "c": 5
+        }
+      ],
+      "name": "feature",
+      "displayName": "Feature",
+      "type": "filter"
+    },
+    {
+      "options": [
+        {
+          "n": "Chenille",
+          "v": "fabricdesign:chenille",
+          "c": 33715
+        },
+        {
+          "n": "Plain",
+          "v": "fabricdesign:plain",
+          "c": 17663
+        },
+        {
+          "n": "Velvet",
+          "v": "fabricdesign:velvet",
+          "c": 8847
+        },
+        {
+          "n": "Pattern",
+          "v": "fabricdesign:pattern",
+          "c": 5730
+        },
+        {
+          "n": "Stripe",
+          "v": "fabricdesign:stripe",
+          "c": 2586
+        },
+        {
+          "n": "Check",
+          "v": "fabricdesign:check",
+          "c": 607
+        },
+        {
+          "n": "Wool",
+          "v": "fabricdesign:wool",
+          "c": 1
+        }
+      ],
+      "name": "fabricdesign",
+      "displayName": "Fabric Design",
+      "type": "filter"
+    },
+    {
+      "options": [
+        {
+          "n": "Sofas",
+          "v": "category:sofas",
+          "c": 72648
+        }
+      ],
+      "name": "category",
+      "displayName": "Category",
+      "type": "filter"
+    },
+    {
+      "min": 0,
+      "max": 4300,
+      "selectedMin": 0,
+      "selectedMax": 4300,
+      "currencyCode": "GBP",
+      "name": "Price",
+      "displayName": "Price",
+      "type": "price"
+    }
+  ],
+  "total": 72648,
+  "products": [
+    {
+      "title": "Hampton Wooden Accent Chair",
+      "itemNumber": "H13967",
+      "type": "Product"
+    },
+    {
+      "title": "Stamford",
+      "itemNumber": "stamford_28_G15391",
+      "type": "Sofa"
+    },
+    {
+      "title": "Noa Deep Relaxed Sit",
+      "itemNumber": "noadeeprelaxedsit_27_H37060",
+      "type": "Sofa"
+    },
+    {
+      "title": "Ashford",
+      "itemNumber": "ashford_28_W41694",
+      "type": "Sofa"
+    },
+    {
+      "title": "Lucca Swivel Accent Chair",
+      "itemNumber": "508775",
+      "type": "Product"
+    },
+    {
+      "title": "Hampton Wooden Accent Chair",
+      "itemNumber": "Q76934",
+      "type": "Product"
+    }
+  ],
+  "cards": [
+    {
+      "title": "Relaxed Chenille Forest Green Hampton High Back Wooden Accent Chair",
+      "itemNumber": "H13967",
+      "image": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/H13967.jpg",
+      "url": "https://www.next.co.uk/style/ST541215/H13967#H13967",
+      "priceLabel": "£399.00",
+      "stockMessage": null
+    },
+    {
+      "title": "Stamford · Chunky Weave/Mid Natural",
+      "itemNumber": "stamford_28_G15391",
+      "image": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/G15391_28_T24085.jpg",
+      "url": "https://www.next.co.uk/homeware/sofas-chairs/stamford/size-3-seater-sofa-fabric-chunky-weave-mid-natural-feet-large-square-angle-brushed-brass",
+      "priceLabel": "£1,325.00",
+      "stockMessage": null
+    },
+    {
+      "title": "Noa Deep Relaxed Sit · Plush Velvet Easy Clean/Ginger Orange",
+      "itemNumber": "noadeeprelaxedsit_27_H37060",
+      "image": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/H37060_27_C48175.jpg",
+      "url": "https://www.next.co.uk/homeware/sofas-chairs/noa-deep-relaxed-sit/size-3-seater-small-sofa-fabric-plush-velvet-easy-clean-ginger-orange-feet-high-leg-mid",
+      "priceLabel": "£1,299.00",
+      "stockMessage": null
+    },
+    {
+      "title": "Ashford · Chunky Weave/Mid Natural",
+      "itemNumber": "ashford_28_W41694",
+      "image": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/W41694_28_195136.jpg",
+      "url": "https://www.next.co.uk/homeware/sofas-chairs/ashford/size-3-seater-sofa-fabric-chunky-weave-mid-natural-feet-low-turned-light",
+      "priceLabel": "£1,425.00",
+      "stockMessage": null
+    },
+    {
+      "title": "Relaxed Chenille Forest Green Lucca Swivel Accent Chair",
+      "itemNumber": "508775",
+      "image": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/508775.jpg",
+      "url": "https://www.next.co.uk/style/SU016488/508775#508775",
+      "priceLabel": "£475.00",
+      "stockMessage": null
+    },
+    {
+      "title": "Relaxed Chenille Forest Green Hampton Wooden Accent Chair",
+      "itemNumber": "Q76934",
+      "image": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/Q76934.jpg",
+      "url": "https://www.next.co.uk/style/ST541215/Q76934#Q76934",
+      "priceLabel": "£350.00",
+      "stockMessage": null
+    }
+  ]
+}
