@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Next Future Checkout POC</title>
+  <style>
+    :root{
+      --ink:#111;
+      --muted:#626262;
+      --line:#dedede;
+      --soft:#f6f6f6;
+      --paper:#fff;
+      --focus:#1a1a1a;
+      --success:#147a3b;
+      --warn:#8a5a00;
+      --blue:#23405f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:#f3f3f3;
+      letter-spacing:.01em;
+    }
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .shell{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:minmax(320px,430px) minmax(300px,1fr);
+      gap:28px;
+      padding:26px;
+      align-items:start;
+      justify-content:center;
+    }
+    .phone{
+      background:var(--paper);
+      width:100%;
+      max-width:430px;
+      min-height:860px;
+      margin:0 auto;
+      border:1px solid #d7d7d7;
+      box-shadow:0 18px 42px rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+    .topbar{
+      height:54px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 16px;
+      border-bottom:1px solid var(--line);
+      background:#fff;
+      position:sticky;
+      top:0;
+      z-index:2;
+    }
+    .logo{
+      font-size:21px;
+      line-height:1;
+      letter-spacing:.38em;
+      font-weight:400;
+      padding-left:.38em;
+    }
+    .help{
+      font-size:12px;
+      color:var(--muted);
+      text-decoration:underline;
+      background:transparent;
+      border:0;
+      padding:8px;
+    }
+    .screen{
+      padding:18px 18px 28px;
+    }
+    .secure{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    h1{
+      font-size:20px;
+      font-weight:500;
+      margin:0 0 18px;
+      letter-spacing:.02em;
+    }
+    h2{
+      font-size:16px;
+      font-weight:600;
+      margin:22px 0 10px;
+    }
+    h3{
+      font-size:14px;
+      font-weight:600;
+      margin:16px 0 8px;
+    }
+    p{
+      font-size:13px;
+      line-height:1.45;
+      color:var(--muted);
+      margin:8px 0 12px;
+    }
+    .small{
+      font-size:11px;
+      line-height:1.4;
+      color:var(--muted);
+    }
+    .micro{
+      font-size:10px;
+      line-height:1.35;
+      color:#707070;
+    }
+    .label{
+      font-size:12px;
+      color:#222;
+      margin:14px 0 5px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .field{
+      width:100%;
+      height:46px;
+      border:1px solid #a9a9a9;
+      background:#fff;
+      padding:0 12px;
+      border-radius:0;
+      outline:0;
+    }
+    .field:focus{
+      border-color:#111;
+      box-shadow:0 0 0 1px #111;
+    }
+    .field-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .primary{
+      width:100%;
+      min-height:46px;
+      background:#111;
+      color:#fff;
+      border:1px solid #111;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:12px;
+      margin-top:16px;
+      padding:12px 14px;
+    }
+    .primary:disabled{
+      opacity:.35;
+      cursor:not-allowed;
+    }
+    .secondary{
+      width:100%;
+      min-height:44px;
+      background:#fff;
+      color:#111;
+      border:1px solid #111;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:12px;
+      margin-top:10px;
+      padding:12px 14px;
+    }
+    .ghost{
+      background:transparent;
+      border:0;
+      color:#111;
+      text-decoration:underline;
+      padding:8px 0;
+      font-size:12px;
+    }
+    .divider{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin:18px 0;
+      color:var(--muted);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+    }
+    .divider:before,.divider:after{
+      content:"";
+      height:1px;
+      background:var(--line);
+      flex:1;
+    }
+    .express{
+      border:1px solid var(--line);
+      padding:14px;
+      background:#fafafa;
+      margin:10px 0 16px;
+    }
+    .express-title{
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      margin-bottom:8px;
+    }
+    .pay-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:9px;
+      margin-top:10px;
+    }
+    .pay-btn{
+      height:42px;
+      background:#111;
+      color:white;
+      border:1px solid #111;
+      border-radius:4px;
+      font-weight:600;
+      font-size:13px;
+    }
+    .pay-btn.light{
+      background:#fff;
+      color:#111;
+    }
+    .progress{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:0;
+      border:1px solid var(--line);
+      margin:4px 0 18px;
+    }
+    .step{
+      padding:10px 6px;
+      text-align:center;
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      border-right:1px solid var(--line);
+      background:#fff;
+    }
+    .step:last-child{border-right:0}
+    .step.active{
+      background:#111;
+      color:#fff;
+    }
+    .step.done{
+      color:#111;
+      background:#f2f2f2;
+    }
+    .summary-bar{
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      padding:11px 0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin:0 0 16px;
+      font-size:13px;
+      font-weight:700;
+    }
+    .summary-bar button{
+      border:0;
+      background:transparent;
+      text-decoration:underline;
+      font-size:11px;
+      color:#111;
+      padding:3px 0 3px 10px;
+    }
+    .toggle{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      border:1px solid #111;
+      margin:12px 0 18px;
+    }
+    .toggle button{
+      border:0;
+      border-right:1px solid #111;
+      background:#fff;
+      min-height:54px;
+      padding:8px 4px;
+      font-size:12px;
+      line-height:1.25;
+    }
+    .toggle button:last-child{border-right:0}
+    .toggle button.active{
+      background:#111;
+      color:#fff;
+    }
+    .suggestions{
+      border:1px solid var(--line);
+      border-top:0;
+      margin-bottom:12px;
+      background:#fff;
+    }
+    .suggestions button{
+      display:block;
+      width:100%;
+      text-align:left;
+      border:0;
+      border-bottom:1px solid var(--line);
+      background:#fff;
+      padding:12px;
+      font-size:12px;
+      line-height:1.35;
+    }
+    .suggestions button:last-child{border-bottom:0}
+    .card{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:13px;
+      margin:10px 0;
+    }
+    .card.selected{
+      border-color:#111;
+      box-shadow:inset 0 0 0 1px #111;
+    }
+    .card-title{
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:3px;
+    }
+    .pill-row{
+      display:flex;
+      gap:7px;
+      overflow:auto;
+      padding-bottom:4px;
+      margin:10px 0 14px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background:#fff;
+      min-width:58px;
+      padding:9px 10px;
+      text-align:center;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .pill.active{
+      border-color:#111;
+      background:#111;
+      color:#fff;
+    }
+    .check{
+      display:flex;
+      align-items:flex-start;
+      gap:9px;
+      font-size:12px;
+      color:#333;
+      line-height:1.35;
+      margin:12px 0;
+    }
+    .check input{margin-top:1px}
+    .payment-option{
+      border:1px solid var(--line);
+      padding:13px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:8px;
+      background:#fff;
+      text-align:left;
+      width:100%;
+    }
+    .payment-option.active{
+      border-color:#111;
+      box-shadow:inset 0 0 0 1px #111;
+    }
+    .payment-option strong{
+      font-size:13px;
+    }
+    .payment-option span{
+      font-size:11px;
+      color:var(--muted);
+      display:block;
+      margin-top:2px;
+    }
+    .notice{
+      padding:11px 12px;
+      background:#f8f8f8;
+      border-left:3px solid #111;
+      font-size:12px;
+      line-height:1.4;
+      color:#333;
+      margin:12px 0;
+    }
+    .success{
+      border-left-color:var(--success);
+      background:#f5fbf7;
+    }
+    .warn{
+      border-left-color:var(--warn);
+      background:#fffaf0;
+    }
+    .otp-row{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:7px;
+      margin:16px 0;
+    }
+    .otp-cell{
+      height:48px;
+      text-align:center;
+      border:1px solid #111;
+      font-size:20px;
+    }
+    .order{
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      margin-top:20px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns:58px 1fr auto;
+      gap:10px;
+      align-items:start;
+      margin:12px 0;
+    }
+    .thumb{
+      width:58px;
+      height:72px;
+      background:
+        linear-gradient(45deg, #f4d5d8 0 25%, #fff 25% 50%, #f4d5d8 50% 75%, #fff 75%);
+      border:1px solid var(--line);
+    }
+    .price{
+      font-size:13px;
+      font-weight:700;
+    }
+    .ai{
+      position:sticky;
+      top:26px;
+      background:#fff;
+      border:1px solid #d7d7d7;
+      box-shadow:0 18px 42px rgba(0,0,0,.06);
+      padding:22px;
+      max-width:760px;
+    }
+    .ai h2{
+      margin-top:0;
+      font-size:18px;
+    }
+    .flow{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:8px;
+      margin:16px 0;
+    }
+    .flow div{
+      border:1px solid var(--line);
+      padding:9px;
+      font-size:11px;
+      line-height:1.25;
+      background:#fafafa;
+      text-align:center;
+    }
+    .flow div.active{
+      background:#111;
+      color:#fff;
+      border-color:#111;
+    }
+    .logic{
+      margin-top:16px;
+      border-top:1px solid var(--line);
+      padding-top:14px;
+    }
+    .logic-row{
+      display:grid;
+      grid-template-columns:150px 1fr;
+      gap:12px;
+      font-size:12px;
+      padding:8px 0;
+      border-bottom:1px solid #eee;
+    }
+    .logic-row b{font-weight:700}
+    .rec-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin-top:15px;
+    }
+    .rec{
+      border:1px solid var(--line);
+      padding:8px;
+      font-size:11px;
+      line-height:1.25;
+    }
+    .rec .rec-img{
+      height:96px;
+      background:#f3f3f3;
+      margin-bottom:7px;
+    }
+    .timer{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+      font-size:24px;
+      letter-spacing:.05em;
+      margin:8px 0 2px;
+    }
+    .badge{
+      display:inline-block;
+      border:1px solid var(--line);
+      padding:4px 7px;
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#333;
+      background:#fafafa;
+    }
+    .linkline{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:10px;
+    }
+    .hidden{display:none!important}
+    @media (max-width:900px){
+      .shell{
+        display:block;
+        padding:0;
+      }
+      .phone{
+        max-width:none;
+        min-height:100vh;
+        border:0;
+        box-shadow:none;
+      }
+      .ai{
+        position:static;
+        max-width:none;
+        border-left:0;
+        border-right:0;
+        border-bottom:0;
+        box-shadow:none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="phone">
+      <div class="topbar">
+        <button class="help" data-action="back">‹ Back</button>
+        <div class="logo">NEXT</div>
+        <button class="help" data-action="help">Help</button>
+      </div>
+      <div id="app" class="screen"></div>
+    </main>
+    <aside class="ai" id="intel"></aside>
+  </div>
+
+<script>
+const knownEmails = ["alex@example.com","alex@example.com","alex@example.com"];
+const addresses = [
+  "1 Example Road, Exampleton, XX1 1XX",
+  "1 Example Road, Exampleton, XX1 1XX",
+  "1 Example Road, Exampleton, XX1 1XX",
+  "1 Example Road, Exampleton, XX1 1XX",
+  "1 Example Road, Exampleton, XX1 1XX"
+];
+const stores = [
+  {name:"Next Fosse Park", address:"Fosse Park Avenue, Leicester, LE19 1HX", miles:"1.2 miles"},
+  {name:"Next Leicester Highcross", address:"Highcross Shopping Centre, Leicester, LE1 4AN", miles:"5.6 miles"},
+  {name:"EVRI ParcelShop - Enderby", address:"Mill Lane, Enderby, Leicester, LE19 4LX", miles:"0.8 miles"}
+];
+const dates = ["Wed 12th","Thu 13th","Fri 14th","Sat 15th","Sun 16th","Mon 17th"];
+
+const state = {
+  view:"start",
+  history:["start"],
+  email:"alex@example.com",
+  identified:false,
+  signedIn:false,
+  authMode:"",
+  otp:"",
+  firstName:"",
+  lastName:"",
+  marketingEmail:false,
+  marketingSms:false,
+  deliveryMode:"home",
+  deliveryQuery:"",
+  selectedAddress:"",
+  selectedStore:"",
+  selectedDate:"",
+  phone:"",
+  payment:"card",
+  cardOpen:false,
+  sameBilling:true,
+  billingQuery:"",
+  selectedBilling:"",
+  orderOpen:false,
+  social:"",
+  accountCreated:false,
+  routeNote:""
+};
+
+function money(){
+  if(state.deliveryMode==="store") return "£25.00 (Free Store Collection)";
+  if(state.deliveryMode==="parcel") return "£28.50 (Incl. £3.50 ParcelShop)";
+  return "£29.95 (Incl. £4.95 Delivery)";
+}
+
+function setView(view){
+  state.view = view;
+  state.history.push(view);
+  render();
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  if(state.history.length > 1){
+    state.history.pop();
+    state.view = state.history[state.history.length-1];
+    render();
+  }
+}
+
+function progress(active){
+  const steps = ["Your Details","Delivery","Payment"];
+  return `<div class="progress">${steps.map((s,i)=>{
+    const key = i===0?"details":i===1?"delivery":"payment";
+    const cls = key===active ? "active" : (["delivery","payment"].indexOf(active)>["delivery","payment"].indexOf(key) || (active==="delivery" && key==="details") || (active==="payment" && (key==="details"||key==="delivery")) ? "done" : "");
+    return `<div class="step ${cls}">${s}</div>`;
+  }).join("")}</div>`;
+}
+
+function summaryBar(){
+  return `<div class="summary-bar">
+    <span>Total: ${money()}</span>
+    <button data-action="toggleOrder">${state.orderOpen ? "Hide Order" : "View Order"}</button>
+  </div>
+  ${state.orderOpen ? orderSummary() : ""}`;
+}
+
+function expressBlock(){
+  return `<section class="express">
+    <div class="express-title">Express Checkout</div>
+    <p>Express checkout is for home delivery to your Apple Pay, Google Pay or PayPal account address only. For store collection please use standard checkout below.</p>
+    <div class="pay-grid">
+      <button class="pay-btn" data-action="expressPay" data-pay="Apple Pay">Apple Pay</button>
+      <button class="pay-btn light" data-action="expressPay" data-pay="Google Pay">Google Pay</button>
+    </div>
+  </section>`;
+}
+
+function orderSummary(){
+  return `<section class="order">
+    <h3>Your Order</h3>
+    <div class="item">
+      <div class="thumb"></div>
+      <div>
+        <div class="card-title">Pink/White Striped Long Sleeve T Shirt</div>
+        <p class="small">In Stock<br>Size: Small · Quantity: 1</p>
+      </div>
+      <div class="price">£25.00</div>
+    </div>
+    <div class="linkline small"><span>Delivery</span><strong>${state.deliveryMode==="store" ? "FREE" : state.deliveryMode==="parcel" ? "£3.50" : "£4.95"}</strong></div>
+    <div class="linkline"><strong>Total</strong><strong>${money().replace(" (Incl. £4.95 Delivery)","").replace(" (Free Store Collection)","").replace(" (Incl. £3.50 ParcelShop)","")}</strong></div>
+  </section>`;
+}
+
+function start(){
+  return `<div class="secure">Secure Checkout</div>
+    <h1>Sign In / Register</h1>
+    ${expressBlock()}
+    <label class="label">Enter your email to sign in or create a new account</label>
+    <input class="field" id="email" value="${state.email}" placeholder="Email address" inputmode="email" />
+    <button class="primary" data-action="continueEmail">Continue</button>
+    <div class="divider">Or</div>
+    <p>You can create an account after checking out as a guest.</p>
+    <button class="secondary" data-action="guest">Checkout as a guest</button>
+    <div class="notice">
+      <strong>Prototype shortcut:</strong> use <b>alex@example.com</b>, <b>alex@example.com</b> or <b>alex@example.com</b> to trigger the identified-account route.
+    </div>`;
+}
+
+function signIn(){
+  return `<div class="secure">Secure Checkout</div>
+    <h1>Welcome back</h1>
+    <p>Looks like you already have an account with us.</p>
+    <div class="card">
+      <div class="small">Email Address</div>
+      <div class="card-title">${state.email}</div>
+    </div>
+    <label class="label">Enter your password <button class="ghost" data-action="togglePassword">Show</button></label>
+    <input class="field" id="password" type="password" placeholder="Password" />
+    <button class="ghost" data-action="forgotPassword">Forgotten Password</button>
+    <button class="primary" data-action="passwordSignin">Sign In</button>
+    <div class="divider">Or</div>
+    <button class="secondary" data-action="sendOtp">Sign in with one time passcode</button>
+    <p class="small">We’ll send a one time passcode by text message and email that will allow you to sign in.</p>
+    <button class="ghost" data-action="guest">Checkout as a guest instead</button>`;
+}
+
+function otpScreen(){
+  const reset = state.authMode === "reset";
+  const register = state.authMode === "register";
+  return `<div class="secure">Secure Sign In</div>
+    <h1>${register ? "Complete your account" : reset ? "Reset with one time passcode" : "Sign in with one time passcode"}</h1>
+    <div class="notice success">
+      <strong>Next</strong><br>
+      Your one time passcode is <b>639 823</b>
+    </div>
+    <p>We’ve sent a 6 digit code to your mobile ${state.identified ? "(ending 524)" : ""} and to your email address. Enter the code within 30 minutes.</p>
+    <label class="label">One Time Passcode</label>
+    <div class="otp-row">
+      ${[0,1,2,3,4,5].map(i=>`<input class="otp-cell" maxlength="1" data-otp="${i}" value="${state.otp[i]||""}" inputmode="numeric" />`).join("")}
+    </div>
+    <button class="primary" data-action="otpContinue">${register ? "Register Account" : reset ? "Continue" : "Continue"}</button>
+    <div class="linkline">
+      <button class="ghost" data-action="resendOtp">Resend Code</button>
+      ${!register ? `<button class="ghost" data-action="guest">Checkout as guest</button>` : `<button class="ghost" data-action="orderComplete">Not now</button>`}
+    </div>`;
+}
+
+function resetPassword(){
+  return `<div class="secure">Secure Checkout</div>
+    <h1>Create a new password</h1>
+    <p>Your one time passcode has been accepted. Add a new password to finish resetting your account.</p>
+    <label class="label">New password <button class="ghost">Show</button></label>
+    <input class="field" type="password" placeholder="6-12 characters with letters and numbers" />
+    <label class="label">Confirm password</label>
+    <input class="field" type="password" />
+    <button class="primary" data-action="passwordResetComplete">Save password and continue</button>
+    <button class="ghost" data-action="delivery">Skip for now</button>`;
+}
+
+function guestDetails(){
+  return `<div class="secure">Secure Checkout</div>
+    <h1>${state.identified ? "Guest Checkout" : "Guest Checkout"}</h1>
+    ${summaryBar()}
+    ${expressBlock()}
+    ${progress("details")}
+    <p><strong>Required Fields</strong></p>
+    <h2>Your Details</h2>
+    <label class="label">Email Address *</label>
+    <input class="field" id="guestEmail" value="${state.email}" placeholder="Email address" />
+    <p class="small">This is required to send you the order confirmation.</p>
+    <div class="field-row">
+      <div>
+        <label class="label">First Name *</label>
+        <input class="field" id="firstName" value="${state.firstName}" />
+      </div>
+      <div>
+        <label class="label">Last Name *</label>
+        <input class="field" id="lastName" value="${state.lastName}" />
+      </div>
+    </div>
+    <h2>Stay in the know</h2>
+    <p>Get our latest news on upcoming sales, offers, promotions and store events.</p>
+    <label class="check"><input type="checkbox" id="marketingEmail" ${state.marketingEmail?"checked":""}/> Email me updates from Next</label>
+    <label class="check"><input type="checkbox" id="marketingSms" ${state.marketingSms?"checked":""}/> Text me updates from Next</label>
+    <p class="micro">We’ll always keep your information safe and won’t share it with other companies for their marketing purposes. You can ask us to stop at any time.</p>
+    <div class="divider">Or sign up faster</div>
+    <button class="secondary" data-action="social" data-social="Apple">Continue with Apple</button>
+    <button class="secondary" data-action="social" data-social="Google">Continue with Google</button>
+    <button class="primary" data-action="detailsContinue">Continue</button>
+    <p class="micro">By proceeding you agree to the Terms and Conditions. To find out how we process your personal data please see our Privacy and Cookie Policy.</p>`;
+}
+
+function delivery(){
+  const modeTitle = state.deliveryMode==="home" ? "Where would you like us to deliver your parcel?" : state.deliveryMode==="store" ? "Find a Collection Point" : "Find a ParcelShop";
+  const selected = state.deliveryMode==="home" ? state.selectedAddress : state.selectedStore;
+  return `<div class="secure">Secure Checkout</div>
+    <h1>${state.identified && state.signedIn ? "Delivery" : "Guest Checkout"}</h1>
+    ${summaryBar()}
+    ${progress("delivery")}
+    <div class="linkline"><h2 style="margin:0">Delivery</h2><button class="ghost" data-action="editDetails">Change details</button></div>
+    <div class="toggle">
+      <button data-action="mode" data-mode="home" class="${state.deliveryMode==="home"?"active":""}">Home Delivery<br><strong>£4.95</strong></button>
+      <button data-action="mode" data-mode="store" class="${state.deliveryMode==="store"?"active":""}">Store Collection<br><strong>FREE</strong></button>
+      <button data-action="mode" data-mode="parcel" class="${state.deliveryMode==="parcel"?"active":""}">ParcelShop<br><strong>£3.50</strong></button>
+    </div>
+    ${state.deliveryMode==="home" ? nextUnlimited() : ""}
+    <h2>${modeTitle}</h2>
+    <p>${state.deliveryMode==="home" ? "Start typing your address or postcode." : "Collect from your local store, lockers or EVRI Pickup Point. Search by address, town or postcode."}</p>
+    ${selected ? selectedDelivery() : addressSearch()}
+    ${selected ? datePicker() : ""}
+    ${selected ? phoneField() : ""}
+    <button class="primary" data-action="deliveryContinue" ${selected ? "" : "disabled"}>Continue</button>
+    <p class="micro">To make your shopping experience as easy as possible, we will save this delivery option for the next time you place an order where an account exists.</p>`;
+}
+
+function nextUnlimited(){
+  return `<div class="notice">
+    <strong>Enjoy free delivery for just £22.50 per year with Next Unlimited*</strong><br>
+    <button class="ghost">Add to bag</button><br>
+    <span class="micro">T&Cs apply, excludes 2 person furniture delivery.</span>
+  </div>`;
+}
+
+function addressSearch(){
+  const q = state.deliveryQuery;
+  const filtered = q.length > 2 ? addresses.filter(a=>a.toLowerCase().includes(q.toLowerCase().split(",")[0]) || a.toLowerCase().includes("desford")) : [];
+  return `<label class="label">${state.deliveryMode==="home" ? "Start typing your address or postcode" : "Start typing a store name, town or postcode"} *</label>
+    <input class="field" id="deliveryQuery" value="${q}" placeholder="${state.deliveryMode==="home" ? "1 Example Road" : "LE19 4AD"}" />
+    ${filtered.length ? `<div class="suggestions">${filtered.map(a=>`<button data-action="selectAddress" data-address="${escapeAttr(a)}">${a}</button>`).join("")}</div>` : ""}
+    <button class="ghost" data-action="manualAddress">Enter Address Manually</button>`;
+}
+
+function selectedDelivery(){
+  if(state.deliveryMode==="home"){
+    return `<div class="card selected">
+      <div class="small">Delivering to</div>
+      <div class="card-title">${state.selectedAddress}</div>
+      <button class="ghost" data-action="changeAddress">Change Address</button>
+    </div>`;
+  }
+  return `<div>
+    <div class="card selected">
+      <div class="small">Showing stores near</div>
+      <div class="card-title">${state.selectedAddress || state.deliveryQuery || "LE19 4AD"}</div>
+      <button class="ghost" data-action="changeAddress">Change Address</button>
+    </div>
+    <h3>${state.deliveryMode==="store" ? "Next Day Store Collection FREE" : "ParcelShop £3.50"}</h3>
+    <p>Select a pickup location</p>
+    ${stores.map(s=>`<button class="payment-option ${state.selectedStore===s.name?"active":""}" data-action="selectStore" data-store="${escapeAttr(s.name)}">
+      <span><strong>${s.name}</strong><span>${s.address}<br>${s.miles}</span></span>
+      <b>›</b>
+    </button>`).join("")}
+  </div>`;
+}
+
+function datePicker(){
+  return `<h3>${state.deliveryMode==="home" ? "Select Your Delivery Date *" : "Select Your Collection Date"}</h3>
+    <div class="pill-row">${dates.map(d=>`<button class="pill ${state.selectedDate===d?"active":""}" data-action="date" data-date="${d}">${d}</button>`).join("")}</div>
+    <p class="small">${state.deliveryMode==="home" ? "Delivered anytime between 8am–8pm. A 2 hour time slot will be confirmed on the morning of delivery." : "These items are available for collection after 1pm on your collection date and up to 10 days after delivery."}</p>`;
+}
+
+function phoneField(){
+  return `<label class="label">Phone Number for Delivery Updates</label>
+    <input class="field" id="phone" value="${state.phone}" placeholder="+44" inputmode="tel" />`;
+}
+
+function payment(){
+  return `<div class="secure">Secure Payment</div>
+    <h1>${state.identified && state.signedIn ? "Payment" : "Guest Checkout"}</h1>
+    ${summaryBar()}
+    ${progress("payment")}
+    <div class="linkline"><h2 style="margin:0">Payment</h2><button class="ghost" data-action="delivery">Change delivery</button></div>
+    <h3>Pay Later</h3>
+    ${paymentOption("nextpay","nextpay","Shop Now, Pay Later · 24.9% APR Representative variable · 10% off")}
+    ${paymentOption("payin3","pay in 3","3 payments, 3 months · 29.9% APR Representative variable · 10% off")}
+    <h3>Pay Now</h3>
+    ${paymentOption("apple","Apple Pay","Pay quickly using your Apple Pay account")}
+    ${paymentOption("card","Credit / Debit Card","Use Visa, Mastercard or American Express")}
+    ${state.payment==="card" ? cardForm() : ""}
+    ${paymentOption("paypal","PayPal","Pay using your PayPal wallet")}
+    ${paymentOption("google","Google Pay","Pay quickly using your Google Pay account")}
+    ${paymentOption("bank","Pay by Bank","Secure bank transfer")}
+    ${paymentOption("gift","Giftcard / eVoucher","Redeem a Next gift card or eVoucher")}
+    <p class="micro">We will request payment for the full amount on completion of your order. By selecting a payment option you confirm that you have read, understood and accept our Terms & Conditions, Returns Policy and Privacy Policy.</p>`;
+}
+
+function paymentOption(id,title,sub){
+  return `<button class="payment-option ${state.payment===id?"active":""}" data-action="payment" data-payment="${id}">
+    <span><strong>${title}</strong><span>${sub}</span></span><b>${state.payment===id ? "✓" : "›"}</b>
+  </button>`;
+}
+
+function cardForm(){
+  return `<div class="card selected">
+    <label class="check"><input type="checkbox" id="sameBilling" ${state.sameBilling?"checked":""}/> Use Delivery Address as Billing Address</label>
+    ${!state.sameBilling ? billingAddress() : `<p class="small">Billing address: ${state.selectedAddress || "Same as delivery address"}</p>`}
+    <h3>Payment details</h3>
+    <label class="label">Card number *</label>
+    <input class="field" placeholder="1234 1234 1234 1234" inputmode="numeric" />
+    <label class="label">Cardholder’s name *</label>
+    <input class="field" value="${(state.firstName || "ALEX").toUpperCase()} ${(state.lastName || "SMITH").toUpperCase()}" />
+    <div class="field-row">
+      <div>
+        <label class="label">Expiry date *</label>
+        <input class="field" placeholder="MM / YY" />
+      </div>
+      <div>
+        <label class="label">Security code *</label>
+        <input class="field" placeholder="123" inputmode="numeric" />
+      </div>
+    </div>
+    <button class="primary" data-action="payNow">Pay Now</button>
+    <button class="ghost" data-action="cancelCard">Cancel</button>
+  </div>`;
+}
+
+function billingAddress(){
+  const q = state.billingQuery;
+  const filtered = q.length > 2 ? addresses : [];
+  return `<label class="label">Start typing your billing address or postcode</label>
+    <input class="field" id="billingQuery" value="${q}" placeholder="Billing address" />
+    ${filtered.length ? `<div class="suggestions">${filtered.map(a=>`<button data-action="selectBilling" data-address="${escapeAttr(a)}">${a}</button>`).join("")}</div>` : ""}
+    ${state.selectedBilling ? `<p class="small"><strong>Billing address selected:</strong><br>${state.selectedBilling}</p>` : ""}
+    <button class="ghost">Enter Address Manually</button>`;
+}
+
+function complete(){
+  return `<div class="secure">Order Complete</div>
+    <h1>Order Complete</h1>
+    <p>Confirmation will be sent to <strong>${state.email || "alex@example.com"}</strong></p>
+    <button class="ghost">View Details</button>
+    <div class="timer"><span>29</span><span>:</span><span>53</span></div>
+    <p style="text-align:center">Free delivery if you order within<br><span class="small">Terms & Conditions apply</span></p>
+    <div class="notice success">
+      <strong>Get 10% off your next order</strong><br>
+      Enter the One Time Passcode to register and get 10% off your next order.
+    </div>
+    <button class="primary" data-action="registerOtp">Send me a one time passcode</button>
+    <button class="secondary" data-action="restart">Not now</button>
+    <h2>You may also like</h2>
+    <div class="rec-grid">
+      ${["Monochrome Striped Rib Halter Neck Vest","White Relaxed Boxy Tee","Gold Tone Floral Necklace","Forever Comfort Sandals"].map((r,i)=>`<div class="rec"><div class="rec-img"></div><strong>£${[17,10,12,28][i]}</strong><br>${r}</div>`).join("")}
+    </div>`;
+}
+
+function accountComplete(){
+  return `<div class="secure">Account Created</div>
+    <h1>You’re all set</h1>
+    <div class="notice success">Your account has been created and linked to your order.</div>
+    <p>You can now track your order, save delivery preferences and manage returns more easily.</p>
+    <button class="primary" data-action="restart">Back to start</button>`;
+}
+
+function escapeAttr(str){
+  return String(str).replace(/"/g,"&quot;");
+}
+
+function intelligence(){
+  const current = state.view;
+  const activeMap = {
+    start:"Email Identifier",
+    signIn:"Identified Sign In",
+    otp:"OTP",
+    resetPassword:"Password Reset",
+    guestDetails:"Guest Details",
+    delivery:"Delivery Choice",
+    payment:"Payment",
+    complete:"Order Complete",
+    accountComplete:"Account Created"
+  };
+  const chips = ["Email Identifier","Identified Sign In","OTP","Guest Details","Delivery Choice","Payment","Order Complete"];
+  const active = activeMap[current] || "Email Identifier";
+  const status = state.identified ? "Recognised account" : state.email ? "Unrecognised / guest eligible" : "Awaiting email";
+  const route = state.identified && state.signedIn ? "Signed-in checkout" : state.identified ? "Identified customer auth" : "True guest checkout";
+  const addressNote = state.deliveryMode==="store" ? "For collection, the address/search term is used to find nearby stores. It can be saved to the account only after the customer signs in or completes post-purchase registration." : "For home delivery, GBG-style typeahead captures the fulfilment address and can be reused for billing.";
+  document.getElementById("intel").innerHTML = `<h2>POC journey logic</h2>
+    <p>This prototype follows the uploaded progressive checkout journeys, adapted with an identified-email branch that offers password sign-in or one time passcode before moving into delivery and payment.</p>
+    <div class="flow">${chips.map(c=>`<div class="${c===active?"active":""}">${c}</div>`).join("")}</div>
+    <div class="logic">
+      <div class="logic-row"><b>Email status</b><span>${status}</span></div>
+      <div class="logic-row"><b>Route</b><span>${route}</span></div>
+      <div class="logic-row"><b>Delivery mode</b><span>${state.deliveryMode === "home" ? "Home Delivery £4.95" : state.deliveryMode === "store" ? "Store Collection FREE" : "ParcelShop £3.50"}</span></div>
+      <div class="logic-row"><b>Address logic</b><span>${addressNote}</span></div>
+      <div class="logic-row"><b>Progressive profile</b><span>Email first, then name, then delivery/search location, then phone number, then optional post-purchase account creation.</span></div>
+      <div class="logic-row"><b>Express checkout</b><span>Available at entry, but messaged as home-delivery only to avoid collection/address conflicts.</span></div>
+    </div>
+    <h3>Test paths</h3>
+    <p><span class="badge">Known email</span> alex@example.com → password or OTP → delivery → payment.</p>
+    <p><span class="badge">Unknown email</span> anything else → guest details → home, store or parcel → payment.</p>
+    <p><span class="badge">Address typeahead</span> type “23 Desford” to reveal GBG-style suggestions.</p>`;
+}
+
+function render(){
+  let html = "";
+  if(state.view==="start") html = start();
+  if(state.view==="signIn") html = signIn();
+  if(state.view==="otp") html = otpScreen();
+  if(state.view==="resetPassword") html = resetPassword();
+  if(state.view==="guestDetails") html = guestDetails();
+  if(state.view==="delivery") html = delivery();
+  if(state.view==="payment") html = payment();
+  if(state.view==="complete") html = complete();
+  if(state.view==="accountComplete") html = accountComplete();
+  document.getElementById("app").innerHTML = html;
+  intelligence();
+  wireInputs();
+}
+
+function wireInputs(){
+  const bind = (id,key) => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener("input", e => { state[key] = e.target.value; if(id==="deliveryQuery" || id==="billingQuery") render(); });
+  };
+  bind("email","email");
+  bind("guestEmail","email");
+  bind("firstName","firstName");
+  bind("lastName","lastName");
+  bind("deliveryQuery","deliveryQuery");
+  bind("billingQuery","billingQuery");
+  bind("phone","phone");
+  const me = document.getElementById("marketingEmail");
+  if(me) me.addEventListener("change", e=>state.marketingEmail=e.target.checked);
+  const ms = document.getElementById("marketingSms");
+  if(ms) ms.addEventListener("change", e=>state.marketingSms=e.target.checked);
+  const sb = document.getElementById("sameBilling");
+  if(sb) sb.addEventListener("change", e=>{ state.sameBilling=e.target.checked; render(); });
+  document.querySelectorAll("[data-otp]").forEach((el,idx)=>{
+    el.addEventListener("input", e=>{
+      e.target.value = e.target.value.replace(/\D/g,"").slice(0,1);
+      let chars = state.otp.split("");
+      chars[idx] = e.target.value;
+      state.otp = chars.join("");
+      if(e.target.value && idx < 5){
+        const next = document.querySelector(`[data-otp="${idx+1}"]`);
+        if(next) next.focus();
+      }
+    });
+  });
+}
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-action]");
+  if(!btn) return;
+  const action = btn.dataset.action;
+  if(action==="back") return goBack();
+  if(action==="help") return alert("Prototype help: use the buttons to move through the checkout journey. Known emails trigger password or OTP.");
+  if(action==="continueEmail"){
+    state.email = (document.getElementById("email")?.value || state.email).trim();
+    state.identified = knownEmails.includes(state.email.toLowerCase());
+    state.firstName = state.identified ? "Alex" : state.firstName;
+    state.lastName = state.identified ? "Smith" : state.lastName;
+    return setView(state.identified ? "signIn" : "guestDetails");
+  }
+  if(action==="guest"){
+    state.identified = false;
+    state.signedIn = false;
+    return setView("guestDetails");
+  }
+  if(action==="passwordSignin"){
+    state.signedIn = true;
+    state.identified = true;
+    state.authMode = "password";
+    state.firstName = state.firstName || "Alex";
+    state.lastName = state.lastName || "Smith";
+    state.selectedAddress = "1 Example Road, Exampleton, XX1 1XX";
+    state.selectedDate = "Wed 12th";
+    return setView("delivery");
+  }
+  if(action==="sendOtp"){
+    state.authMode = "signin";
+    state.otp = "";
+    return setView("otp");
+  }
+  if(action==="forgotPassword"){
+    state.authMode = "reset";
+    state.otp = "";
+    return setView("otp");
+  }
+  if(action==="otpContinue"){
+    if(state.authMode==="reset") return setView("resetPassword");
+    if(state.authMode==="register"){
+      state.accountCreated = true;
+      return setView("accountComplete");
+    }
+    state.signedIn = true;
+    state.identified = true;
+    state.firstName = state.firstName || "Alex";
+    state.lastName = state.lastName || "Smith";
+    state.selectedAddress = state.selectedAddress || "1 Example Road, Exampleton, XX1 1XX";
+    return setView("delivery");
+  }
+  if(action==="resendOtp"){
+    state.otp = "";
+    render();
+    return alert("A new code has been sent. For this prototype use 639 823.");
+  }
+  if(action==="passwordResetComplete"){
+    state.signedIn = true;
+    state.identified = true;
+    return setView("delivery");
+  }
+  if(action==="delivery") return setView("delivery");
+  if(action==="editDetails") return setView(state.identified && state.signedIn ? "signIn" : "guestDetails");
+  if(action==="detailsContinue"){
+    state.email = document.getElementById("guestEmail")?.value || state.email;
+    state.firstName = document.getElementById("firstName")?.value || state.firstName || "Alex";
+    state.lastName = document.getElementById("lastName")?.value || state.lastName || "Smith";
+    return setView("delivery");
+  }
+  if(action==="social"){
+    state.social = btn.dataset.social;
+    state.firstName = state.firstName || "Alex";
+    state.lastName = state.lastName || "Smith";
+    state.routeNote = `Signed up with ${state.social}`;
+    return setView("delivery");
+  }
+  if(action==="mode"){
+    state.deliveryMode = btn.dataset.mode;
+    state.selectedStore = "";
+    state.selectedAddress = "";
+    state.deliveryQuery = "";
+    return render();
+  }
+  if(action==="selectAddress"){
+    state.selectedAddress = btn.dataset.address;
+    state.deliveryQuery = btn.dataset.address;
+    if(state.deliveryMode!=="home"){
+      state.selectedStore = stores[0].name;
+    }
+    state.selectedDate = state.selectedDate || "Wed 12th";
+    return render();
+  }
+  if(action==="manualAddress"){
+    state.selectedAddress = "1 Example Road, Exampleton, XX1 1XX";
+    state.selectedDate = "Wed 12th";
+    return render();
+  }
+  if(action==="changeAddress"){
+    state.selectedAddress = "";
+    state.selectedStore = "";
+    state.deliveryQuery = "";
+    return render();
+  }
+  if(action==="selectStore"){
+    state.selectedStore = btn.dataset.store;
+    state.selectedDate = state.selectedDate || "Wed 12th";
+    return render();
+  }
+  if(action==="date"){
+    state.selectedDate = btn.dataset.date;
+    return render();
+  }
+  if(action==="deliveryContinue"){
+    state.phone = document.getElementById("phone")?.value || state.phone || "+44 7700 900000";
+    return setView("payment");
+  }
+  if(action==="payment"){
+    state.payment = btn.dataset.payment;
+    if(state.payment !== "card") return setView("complete");
+    return render();
+  }
+  if(action==="payNow") return setView("complete");
+  if(action==="cancelCard"){ state.payment="apple"; return render(); }
+  if(action==="selectBilling"){
+    state.selectedBilling = btn.dataset.address;
+    state.billingQuery = btn.dataset.address;
+    return render();
+  }
+  if(action==="toggleOrder"){
+    state.orderOpen = !state.orderOpen;
+    return render();
+  }
+  if(action==="expressPay"){
+    state.payment = btn.dataset.pay;
+    state.deliveryMode = "home";
+    state.selectedAddress = "Address from " + btn.dataset.pay + " account";
+    return setView("complete");
+  }
+  if(action==="registerOtp"){
+    state.authMode = "register";
+    state.otp = "";
+    return setView("otp");
+  }
+  if(action==="orderComplete") return setView("complete");
+  if(action==="restart"){
+    state.view="start";
+    state.history=["start"];
+    state.identified=false;
+    state.signedIn=false;
+    state.authMode="";
+    state.otp="";
+    state.selectedAddress="";
+    state.selectedStore="";
+    state.deliveryQuery="";
+    state.payment="card";
+    state.orderOpen=false;
+    return render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

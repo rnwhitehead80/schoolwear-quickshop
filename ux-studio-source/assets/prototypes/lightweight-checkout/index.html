@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Next Future Checkout Prototype</title>
+  <style>
+    :root{
+      --ink:#111; --muted:#636363; --soft:#f7f7f7; --line:#dddddd; --panel:#ffffff;
+      --success:#177245; --warn:#8a5a00; --focus:#2f5f9f;
+      --radius:2px; --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; font-size:15px; line-height:1.4}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .topbar{height:64px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:center; position:sticky; top:0; background:#fff; z-index:5}
+    .logo{font-size:28px; letter-spacing:.55em; margin-left:.55em; font-weight:700}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px 18px 60px; display:grid; grid-template-columns:260px 1fr 320px; gap:24px}
+    .rail,.intel{background:var(--soft); border:1px solid var(--line); padding:18px; align-self:start; position:sticky; top:84px}
+    .rail h2,.intel h2{font-size:13px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 14px}
+    .step{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #e7e7e7; color:var(--muted)}
+    .step:last-child{border-bottom:0}
+    .dot{width:22px;height:22px;border-radius:50%;border:1px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:12px;background:#fff;flex:0 0 22px}
+    .step.active{color:var(--ink);font-weight:700}.step.active .dot{background:#111;color:#fff;border-color:#111}.step.done .dot{background:#eee;color:#111}
+    main{min-width:0}.card{border:1px solid var(--line); background:#fff; padding:24px; margin-bottom:18px}.screen{display:none}.screen.active{display:block}
+    .eyebrow{text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-size:12px; margin-bottom:10px}.h1{font-size:30px; line-height:1.15; margin:0 0 10px; font-weight:700}.lead{color:var(--muted); margin:0 0 22px; max-width:650px}.muted{color:var(--muted)}
+    label{font-weight:700; display:block; margin-bottom:7px}.field{width:100%; border:1px solid #9d9d9d; padding:14px 13px; min-height:50px; background:#fff; border-radius:0}.field:focus{outline:2px solid var(--focus); outline-offset:1px}.hint{font-size:13px;color:var(--muted);margin-top:8px}
+    .formrow{margin:16px 0}.row{display:flex;gap:12px}.row>*{flex:1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:1px solid #111; background:#111; color:#fff; min-height:48px; padding:12px 18px; font-weight:700}.btn.secondary{background:#fff;color:#111}.btn.ghost{border-color:transparent;background:transparent;color:#111;text-decoration:underline;padding-left:0}.btn.pay{background:#fff;color:#111; border-color:#aaa; display:flex; justify-content:center; align-items:center; gap:8px; min-width:150px}.btn.small{min-height:38px;padding:8px 12px;font-size:13px}.full{width:100%}.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+    .pillbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.pill{border:1px solid #aaa;background:#fff;padding:14px;text-align:center;font-weight:700}.pill.selected{border-color:#111;box-shadow:inset 0 0 0 2px #111}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.suggestions{border:1px solid var(--line); border-top:0; display:none}.suggestions.show{display:block}.suggestion{padding:12px;border-top:1px solid #eee;background:#fff}.suggestion:hover{background:#f5f5f5}.tick{display:flex;gap:10px;align-items:flex-start;margin:13px 0}.tick input{margin-top:3px}.notice{background:#f7f7f7;border-left:3px solid #111;padding:13px;margin:16px 0}.success{border-left-color:var(--success)}.warn{border-left-color:var(--warn)}
+    .summary{border-top:1px solid var(--line);margin-top:18px}.summary .line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.summary .total{font-size:19px;font-weight:700}.mini{font-size:13px}.panelitem{background:#fff;border:1px solid #e2e2e2;padding:12px;margin-bottom:10px}.panelitem strong{display:block;margin-bottom:4px}.code{display:flex;gap:8px;justify-content:flex-start;margin:16px 0}.code input{width:46px;height:52px;text-align:center;border:1px solid #aaa;font-size:22px}.store{border:1px solid var(--line);padding:14px;margin:10px 0}.storehead{display:flex;justify-content:space-between;gap:12px}.tag{display:inline-block;background:#eee;padding:4px 7px;font-size:12px;margin-top:8px}.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.linklike{background:none;border:0;text-decoration:underline;padding:0;color:#111;font-weight:700}.error{color:#a00000;font-weight:700;margin-top:8px;display:none}.show{display:block}.mobile-title{display:none}
+    @media (max-width:980px){.wrap{grid-template-columns:1fr}.rail,.intel{position:static}.rail{display:none}.mobile-title{display:block}.card{padding:20px}.h1{font-size:25px}.split,.row,.paygrid{grid-template-columns:1fr;display:grid}.pillbar{grid-template-columns:1fr 1fr}.logo{font-size:23px}.topbar{height:56px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="logo">NEXT</div></header>
+  <div class="wrap">
+    <aside class="rail" aria-label="Checkout steps">
+      <h2>Future checkout</h2>
+      <div id="steps"></div>
+    </aside>
+    <main>
+      <div class="mobile-title card"><strong>Future checkout prototype</strong><div class="mini muted">Email-led, guest-friendly, express-payment enabled.</div></div>
+
+      <section id="entry" class="screen active card">
+        <div class="eyebrow">Secure checkout</div><h1 class="h1">Start with your email</h1>
+        <p class="lead">We’ll check if you already have a Next account, then route you to the quickest way to buy.</p>
+        <div class="formrow"><label for="email">Email address</label><input id="email" class="field" placeholder="e.g. alex@example.com" autocomplete="email"><div class="hint">Use <strong>alex@example.com</strong> to see returning customer login. Use any other email for guest checkout.</div><div id="emailError" class="error">Enter an email address to continue.</div></div>
+        <div class="actions"><button class="btn full" onclick="identifyEmail()">Continue</button></div>
+        <div class="divider">or checkout faster</div>
+        <div class="paygrid"><button class="btn pay" onclick="expressPay('Apple Pay')">Apple Pay</button><button class="btn pay" onclick="expressPay('Google Pay')">Google Pay</button><button class="btn pay" onclick="expressPay('PayPal')">PayPal</button><button class="btn pay" onclick="go('social')">Continue with Apple / Google</button></div>
+      </section>
+
+      <section id="login" class="screen card">
+        <div class="eyebrow">Recognised customer</div><h1 class="h1">Welcome back</h1><p class="lead"><span id="knownEmail">alex@example.com</span> already has a Next account. Sign in with a password or use a one-time code.</p>
+        <div class="formrow"><label>Password</label><input class="field" type="password" placeholder="Enter password"><button class="linklike" style="margin-top:10px" onclick="go('reset')">Forgotten password?</button></div>
+        <div class="actions"><button class="btn" onclick="go('delivery')">Sign in</button><button class="btn secondary" onclick="go('otp')">Send me a one-time code</button><button class="btn ghost" onclick="go('entry')">Use a different email</button></div>
+      </section>
+
+      <section id="otp" class="screen card">
+        <div class="eyebrow">Passwordless login</div><h1 class="h1">Check your email</h1><p class="lead">We’ve sent a 6-digit code to <strong class="userEmailText">alex@example.com</strong>.</p>
+        <div class="code" aria-label="One time passcode"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+        <p class="hint">Prototype shortcut: tap continue. In live, support paste, auto-advance and resend timer.</p>
+        <div class="actions"><button class="btn" onclick="go('delivery')">Continue</button><button class="btn secondary" onclick="go('login')">Use password instead</button></div>
+      </section>
+
+      <section id="reset" class="screen card">
+        <div class="eyebrow">Password reset</div><h1 class="h1">Reset with a one-time code</h1><p class="lead">Send a secure code to <strong class="userEmailText">alex@example.com</strong>, then let the customer create a new password or skip and stay passwordless.</p>
+        <div class="notice">This reuses the OTP pattern for login and recovery, reducing duplicated journeys.</div>
+        <div class="actions"><button class="btn" onclick="go('otp')">Send code</button><button class="btn secondary" onclick="go('login')">Back to sign in</button></div>
+      </section>
+
+      <section id="guest" class="screen card">
+        <div class="eyebrow">New customer</div><h1 class="h1">Continue as guest</h1><p class="lead">No account needed. We’ll only ask for what we need to complete the order.</p>
+        <div class="notice success"><strong>Email captured:</strong> <span class="userEmailText">alex@example.com</span>. This powers order confirmation and future account linking.</div>
+        <div class="split"><div class="formrow"><label>First name</label><input id="firstName" class="field" placeholder="Alex"></div><div class="formrow"><label>Last name</label><input id="lastName" class="field" placeholder="Morgan"></div></div>
+        <div class="formrow"><label>Mobile number</label><input id="phone" class="field" placeholder="For delivery updates"></div>
+        <div class="actions"><button class="btn" onclick="go('delivery')">Continue as guest</button><button class="btn secondary" onclick="go('social')">Create faster with Apple / Google</button></div>
+      </section>
+
+      <section id="social" class="screen card">
+        <div class="eyebrow">Social sign in / sign up</div><h1 class="h1">Create or sign in faster</h1><p class="lead">Keep Apple and Google as optional accelerators, not blockers. Customers can still continue with email.</p>
+        <div class="paygrid"><button class="btn pay" onclick="go('delivery')">Continue with Apple</button><button class="btn pay" onclick="go('delivery')">Continue with Google</button></div>
+        <div class="actions"><button class="btn secondary" onclick="go(state.known ? 'login' : 'guest')">Use email instead</button></div>
+      </section>
+
+      <section id="delivery" class="screen card">
+        <div class="eyebrow">Delivery</div><h1 class="h1">Choose how to receive your order</h1><p class="lead">A single toggle controls the fulfilment route and updates delivery promise, cost and availability.</p>
+        <div class="pillbar"><button id="homePill" class="pill selected" onclick="setDelivery('home')">Home Delivery</button><button id="storePill" class="pill" onclick="setDelivery('store')">Store Collection</button></div>
+        <div id="homeBox">
+          <div class="notice"><strong>Estimated delivery:</strong> Tomorrow. <span class="muted">Delivery options update once address is selected.</span></div>
+          <div class="formrow"><label>Start typing your address or postcode</label><input id="addressSearch" class="field" placeholder="12 High Street or LE1" oninput="addressInput()"><div id="suggestions" class="suggestions"><button class="suggestion full" onclick="chooseAddress('12 High Street, Leicester, LE1 1AA')">12 High Street, Leicester, LE1 1AA</button><button class="suggestion full" onclick="chooseAddress('Flat 2, 12 High Street, Leicester, LE1 1AA')">Flat 2, 12 High Street, Leicester, LE1 1AA</button><button class="suggestion full" onclick="chooseAddress('12A High Street, Leicester, LE1 1AA')">12A High Street, Leicester, LE1 1AA</button></div><div class="hint"><button class="linklike" onclick="manualAddress()">Enter address manually</button></div></div>
+        </div>
+        <div id="storeBox" style="display:none">
+          <div class="formrow"><label>Find your nearest store</label><input id="storeSearch" class="field" placeholder="Postcode, town or current location"></div>
+          <div class="store"><div class="storehead"><div><strong>Leicester Fosse Park</strong><br><span class="muted">Available tomorrow · Free collection</span><br><span class="tag">Recommended</span></div><button class="btn small" onclick="chooseStore('Leicester Fosse Park')">Select</button></div></div>
+          <div class="store"><div class="storehead"><div><strong>Leicester Highcross</strong><br><span class="muted">Available Friday · Free collection</span></div><button class="btn small secondary" onclick="chooseStore('Leicester Highcross')">Select</button></div></div>
+        </div>
+        <div id="deliveryChosen" class="notice success" style="display:none"></div>
+        <div class="actions"><button class="btn" onclick="go('marketing')">Continue</button><button class="btn secondary" onclick="go(state.known ? 'login' : 'guest')">Back</button></div>
+      </section>
+
+      <section id="marketing" class="screen card">
+        <div class="eyebrow">Preferences</div><h1 class="h1">Stay in the know</h1><p class="lead">Ask for marketing consent clearly and separately from checkout progression.</p>
+        <label class="tick"><input id="emailOpt" type="checkbox"> <span><strong>Email me offers and updates</strong><br><span class="muted">Sale alerts, new launches and style inspiration.</span></span></label>
+        <label class="tick"><input id="smsOpt" type="checkbox"> <span><strong>Text me offers and updates</strong><br><span class="muted">Occasional offers and delivery-friendly messages.</span></span></label>
+        <div class="hint">The customer can unsubscribe at any time.</div>
+        <div class="actions"><button class="btn" onclick="go('payment')">Continue to payment</button><button class="btn secondary" onclick="go('payment')">Skip</button></div>
+      </section>
+
+      <section id="payment" class="screen card">
+        <div class="eyebrow">Payment</div><h1 class="h1">Choose payment method</h1><p class="lead">Prioritise express options when the device supports them, with card, PayPal and NextPay still available.</p>
+        <div class="notice"><strong>Recommended:</strong> Express payment can use saved wallet details and reduce form entry.</div>
+        <div class="paygrid"><button class="btn pay" onclick="selectPay('Apple Pay')">Apple Pay</button><button class="btn pay" onclick="selectPay('Google Pay')">Google Pay</button><button class="btn pay" onclick="selectPay('PayPal')">PayPal</button><button class="btn pay" onclick="selectPay('NextPay')">NextPay</button></div>
+        <div class="formrow"><label><input type="radio" name="pay" onclick="selectPay('Credit or debit card')"> Credit or debit card</label></div>
+        <div class="tick"><input type="checkbox" checked> <span>Billing address same as delivery address</span></div>
+        <div id="payChosen" class="notice success" style="display:none"></div>
+        <div class="actions"><button class="btn" onclick="go('review')">Review order</button><button class="btn secondary" onclick="go('marketing')">Back</button></div>
+      </section>
+
+      <section id="review" class="screen card">
+        <div class="eyebrow">Review</div><h1 class="h1">Review your order</h1><p class="lead">Everything should be scannable, editable and confidence-building before the final commitment.</p>
+        <div class="summary">
+          <div class="line"><strong>Contact</strong><span id="reviewContact">alex@example.com</span></div>
+          <div class="line"><strong>Delivery</strong><span id="reviewDelivery">Home Delivery</span></div>
+          <div class="line"><strong>Payment</strong><span id="reviewPay">Apple Pay</span></div>
+          <div class="line"><strong>Marketing</strong><span id="reviewMarketing">Not selected</span></div>
+          <div class="line"><span>Items</span><span>£86.00</span></div><div class="line"><span>Delivery</span><span id="reviewCost">£4.95</span></div><div class="line total"><span>Total</span><span id="reviewTotal">£90.95</span></div>
+        </div>
+        <div class="actions"><button class="btn" onclick="go('confirm')">Place order securely</button><button class="btn secondary" onclick="go('payment')">Back</button></div>
+      </section>
+
+      <section id="confirm" class="screen card">
+        <div class="eyebrow">Order confirmed</div><h1 class="h1">Thanks, Alex.</h1><p class="lead">Your order number is <strong>N123456789</strong>. We’ve sent your confirmation to <strong class="userEmailText">alex@example.com</strong>.</p>
+        <div class="notice success"><strong>Future opportunity:</strong> convert guest customers after purchase with a light-touch account completion step.</div>
+        <div class="card" style="background:#f7f7f7"><h2 style="margin-top:0">Make checkout faster next time</h2><p class="muted">Create a password to save your details, track orders and manage returns.</p><div class="actions"><button class="btn" onclick="alert('Prototype: account password creation')">Create password</button><button class="btn secondary" onclick="go('entry')">Not now / restart</button></div></div>
+      </section>
+    </main>
+    <aside class="intel">
+      <h2>Checkout intelligence</h2>
+      <div id="intelCards"></div>
+    </aside>
+  </div>
+  <script>
+    const steps = ['Email','Identity','Delivery','Preferences','Payment','Review','Confirmation'];
+    const screenToStep = {entry:0, login:1, otp:1, reset:1, guest:1, social:1, delivery:2, marketing:3, payment:4, review:5, confirm:6};
+    const state = {screen:'entry', email:'', known:false, delivery:'home', address:'', store:'', payment:'Apple Pay', express:false};
+    function $(id){return document.getElementById(id)}
+    function renderSteps(){const i=screenToStep[state.screen]||0; $('steps').innerHTML = steps.map((s,idx)=>`<div class="step ${idx===i?'active':idx<i?'done':''}"><span class="dot">${idx<i?'✓':idx+1}</span><span>${s}</span></div>`).join('')}
+    function renderIntel(){
+      const cards=[];
+      cards.push(['Email identifier', state.email ? `Email captured: ${state.email}` : 'One field decides account, guest or express route.']);
+      cards.push(['Customer routing', state.email ? (state.known?'Recognised customer: show password, OTP and reset.':'Unknown email: route to true guest with optional social sign-up.') : 'Waiting for email input.']);
+      cards.push(['Delivery orchestration', state.delivery==='home' ? 'Home delivery selected. Address lookup reduces failed delivery risk.' : 'Store collection selected. Store promise and cost update instantly.']);
+      cards.push(['Progressive profiling', 'Ask only for data needed at each point; offer account creation after order.']);
+      cards.push(['Payment logic', state.express ? `Express payment started with ${state.payment}.` : `Selected payment: ${state.payment}.`]);
+      $('intelCards').innerHTML=cards.map(c=>`<div class="panelitem"><strong>${c[0]}</strong><div class="mini muted">${c[1]}</div></div>`).join('')
+    }
+    function updateEmailText(){document.querySelectorAll('.userEmailText').forEach(el=>el.textContent=state.email||'alex@example.com'); $('knownEmail').textContent=state.email||'alex@example.com';}
+    function go(screen){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); state.screen=screen; $(screen).classList.add('active'); if(screen==='review') fillReview(); updateEmailText(); renderSteps(); renderIntel(); window.scrollTo({top:0,behavior:'smooth'});}
+    function identifyEmail(){const email=$('email').value.trim(); if(!email){$('emailError').style.display='block';return} $('emailError').style.display='none'; state.email=email; state.known=email.toLowerCase()==='alex@example.com'||email.toLowerCase()==='alex@example.com'; updateEmailText(); go(state.known?'login':'guest');}
+    function expressPay(method){state.payment=method; state.express=true; state.email=$('email').value.trim()||'alex@example.com'; state.known=false; go('delivery');}
+    function setDelivery(type){state.delivery=type; $('homePill').classList.toggle('selected',type==='home'); $('storePill').classList.toggle('selected',type==='store'); $('homeBox').style.display=type==='home'?'block':'none'; $('storeBox').style.display=type==='store'?'block':'none'; $('deliveryChosen').style.display='none'; renderIntel();}
+    function addressInput(){const val=$('addressSearch').value.trim(); $('suggestions').classList.toggle('show',val.length>=2)}
+    function chooseAddress(address){state.address=address; $('addressSearch').value=address; $('suggestions').classList.remove('show'); $('deliveryChosen').style.display='block'; $('deliveryChosen').innerHTML='<strong>Selected address:</strong> '+address+'<br><span class="muted">Tomorrow delivery available.</span>'; renderIntel();}
+    function manualAddress(){state.address='Manual address entry selected'; $('deliveryChosen').style.display='block'; $('deliveryChosen').innerHTML='<strong>Manual entry:</strong> show address line 1, town, postcode and country fields.'; renderIntel();}
+    function chooseStore(store){state.store=store; $('deliveryChosen').style.display='block'; $('deliveryChosen').innerHTML='<strong>Selected store:</strong> '+store+'<br><span class="muted">Free collection available.</span>'; renderIntel();}
+    function selectPay(method){state.payment=method; state.express=['Apple Pay','Google Pay','PayPal'].includes(method); $('payChosen').style.display='block'; $('payChosen').innerHTML='<strong>Selected payment:</strong> '+method; renderIntel();}
+    function fillReview(){
+      $('reviewContact').textContent=state.email||'alex@example.com';
+      const delivery = state.delivery==='home' ? 'Home Delivery · '+(state.address||'Address to be confirmed') : 'Store Collection · '+(state.store||'Store to be confirmed');
+      $('reviewDelivery').textContent=delivery; $('reviewPay').textContent=state.payment;
+      const m=[]; if($('emailOpt').checked)m.push('Email'); if($('smsOpt').checked)m.push('SMS'); $('reviewMarketing').textContent=m.length?m.join(' + '):'Not selected';
+      $('reviewCost').textContent=state.delivery==='store'?'Free':'£4.95'; $('reviewTotal').textContent=state.delivery==='store'?'£86.00':'£90.95';
+    }
+    document.addEventListener('input', e=>{ if(e.target.closest('.code')){ const inputs=[...document.querySelectorAll('.code input')]; const idx=inputs.indexOf(e.target); if(e.target.value && inputs[idx+1]) inputs[idx+1].focus(); }});
+    renderSteps(); renderIntel();
+  </script>
+</body>
+</html>

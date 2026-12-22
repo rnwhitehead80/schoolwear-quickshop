@@ -1,0 +1,334 @@
+{
+  "revision": 0,
+  "items": [
+    {
+      "id": "homeware-discovery-lab",
+      "title": "Homeware discovery lab",
+      "description": "Compare sticky product discovery patterns for homeware.",
+      "path": "/p/homeware-discovery-lab/",
+      "bucket": "Social landing & PDP"
+    },
+    {
+      "id": "schoolwear-quickshop",
+      "title": "Schoolwear Quickshop",
+      "description": "Answer mission questions, then shop by uniform category.",
+      "path": "/p/schoolwear-quickshop/",
+      "bucket": "Guided shopping"
+    },
+    {
+      "id": "shopping-memory",
+      "title": "Shopping memory",
+      "description": "Save preferences in context as customers shop.",
+      "path": "/p/shopping-memory/",
+      "bucket": "Personalisation"
+    },
+    {
+      "id": "size-and-fit-platform",
+      "title": "Size and fit platform",
+      "description": "Show fit recommendations and reusable size profiles.",
+      "path": "/p/size-and-fit-platform/",
+      "bucket": "Fit & style"
+    },
+    {
+      "id": "social-context",
+      "title": "Stay with the room",
+      "description": "Help a social landing customer explore the room around the product they arrived on.",
+      "path": "/demo/social-context",
+      "bucket": "Innovation"
+    },
+    {
+      "id": "style-room",
+      "title": "Style My Room",
+      "description": "Improve a real room while keeping existing pieces",
+      "path": "/demo/style-room",
+      "bucket": "Home inspiration"
+    },
+    {
+      "id": "visual-search-2-0",
+      "title": "Visual Search 2.0",
+      "description": "Use a photo or screenshot to explore similar products.",
+      "path": "/p/visual-search-2-0/",
+      "bucket": "Innovation"
+    },
+    {
+      "id": "app-shortlist",
+      "title": "A room shortlist that travels",
+      "description": "Save an in-progress homeware mission in the app, with an explicit save action.",
+      "path": "/demo/app-shortlist",
+      "bucket": "Innovation"
+    },
+    {
+      "id": "after-checkout",
+      "title": "After checkout",
+      "description": "Care, delivery and relevant next steps after ordering.",
+      "path": "/p/after-checkout/",
+      "bucket": "My Account & service"
+    },
+    {
+      "id": "apple-pay-express-bridge",
+      "title": "Apple Pay express bridge",
+      "description": "Explore the bridge between express payment and required order details.",
+      "path": "/p/apple-pay-express-bridge/",
+      "bucket": "Login & checkout"
+    },
+    {
+      "id": "guide-bedding",
+      "title": "Bedding · Size, fit & style",
+      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
+      "path": "/demo/guide-bedding",
+      "bucket": "Fit & style"
+    },
+    {
+      "id": "build-family-profiles",
+      "title": "Build family profiles",
+      "description": "Create reusable shopping profiles for the household.",
+      "path": "/p/build-family-profiles/",
+      "bucket": "Personalisation"
+    },
+    {
+      "id": "checkout-confidence",
+      "title": "Check the room before checkout",
+      "description": "Give homeware customers one concise review of the facts that affect a large purchase.",
+      "path": "/demo/checkout-confidence",
+      "bucket": "Innovation"
+    },
+    {
+      "id": "checkout-experience-lab",
+      "title": "Checkout experience lab",
+      "description": "Compare checkout interactions in a standalone build.",
+      "path": "/p/checkout-experience-lab/",
+      "bucket": "Login & checkout"
+    },
+    {
+      "id": "colour-refinement",
+      "title": "Colour refinement",
+      "description": "Refine a global colour into specific shades while preserving broad browsing.",
+      "path": "/p/colour-refinement/",
+      "bucket": "Navigation & discovery"
+    },
+    {
+      "id": "commerce-vision",
+      "title": "Commerce vision",
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/p/commerce-vision/",
+      "bucket": "Innovation"
+    },
+    {
+      "id": "complete-the-look",
+      "title": "Complete the look",
+      "description": "Explore coordinated pieces around a product.",
+      "path": "/p/complete-the-look/",
+      "bucket": "Innovation"
+    },
+    {
+      "id": "cross-brand-journeys",
+      "title": "Cross-brand journeys",
+      "description": "Discover related brands while retaining shopping context.",
+      "path": "/p/cross-brand-journeys/",
+      "bucket": "Personalisation"
+    },
+    {
+      "id": "guide-curtains",
+      "title": "Curtains · Size, fit & style",
+      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
+      "path": "/demo/guide-curtains",
+      "bucket": "Fit & style"
+    },
+    {
+      "id": "curtains",
+      "title": "Curtains, Step by Step",
+      "description": "Choose suitable curtains with reliable measurement guidance",
+      "path": "/demo/curtains",
+      "bucket": "Home inspiration"
+    },
+    {
+      "id": "customer-checkout-journey",
+      "title": "Customer checkout journey",
+      "description": "Explore checkout stages from the customer’s perspective.",
+      "path": "/p/customer-checkout-journey/",
+      "bucket": "Login & checkout"
+    },
+    {
+      "id": "visual-search",
+      "title": "Find It From a Photo",
+      "description": "Find a product or similar style from inspiration",
+      "path": "/demo/visual-search",
+      "bucket": "Home inspiration"
+    },
+    {
+      "id": "find-sofa",
+      "title": "Find My Sofa",
+      "description": "Shortlist sofas that meet space and living needs",
+      "path": "/demo/find-sofa",
+      "bucket": "Home inspiration"
+    },
+    {
+      "id": "gift-finder",
+      "title": "Gift finder",
+      "description": "Find gifts through recipient, budget and occasion.",
+      "path": "/p/gift-finder/",
+      "bucket": "Guided shopping"
+    },
+    {
+      "id": "home-design-consultancy",
+      "title": "Home design consultancy",
+      "description": "Explore a room consultation journey.",
+      "path": "/p/home-design-consultancy/",
+      "bucket": "Home inspiration"
+    },
+    {
+      "id": "homeware-pdp-lab",
+      "title": "Homeware PDP lab",
+      "description": "Explore product detail and supporting room context.",
+      "path": "/p/homeware-pdp-lab/",
+      "bucket": "Social landing & PDP"
+    },
+    {
+      "id": "inspire-me",
+      "title": "Inspire Me",
+      "description": "Create a useful starting direction without a questionnaire",
+      "path": "/demo/inspire-me",
+      "bucket": "Home inspiration"
+    },
+    {
+      "id": "intelligent-exchanges",
+      "title": "Intelligent exchanges",
+      "description": "Exchange a product for an eligible size or colour.",
+      "path": "/p/intelligent-exchanges/",
+      "bucket": "My Account & service"
+    },
+    {
+      "id": "intuitive-login-optimisations",
+      "title": "Intuitive login optimisations",
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/p/intuitive-login-optimisations/",
+      "bucket": "Login & checkout"
+    },
+    {
+      "id": "lightweight-checkout",
+      "title": "Lightweight checkout",
+      "description": "Explore a recovered version of the checkout journey.",
+      "path": "/p/lightweight-checkout/",
+      "bucket": "Login & checkout"
+    },
+    {
+      "id": "lingerie-expert",
+      "title": "Lingerie expert",
+      "description": "Explore progressive category, occasion and support preferences.",
+      "path": "/p/lingerie-expert/",
+      "bucket": "Guided shopping"
+    },
+    {
+      "id": "men-s-navigation",
+      "title": "Men’s navigation",
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/p/men-s-navigation/",
+      "bucket": "Navigation & discovery"
+    },
+    {
+      "id": "mobile-vision",
+      "title": "Mobile commerce vision",
+      "description": "Explore a mobile-first commerce vision with editorial discovery.",
+      "path": "/p/mobile-vision/",
+      "bucket": "App & omnichannel"
+    },
+    {
+      "id": "new-baby-expert",
+      "title": "New baby expert",
+      "description": "Explore a guided baby shopping mission.",
+      "path": "/p/new-baby-expert/",
+      "bucket": "Guided shopping"
+    },
+    {
+      "id": "order-amendments",
+      "title": "Order amendments",
+      "description": "Change eligible order details before fulfilment.",
+      "path": "/p/order-amendments/",
+      "bucket": "My Account & service"
+    },
+    {
+      "id": "otp-checkout",
+      "title": "OTP checkout",
+      "description": "Explore email-led checkout and one-time-code flows.",
+      "path": "/p/otp-checkout/",
+      "bucket": "Login & checkout"
+    },
+    {
+      "id": "progressive-checkout",
+      "title": "Progressive checkout",
+      "description": "Explore a recovered version of the checkout journey.",
+      "path": "/p/progressive-checkout/",
+      "bucket": "Login & checkout"
+    },
+    {
+      "id": "shopping-preferences",
+      "title": "Shopping preferences",
+      "description": "Capture brand, fit and style preferences.",
+      "path": "/p/shopping-preferences/",
+      "bucket": "Personalisation"
+    },
+    {
+      "id": "social-landing-pdp-lab",
+      "title": "Social landing PDP lab",
+      "description": "Compare ways to continue shopping from social and search landings.",
+      "path": "/p/social-landing-pdp-lab/",
+      "bucket": "Social landing & PDP"
+    },
+    {
+      "id": "sofa-builder",
+      "title": "Sofa configuration lab",
+      "description": "Configure sofa choices through a recovered standalone journey.",
+      "path": "/p/sofa-builder/",
+      "bucket": "Home inspiration"
+    },
+    {
+      "id": "guide-sofas",
+      "title": "Sofas · Size, fit & style",
+      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
+      "path": "/demo/guide-sofas",
+      "bucket": "Fit & style"
+    },
+    {
+      "id": "store-to-digital",
+      "title": "Store to digital",
+      "description": "Connect store shopping with digital discovery and saved products.",
+      "path": "/p/store-to-digital/",
+      "bucket": "App & omnichannel"
+    },
+    {
+      "id": "switch-family-profiles",
+      "title": "Switch family profiles",
+      "description": "Switch size and preference context between family members.",
+      "path": "/p/switch-family-profiles/",
+      "bucket": "Personalisation"
+    },
+    {
+      "id": "luxury-occasion-concierge",
+      "title": "The Occasion Concierge",
+      "description": "A quiet guided edit starts with the occasion and dress code, then offers three complete looks. Refine one detail at a time and save the look with size and availability checks.",
+      "path": "/demo/luxury-occasion-concierge",
+      "bucket": "Reiss & Seasons"
+    },
+    {
+      "id": "luxury-wardrobe-atelier",
+      "title": "The Wardrobe Atelier",
+      "description": "A product-led capsule shows three ways to wear a hero piece using a few curated companions. Customers can mark pieces they already own before seeing the remaining edit.",
+      "path": "/demo/luxury-wardrobe-atelier",
+      "bucket": "Reiss & Seasons"
+    },
+    {
+      "id": "women-s-navigation",
+      "title": "Women’s navigation",
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/p/women-s-navigation/",
+      "bucket": "Navigation & discovery"
+    },
+    {
+      "id": "luxury-private-edit",
+      "title": "Your Private Edit",
+      "description": "Translate curated editorial into a saved personal edit. Customers choose what resonates, receive a concise stylist rationale and can request real stylist help only through a supported booking/contact path.",
+      "path": "/demo/luxury-private-edit",
+      "bucket": "Reiss & Seasons"
+    }
+  ]
+}

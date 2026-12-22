@@ -1,0 +1,40 @@
+name: Refresh UX prototype gallery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'ux-studio-source/**'
+      - '.github/workflows/sync-ux-gallery.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: ux-gallery-refresh
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Refresh public prototype selections
+        run: |
+          python3 ux-studio-source/scripts/build-pages.py --base-path schoolwear-quickshop/ux-studio --output ../ux-studio --refresh-catalogue
+          python3 ux-studio-source/scripts/verify-pages.py --directory ../ux-studio --base-path schoolwear-quickshop/ux-studio
+      - name: Publish changed selections
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if git diff --quiet -- ux-studio; then
+            echo 'Published selection is already up to date.'
+            exit 0
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add ux-studio
+          git commit -m 'Refresh published UX prototype selections'
+          git push
+          gh api --method POST "repos/$REPOSITORY/pages/builds"

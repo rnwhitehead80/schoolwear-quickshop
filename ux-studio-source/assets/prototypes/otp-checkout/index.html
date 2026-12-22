@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEXT OTP Checkout Flow Prototype</title>
+  <style>
+    :root{
+      --bg:#f3f3f3;
+      --panel:#ffffff;
+      --ink:#111111;
+      --muted:#6c6c6c;
+      --line:#dddddd;
+      --soft:#f7f7f7;
+      --success:#087a2f;
+      --warning:#fff7df;
+      --blue:#ecf3ff;
+      --radius:22px;
+      --shadow:0 24px 70px rgba(0,0,0,.16);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#fafafa 0%,var(--bg) 100%);
+      color:var(--ink);
+      min-height:100vh;
+    }
+    button,input{font:inherit}
+    .app{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px 18px 36px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .brand{
+      letter-spacing:.5em;
+      font-weight:700;
+      font-size:20px;
+    }
+    .controls{
+      display:flex;
+      gap:8px;
+      padding:5px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      box-shadow:0 4px 16px rgba(0,0,0,.06);
+      overflow:auto;
+      max-width:100%;
+    }
+    .route-btn{
+      border:0;
+      background:transparent;
+      color:#333;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      white-space:nowrap;
+      font-size:13px;
+    }
+    .route-btn.active{
+      background:#111;
+      color:#fff;
+    }
+    .stage{
+      display:grid;
+      grid-template-columns:1fr 390px 1fr;
+      gap:26px;
+      align-items:start;
+    }
+    .journey-rail{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px;
+      position:sticky;
+      top:20px;
+    }
+    .rail-title{
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    .rail-step{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 0;
+      border-top:1px solid #f1f1f1;
+      color:#777;
+      font-size:13px;
+    }
+    .rail-step:first-of-type{border-top:0}
+    .rail-dot{
+      width:22px;height:22px;border-radius:50%;
+      border:1px solid #cfcfcf;
+      display:grid;place-items:center;
+      font-size:11px;
+      flex:0 0 auto;
+      background:#fff;
+    }
+    .rail-step.done{color:#111}
+    .rail-step.done .rail-dot{background:#111;color:#fff;border-color:#111}
+    .rail-step.current{font-weight:700;color:#111}
+    .rail-step.current .rail-dot{border:2px solid #111}
+    .phone-wrap{display:flex;justify-content:center}
+    .phone{
+      width:390px;
+      min-height:760px;
+      border-radius:38px;
+      background:#101010;
+      padding:13px;
+      box-shadow:var(--shadow);
+    }
+    .screen{
+      min-height:734px;
+      background:#fff;
+      border-radius:28px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      position:relative;
+    }
+    .phone-header{
+      padding:14px 18px 12px;
+      border-bottom:1px solid #ececec;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:#fff;
+      position:sticky;
+      top:0;
+      z-index:2;
+    }
+    .bag-title{font-size:13px;font-weight:700;letter-spacing:.04em}
+    .secure{font-size:12px;color:#555;display:flex;gap:6px;align-items:center}
+    .content{
+      padding:20px 18px 110px;
+      flex:1;
+    }
+    h1{font-size:25px;line-height:1.12;margin:0 0 9px;font-weight:700;letter-spacing:-.02em}
+    h2{font-size:18px;margin:0 0 12px}
+    p{margin:0 0 14px;color:#555;line-height:1.42;font-size:14px}
+    .small{font-size:12px;color:#777;line-height:1.35}
+    .field{margin:13px 0}
+    label{display:block;font-size:12px;font-weight:700;margin:0 0 7px;color:#333}
+    input{
+      width:100%;
+      border:1px solid #cfcfcf;
+      background:#fff;
+      border-radius:8px;
+      padding:13px 12px;
+      outline:none;
+      color:#111;
+    }
+    input:focus{border-color:#111;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .btn{
+      width:100%;
+      border:0;
+      border-radius:8px;
+      padding:14px 15px;
+      font-weight:700;
+      cursor:pointer;
+      background:#111;
+      color:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:8px;
+    }
+    .btn.secondary{background:#fff;color:#111;border:1px solid #111}
+    .btn.ghost{background:#fff;color:#111;border:1px solid #ddd;font-weight:600}
+    .btn.apple{background:#111;color:#fff;font-size:16px}
+    .btn.google{background:#fff;color:#111;border:1px solid #ccc}
+    .link-btn{
+      border:0;background:transparent;text-decoration:underline;padding:0;color:#111;cursor:pointer;font-weight:700;font-size:13px;
+    }
+    .fixed-actions{
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      padding:14px 18px 18px;
+      background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 18%,#fff 100%);
+      border-top:1px solid #f0f0f0;
+    }
+    .fixed-actions .navline{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .back{border:0;background:transparent;text-decoration:underline;color:#333;cursor:pointer;font-size:13px;padding:8px 0}
+    .progress-text{font-size:12px;color:#777}
+    .card{
+      border:1px solid #ddd;
+      border-radius:14px;
+      padding:14px;
+      margin:12px 0;
+      background:#fff;
+    }
+    .card.soft{background:var(--soft)}
+    .card.selected{border:2px solid #111;padding:13px}
+    .card.success{background:#f0faf3;border-color:#b9dfc5}
+    .card.warning{background:var(--warning);border-color:#eedca7}
+    .card.blue{background:var(--blue);border-color:#cde0ff}
+    .option{
+      display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+    }
+    .radio{
+      width:20px;height:20px;border-radius:50%;border:2px solid #888;display:grid;place-items:center;flex:0 0 auto;margin-top:1px;
+    }
+    .selected .radio{border-color:#111}.selected .radio:after{content:"";width:9px;height:9px;background:#111;border-radius:50%}
+    .option-title{font-weight:700;font-size:14px;margin-bottom:3px}
+    .option-copy{font-size:12px;color:#666;line-height:1.35}
+    .price{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap}
+    .otp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:18px 0 8px}
+    .otp-row input{text-align:center;padding:12px 0;font-size:18px;font-weight:700}
+    .receipt-item,.summary-row{
+      display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #eee;font-size:13px;
+    }
+    .summary-row.total{border-bottom:0;font-size:16px;font-weight:700}
+    .product{display:flex;gap:12px;border-bottom:1px solid #eee;padding-bottom:14px;margin-bottom:12px}
+    .thumb{width:66px;height:84px;background:linear-gradient(145deg,#dedede,#f7f7f7);border-radius:6px;display:grid;place-items:center;color:#777;font-size:11px}
+    .pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #ddd;border-radius:999px;padding:6px 9px;font-size:12px;background:#fff;margin:4px 4px 4px 0}
+    .divider{height:1px;background:#eee;margin:16px 0}
+    .checkline{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:13px;color:#444;line-height:1.35}
+    .checkbox{width:18px;height:18px;border:1px solid #999;border-radius:3px;flex:0 0 auto;background:#fff;margin-top:1px}
+    .checkbox.ticked{background:#111;border-color:#111;position:relative}
+    .checkbox.ticked:after{content:"✓";position:absolute;color:#fff;font-size:13px;left:3px;top:-1px}
+    .address-list{border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff;margin-top:8px}
+    .address-list div{padding:11px 12px;border-top:1px solid #eee;font-size:13px}.address-list div:first-child{border-top:0;background:#f7f7f7;font-weight:700}
+    .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+    .confirmation-icon{width:56px;height:56px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:28px;margin:0 0 16px}
+    .side-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px;
+      position:sticky;
+      top:20px;
+    }
+    .side-card h3{font-size:14px;margin:0 0 10px}.side-card p{font-size:13px;margin-bottom:9px}.side-card .mini{font-size:12px;color:#777}
+    .hidden{display:none !important}
+    @media(max-width:980px){
+      .stage{grid-template-columns:1fr}.journey-rail,.side-card{display:none}.phone{width:min(390px,100%)}.topbar{flex-direction:column;align-items:flex-start}.controls{width:100%}
+    }
+    @media(max-width:430px){.app{padding:0}.topbar{padding:16px;margin:0}.phone{width:100%;border-radius:0;padding:0;min-height:100vh}.screen{border-radius:0;min-height:100vh}.controls{border-radius:12px}.route-btn{font-size:12px;padding:9px 10px}.content{padding-bottom:118px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">NEXT</div>
+      <div class="controls" aria-label="Journey selector">
+        <button class="route-btn active" data-route="new">New customer OTP</button>
+        <button class="route-btn" data-route="returning">Returning customer</button>
+        <button class="route-btn" data-route="express">Express Pay</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <aside class="journey-rail" id="rail"></aside>
+
+      <main class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="phone-header">
+              <div class="bag-title">Checkout</div>
+              <div class="secure">🔒 Secure</div>
+            </div>
+            <div class="content" id="screen"></div>
+            <div class="fixed-actions">
+              <div class="navline">
+                <button class="back" id="backBtn">Back</button>
+                <div class="progress-text" id="progressText"></div>
+              </div>
+              <button class="btn" id="nextBtn">Continue</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="side-card">
+        <h3>Customer preview</h3>
+        <p>This is a preview-safe version: no build step, no external scripts, no CDN dependencies.</p>
+        <p class="mini">Use the route switch at the top and the Continue button to walk through each checkout flow.</p>
+      </aside>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const routes = {
+    new: {
+      label: 'New customer OTP',
+      steps: [
+        {name:'Bag', c: bagScreen},
+        {name:'Email', c: newEmailScreen},
+        {name:'Code', c: otpScreen},
+        {name:'Delivery details', c: newDeliveryDetails},
+        {name:'Delivery option', c: deliveryOptions},
+        {name:'Payment', c: paymentScreen},
+        {name:'Review', c: reviewNew},
+        {name:'Confirmation', c: confirmationNew},
+        {name:'Save details', c: saveAccount}
+      ]
+    },
+    returning: {
+      label: 'Returning customer',
+      steps: [
+        {name:'Bag', c: bagScreen},
+        {name:'Sign in', c: returningSignin},
+        {name:'Security code', c: returningOtpFallback},
+        {name:'Saved delivery', c: savedDelivery},
+        {name:'Review', c: reviewReturning},
+        {name:'Confirmation', c: confirmationReturning}
+      ]
+    },
+    express: {
+      label: 'Express Pay',
+      steps: [
+        {name:'Bag', c: expressBag},
+        {name:'Wallet', c: walletTray},
+        {name:'Review', c: reviewExpress},
+        {name:'Confirmation', c: confirmationExpress}
+      ]
+    }
+  };
+
+  let route = 'new';
+  let step = 0;
+  const screen = document.getElementById('screen');
+  const rail = document.getElementById('rail');
+  const backBtn = document.getElementById('backBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progressText = document.getElementById('progressText');
+
+  document.querySelectorAll('.route-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      route = btn.dataset.route;
+      step = 0;
+      document.querySelectorAll('.route-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+  });
+  backBtn.addEventListener('click', ()=>{ if(step>0){ step--; render(); }});
+  nextBtn.addEventListener('click', ()=>{ const max=routes[route].steps.length-1; if(step<max){ step++; render(); } else { step=0; render(); }});
+
+  function render(){
+    const data = routes[route];
+    const current = data.steps[step];
+    screen.innerHTML = current.c();
+    backBtn.style.visibility = step===0 ? 'hidden' : 'visible';
+    progressText.textContent = (step+1) + ' of ' + data.steps.length;
+    nextBtn.textContent = step === data.steps.length-1 ? 'Start again' : nextLabel(route, step);
+    rail.innerHTML = '<div class="rail-title">' + data.label + '</div>' + data.steps.map((s,i)=>{
+      const cls = i<step ? 'done' : i===step ? 'current' : '';
+      return '<div class="rail-step '+cls+'"><span class="rail-dot">'+(i<step?'✓':i+1)+'</span><span>'+s.name+'</span></div>';
+    }).join('');
+  }
+  function nextLabel(r,s){
+    const labels = {
+      new:['Checkout securely','Continue','Verify code','Choose delivery','Continue to payment','Review order','Place order','Continue','Finish'],
+      returning:['Checkout securely','Use security code','Continue','Review order','Place order','Finish'],
+      express:['Apple Pay','Confirm in wallet','Place order','Finish']
+    };
+    return (labels[r] && labels[r][s]) || 'Continue';
+  }
+
+  function bagScreen(){return `
+    <h1>Your bag</h1>
+    <p>1 item ready for checkout.</p>
+    <div class="product">
+      <div class="thumb">Image</div>
+      <div style="flex:1">
+        <div style="font-weight:700">Black tailored blazer</div>
+        <div class="small">Size 12 · Black</div>
+        <div style="margin-top:8px;font-weight:700">£58.00</div>
+      </div>
+    </div>
+    <div class="card soft">
+      <div class="summary-row"><span>Items</span><strong>£58.00</strong></div>
+      <div class="summary-row"><span>Delivery</span><span>Calculated next</span></div>
+      <div class="summary-row total"><span>Total</span><span>£58.00</span></div>
+    </div>
+    <div class="card blue">
+      <div class="option-title">Checkout securely</div>
+      <div class="option-copy">Sign in, continue as a verified guest, or use express payment.</div>
+    </div>`}
+
+  function newEmailScreen(){return `
+    <h1>Enter your email</h1>
+    <p>We’ll use this for your order updates and receipt.</p>
+    <div class="field"><label>Email address</label><input value="alex@example.com" /></div>
+    <div class="card soft">
+      <div class="option-title">No password needed</div>
+      <div class="option-copy">We’ll send a code so you can continue securely as a guest.</div>
+    </div>
+    <div class="divider"></div>
+    <button class="btn apple"> Pay</button>
+    <div style="height:10px"></div>
+    <button class="btn google">G Pay</button>`}
+
+  function otpScreen(){return `
+    <h1>Check your email</h1>
+    <p>We’ve sent a 6-digit code to <strong>alex@example.com</strong>.</p>
+    <div class="otp-row"><input value="4"><input value="2"><input value="8"><input value="1"><input value="6"><input value="9"></div>
+    <p class="small">Code expires in 10 minutes.</p>
+    <div style="display:flex;justify-content:space-between;margin-top:18px">
+      <button class="link-btn">Resend code</button>
+      <button class="link-btn">Change email</button>
+    </div>
+    <div class="card success">
+      <div class="option-title">Email verified</div>
+      <div class="option-copy">Next step: add delivery details for this order.</div>
+    </div>`}
+
+  function newDeliveryDetails(){return `
+    <h1>Delivery details</h1>
+    <p>Add the name and address for this order.</p>
+    <div class="row">
+      <div class="field"><label>First name</label><input value="Amelia"></div>
+      <div class="field"><label>Last name</label><input value="Jones"></div>
+    </div>
+    <div class="field"><label>Postcode or address</label><input value="LE9 9AB"></div>
+    <div class="address-list">
+      <div>14 High Street, Leicester, LE9 9AB</div>
+      <div>16 High Street, Leicester, LE9 9AB</div>
+      <div>18 High Street, Leicester, LE9 9AB</div>
+    </div>
+    <div class="field"><label>Mobile number for delivery updates</label><input value="07123 456789"></div>
+    <div class="card soft">
+      <div class="option-title">Offers and updates</div>
+      <label class="checkline"><span class="checkbox"></span><span>Email me about offers, sales and new arrivals.</span></label>
+      <label class="checkline"><span class="checkbox"></span><span>Text me about offers and promotions.</span></label>
+      <p class="small">Order and delivery updates are separate from marketing.</p>
+    </div>`}
+
+  function deliveryOptions(){return `
+    <h1>Choose delivery</h1>
+    <p>Available for 14 High Street, Leicester.</p>
+    <div class="card selected"><div class="option"><span class="radio"></span><div><div class="option-title">Standard delivery</div><div class="option-copy">Arrives Thursday 25 June</div></div><div class="price">£3.99</div></div></div>
+    <div class="card"><div class="option"><span class="radio"></span><div><div class="option-title">Next day delivery</div><div class="option-copy">Order in the next 3 hrs 18 mins</div></div><div class="price">£5.99</div></div></div>
+    <div class="card"><div class="option"><span class="radio"></span><div><div class="option-title">Collect from store</div><div class="option-copy">Leicester Fosse Park · From tomorrow</div></div><div class="price">Free</div></div></div>
+    <div class="card warning"><div class="option-title">Next Unlimited</div><div class="option-copy">Unlimited deliveries for a year. Add today for £22.50.</div></div>`}
+
+  function paymentScreen(){return `
+    <h1>Payment</h1>
+    <p>Choose how you’d like to pay.</p>
+    <button class="btn apple"> Pay</button>
+    <div class="pay-grid"><button class="btn google">G Pay</button><button class="btn ghost">PayPal</button></div>
+    <div class="divider"></div>
+    <div class="field"><label>Card number</label><input value="•••• •••• •••• 4242"></div>
+    <div class="row"><div class="field"><label>Expiry</label><input value="04/29"></div><div class="field"><label>CVV</label><input value="123"></div></div>
+    <div class="card soft"><div class="option-title">Payment protected</div><div class="option-copy">Your details are encrypted and checked securely.</div></div>`}
+
+  function reviewNew(){return `
+    <h1>Review your order</h1>
+    <div class="card"><div class="option-title">Deliver to</div><p>Amelia Jones<br>14 High Street<br>Leicester LE9 9AB</p><button class="link-btn">Change</button></div>
+    <div class="card"><div class="option-title">Delivery</div><p>Standard delivery · Arrives Thursday 25 June</p><button class="link-btn">Change</button></div>
+    <div class="card"><div class="option-title">Payment</div><p>Card ending 4242</p><button class="link-btn">Change</button></div>
+    <div class="card soft"><div class="summary-row"><span>Items</span><strong>£58.00</strong></div><div class="summary-row"><span>Delivery</span><strong>£3.99</strong></div><div class="summary-row total"><span>Total</span><span>£61.99</span></div></div>`}
+
+  function confirmationNew(){return `
+    <div class="confirmation-icon">✓</div>
+    <h1>Order placed</h1>
+    <p>Thanks Amelia. We’ve sent your confirmation to alex@example.com.</p>
+    <div class="card success"><div class="option-title">Delivery</div><div class="option-copy">Standard delivery · Arrives Thursday 25 June</div></div>
+    <div class="card"><div class="receipt-item"><span>Order number</span><strong>NXT-204918</strong></div><div class="receipt-item"><span>Total paid</span><strong>£61.99</strong></div></div>`}
+
+  function saveAccount(){return `
+    <h1>Save your details for next time?</h1>
+    <p>Create a quicker checkout without re-entering your details.</p>
+    <div class="card selected"><div class="option"><span class="radio"></span><div><div class="option-title">Set up Face ID / fingerprint</div><div class="option-copy">Use a passkey next time. No password to remember.</div></div></div></div>
+    <div class="card"><div class="option"><span class="radio"></span><div><div class="option-title">Create a password</div><div class="option-copy">Use email and password for future orders.</div></div></div></div>
+    <button class="btn ghost">Not now</button>`}
+
+  function returningSignin(){return `
+    <h1>Welcome back</h1>
+    <p>We found an account for <strong>alex@example.com</strong>.</p>
+    <div class="card selected"><div class="option"><span class="radio"></span><div><div class="option-title">Continue with Face ID</div><div class="option-copy">Use your passkey to sign in securely.</div></div></div></div>
+    <div class="card"><div class="option"><span class="radio"></span><div><div class="option-title">Send me a code</div><div class="option-copy">Get a 6-digit code by email.</div></div></div></div>
+    <button class="link-btn">Use password instead</button><span style="padding:0 8px;color:#ccc">|</span><button class="link-btn">Reset password</button>`}
+
+  function returningOtpFallback(){return `
+    <h1>Enter your code</h1>
+    <p>We sent a 6-digit code to <strong>alex@example.com</strong>.</p>
+    <div class="otp-row"><input value="7"><input value="4"><input value="1"><input value="9"><input value="2"><input value="5"></div>
+    <div class="card success"><div class="option-title">Signed in securely</div><div class="option-copy">Your saved details are ready to use.</div></div>
+    <button class="link-btn">Reset password instead</button>`}
+
+  function savedDelivery(){return `
+    <h1>Delivery</h1>
+    <p>Choose where to send your order.</p>
+    <div class="card selected"><div class="option"><span class="radio"></span><div><div class="option-title">Alex Morgan</div><div class="option-copy">14 High Street, Leicester, LE9 9AB<br>Arrives Thursday 25 June</div></div></div></div>
+    <div class="card"><div class="option"><span class="radio"></span><div><div class="option-title">Collect from store</div><div class="option-copy">Leicester Fosse Park · From tomorrow</div></div></div></div>
+    <button class="btn ghost">Add a new address</button>`}
+
+  function reviewReturning(){return `
+    <h1>Review your order</h1>
+    <div class="card"><div class="option-title">Deliver to</div><p>Alex Morgan<br>14 High Street<br>Leicester LE9 9AB</p></div>
+    <div class="card"><div class="option-title">Payment</div><p>NextPay · Default account</p></div>
+    <div class="card soft"><div class="option-title">Marketing preferences</div><label class="checkline"><span class="checkbox"></span><span>Email me offers and sale alerts.</span></label></div>
+    <div class="card soft"><div class="summary-row"><span>Items</span><strong>£58.00</strong></div><div class="summary-row"><span>Delivery</span><strong>£0.00</strong></div><div class="summary-row total"><span>Total</span><span>£58.00</span></div></div>`}
+
+  function confirmationReturning(){return `
+    <div class="confirmation-icon">✓</div><h1>Order placed</h1>
+    <p>Thanks Alex. Your order is confirmed and saved to your account.</p>
+    <div class="card success"><div class="option-title">Delivery</div><div class="option-copy">Arrives Thursday 25 June · 14 High Street</div></div>
+    <div class="card"><button class="btn ghost">Track your order</button></div>`}
+
+  function expressBag(){return `
+    <h1>Checkout faster</h1>
+    <p>Use a wallet to share your name, email, delivery address and payment securely.</p>
+    <div class="product"><div class="thumb">Image</div><div style="flex:1"><div style="font-weight:700">Black tailored blazer</div><div class="small">Size 12 · Black</div><div style="margin-top:8px;font-weight:700">£58.00</div></div></div>
+    <button class="btn apple"> Pay</button><div style="height:10px"></div><button class="btn google">G Pay</button>
+    <div class="divider"></div><button class="btn ghost">Continue without wallet</button>`}
+
+  function walletTray(){return `
+    <h1>Apple Pay</h1>
+    <p>Confirm the details shared from your wallet.</p>
+    <div class="card soft"><div class="receipt-item"><span>Name</span><strong>Amelia Jones</strong></div><div class="receipt-item"><span>Email</span><strong>alex@example.com</strong></div><div class="receipt-item"><span>Deliver to</span><strong style="text-align:right">14 High Street<br>LE9 9AB</strong></div><div class="receipt-item"><span>Payment</span><strong>Apple Pay</strong></div></div>
+    <div class="card blue"><div class="option-title">Face ID</div><div class="option-copy">Double-click the side button to confirm payment.</div></div>`}
+
+  function reviewExpress(){return `
+    <h1>Review your order</h1>
+    <p>Your details have been added from Apple Pay.</p>
+    <div class="card"><div class="option-title">Deliver to</div><p>Amelia Jones<br>14 High Street<br>Leicester LE9 9AB</p><button class="link-btn">Change</button></div>
+    <div class="card"><div class="option-title">Payment</div><p>Apple Pay</p></div>
+    <div class="card soft"><div class="option-title">Offers and updates</div><label class="checkline"><span class="checkbox"></span><span>Email me about offers, sales and new arrivals.</span></label><p class="small">This is separate from order and delivery updates.</p></div>
+    <div class="card soft"><div class="summary-row"><span>Items</span><strong>£58.00</strong></div><div class="summary-row"><span>Delivery</span><strong>£3.99</strong></div><div class="summary-row total"><span>Total</span><span>£61.99</span></div></div>`}
+
+  function confirmationExpress(){return `
+    <div class="confirmation-icon">✓</div><h1>Order placed</h1>
+    <p>Thanks Amelia. We’ve sent your confirmation to alex@example.com.</p>
+    <div class="card success"><div class="option-title">Paid with Apple Pay</div><div class="option-copy">Delivery arrives Thursday 25 June.</div></div>
+    <div class="card"><div class="option-title">Save details for next time?</div><p>Set up a Next account after purchase to track orders and manage returns faster.</p><button class="btn ghost">Create account</button></div>`}
+
+  render();
+})();
+</script>
+</body>
+</html>
