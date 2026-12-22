@@ -465,15 +465,15 @@
     "path": "/p/test-05-applied-filters/",
     "visible": false,
     "featured": false,
-    "bucket": "Browse & navigation",
+    "bucket": "Navigation & discovery",
     "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
     "sources": [
       "/assets/optimisation-products.json"
     ],
     "designerBrief": "/assets/optimisation-handoff.md",
     "preview": "Embedded interactive page",
-    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
-    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "customerBenefit": "See and adjust applied filters without reopening several groups. Hypothesis.",
+    "businessBenefit": "Improve qualified progression to a product. Hypothesis.",
     "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
   },
   {
@@ -483,15 +483,15 @@
     "path": "/p/test-10-delivery-clarity/",
     "visible": false,
     "featured": false,
-    "bucket": "PDP & discovery",
+    "bucket": "Social landing & PDP",
     "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
     "sources": [
       "/assets/optimisation-products.json"
     ],
     "designerBrief": "/assets/optimisation-handoff.md",
     "preview": "Embedded interactive page",
-    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
-    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "customerBenefit": "Understand delivery cost and conditions earlier. Hypothesis.",
+    "businessBenefit": "Reduce downstream cost surprise and avoidable exits. Hypothesis.",
     "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
   },
   {
@@ -501,15 +501,15 @@
     "path": "/p/test-14-checkout-prominence/",
     "visible": false,
     "featured": false,
-    "bucket": "Bag & checkout",
+    "bucket": "Login & checkout",
     "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
     "sources": [
       "/assets/optimisation-products.json"
     ],
     "designerBrief": "/assets/optimisation-handoff.md",
     "preview": "Embedded interactive page",
-    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
-    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "customerBenefit": "Continue to checkout with less optional-content distraction. Hypothesis.",
+    "businessBenefit": "Increase bag-to-order conversion while protecting contribution. Hypothesis.",
     "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
   },
   {
@@ -519,15 +519,15 @@
     "path": "/p/test-18-account-entry/",
     "visible": false,
     "featured": false,
-    "bucket": "Bag & checkout",
+    "bucket": "Login & checkout",
     "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
     "sources": [
       "/assets/optimisation-products.json"
     ],
     "designerBrief": "/assets/optimisation-handoff.md",
     "preview": "Embedded interactive page",
-    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
-    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "customerBenefit": "Understand which existing account route to take and what happens next. Hypothesis.",
+    "businessBenefit": "Reduce inactive checkout-entry exits. Hypothesis.",
     "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
   }
 ]

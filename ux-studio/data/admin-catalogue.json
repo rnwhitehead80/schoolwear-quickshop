@@ -419,28 +419,28 @@
     {
       "id": "test-05-applied-filters",
       "title": "Test 05: Visible applied filters",
-      "bucket": "Browse & navigation",
+      "bucket": "Navigation & discovery",
       "description": "Remove individual filter chips, clear selections and review exact sample counts. Control and variant share the same filters.",
       "path": "/schoolwear-quickshop/ux-studio/p/test-05-applied-filters/"
     },
     {
       "id": "test-10-delivery-clarity",
       "title": "Test 10: Earlier delivery clarity",
-      "bucket": "PDP & discovery",
+      "bucket": "Social landing & PDP",
       "description": "Compare delivery information in an accordion with a summary beside the purchase decision. Explore furniture, fashion and unknown-fee states.",
       "path": "/schoolwear-quickshop/ux-studio/p/test-10-delivery-clarity/"
     },
     {
       "id": "test-14-checkout-prominence",
       "title": "Test 14: Checkout prominence",
-      "bucket": "Bag & checkout",
+      "bucket": "Login & checkout",
       "description": "Edit sizes and quantities, save or remove with undo, and compare recommendation prominence before continuing to example checkout.",
       "path": "/schoolwear-quickshop/ux-studio/p/test-14-checkout-prominence/"
     },
     {
       "id": "test-18-account-entry",
       "title": "Test 18: Clearer account-entry next steps",
-      "bucket": "Bag & checkout",
+      "bucket": "Login & checkout",
       "description": "Compare account-entry wording and explore example sign-in, registration, recovery, rejection and service-error journeys.",
       "path": "/schoolwear-quickshop/ux-studio/p/test-18-account-entry/"
     }
