@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "items": [
     {
       "id": "homeware-discovery-lab",
@@ -378,6 +378,13 @@
       "bucket": "Login & checkout",
       "description": "Compare account-entry wording and explore example sign-in, registration, recovery, rejection and service-error journeys.",
       "path": "/schoolwear-quickshop/ux-studio/p/test-18-account-entry/"
+    },
+    {
+      "id": "mattress-size-fit-style",
+      "title": "Mattresses · Size, Fit & Style",
+      "bucket": "Fit & style",
+      "description": "Compare reference sizes with actual product dimensions, retain comfort preferences, and check sheet depth and finished bed height.",
+      "path": "/schoolwear-quickshop/ux-studio/p/mattress-size-fit-style/"
     }
   ]
 }

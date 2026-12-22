@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 3,
+  "revision": 4,
   "visible": [
     "homeware-discovery-lab",
     "schoolwear-quickshop",
@@ -55,9 +55,10 @@
     "test-05-applied-filters",
     "test-10-delivery-clarity",
     "test-14-checkout-prominence",
-    "test-18-account-entry"
+    "test-18-account-entry",
+    "mattress-size-fit-style"
   ],
-  "updatedAt": "2026-12-22T18:44:10.560868+00:00",
+  "updatedAt": "2026-12-22T18:49:14.540250+00:00",
   "updatedBy": "rnwhitehead80",
-  "requestNumber": 2
+  "requestNumber": 3
 }
