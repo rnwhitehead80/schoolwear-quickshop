@@ -15,7 +15,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  // Verify a keyboard user can operate a native checkbox and the focused control survives render.
  await page.locator('#bucket').selectOption('');await first.focus();await page.keyboard.press('Space');assert.equal(await first.isChecked(),false);assert.equal(await first.evaluate(e=>e===document.activeElement),true);
  await page.locator('#reset').click();await page.setViewportSize({width:390,height:844});await page.screenshot({path:process.env.ADMIN_SCREENSHOT_PATH||'/tmp/ux-admin-mobile.png',fullPage:false});
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.equal(errors.length,0);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth).map(e=>({tag:e.tagName,cls:e.className,width:e.getBoundingClientRect().width})).slice(0,12))));assert.equal(errors.length,0);
  // A failed data request is visible and offers retry without pretending to save.
  const errorPage=await browser.newPage();await errorPage.route('**/data/admin-catalogue.json?*',r=>r.fulfill({status:503,body:'Unavailable'}));await errorPage.goto(base+'/admin/');await errorPage.waitForSelector('.status.error');assert.equal(await errorPage.locator('#publish').isDisabled(),true);
  await browser.close();console.log('Passed desktop/mobile, filters, bulk changes, reset, keyboard focus, review payload and network failure. Prepared GitHub request URL length:',href.length);
