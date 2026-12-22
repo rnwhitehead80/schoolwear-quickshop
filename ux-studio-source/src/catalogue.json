@@ -421,5 +421,32 @@
     "visible": true,
     "featured": false,
     "bucket": "Login & checkout"
+  },
+  {
+    "id": "homeware-measure-match",
+    "title": "Measure & Match · Homeware",
+    "bucket": "Fit & style",
+    "description": "Check sofa footprints, heading-specific curtain guidance and duvet-cover sizes with preserved units and progressive help.",
+    "path": "/p/homeware-measure-match/",
+    "visible": false,
+    "featured": false
+  },
+  {
+    "id": "bag-budget-edit",
+    "title": "Bag Budget Edit",
+    "bucket": "Innovation",
+    "description": "Preview a smaller fashion bag within a delivery-inclusive budget, protect must-keep pieces, and save the rest with undo.",
+    "path": "/p/bag-budget-edit/",
+    "visible": false,
+    "featured": false
+  },
+  {
+    "id": "reiss-material-fit-study",
+    "title": "Reiss · The Detail Study",
+    "bucket": "Reiss & Seasons",
+    "description": "Compare verified material, silhouette and care facts, retain a size preference, and surface fit and availability uncertainty.",
+    "path": "/p/reiss-material-fit-study/",
+    "visible": false,
+    "featured": false
   }
 ]

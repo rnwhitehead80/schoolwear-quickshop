@@ -383,6 +383,27 @@
       "bucket": "Reiss & Seasons",
       "description": "Translate curated editorial into a saved personal edit. Customers choose what resonates, receive a concise stylist rationale and can request real stylist help only through a supported booking/contact path.",
       "path": "/schoolwear-quickshop/ux-studio/demo/luxury-private-edit"
+    },
+    {
+      "id": "homeware-measure-match",
+      "title": "Measure & Match · Homeware",
+      "bucket": "Fit & style",
+      "description": "Check sofa footprints, heading-specific curtain guidance and duvet-cover sizes with preserved units and progressive help.",
+      "path": "/schoolwear-quickshop/ux-studio/p/homeware-measure-match/"
+    },
+    {
+      "id": "bag-budget-edit",
+      "title": "Bag Budget Edit",
+      "bucket": "Innovation",
+      "description": "Preview a smaller fashion bag within a delivery-inclusive budget, protect must-keep pieces, and save the rest with undo.",
+      "path": "/schoolwear-quickshop/ux-studio/p/bag-budget-edit/"
+    },
+    {
+      "id": "reiss-material-fit-study",
+      "title": "Reiss · The Detail Study",
+      "bucket": "Reiss & Seasons",
+      "description": "Compare verified material, silhouette and care facts, retain a size preference, and surface fit and availability uncertainty.",
+      "path": "/schoolwear-quickshop/ux-studio/p/reiss-material-fit-study/"
     }
   ]
 }

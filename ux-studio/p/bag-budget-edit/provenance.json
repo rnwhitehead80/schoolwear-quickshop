@@ -1,0 +1,14 @@
+{
+  "retrieved": "2026-12-22",
+  "data_status": "Public product-page snapshots; source pages may be cached. Sample size choices, bag state, saving and checkout are simulated. Product stock not connected.",
+  "products": [
+    "https://www.next.co.uk/style/su663129/f74438",
+    "https://www.next.co.uk/style/su952314/w02532",
+    "https://www.next.co.uk/style/su663129/f69976"
+  ],
+  "image_sources": {
+    "sweatshirt.jpg": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F74438s.jpg?im=Resize,width=480",
+    "trousers.jpg": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/W02532s.jpg?im=Resize,width=480",
+    "ecru.jpg": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F69976s.jpg?im=Resize,width=480"
+  }
+}

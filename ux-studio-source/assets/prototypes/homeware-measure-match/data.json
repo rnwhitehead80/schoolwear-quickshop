@@ -1,0 +1,35 @@
+{
+  "captured": "2026-12-22",
+  "products": [
+    {
+      "id": "G15391",
+      "title": "Stamford 3 Seater Sofa",
+      "fabric": "Chunky Weave",
+      "colour": "Mid Natural",
+      "width": 225,
+      "depth": 102,
+      "height": 95,
+      "image": "stamford.jpg",
+      "url": "https://www.next.co.uk/homeware/sofas-chairs/stamford/size-3-seater-sofa-fabric-chunky-weave-mid-natural-feet-large-square-angle-brushed-brass",
+      "price": 1325.0,
+      "checked": "2026-12-22T14:38:10.179705+00:00",
+      "source": "https://api.next.co.uk/api/catalogue/v3/gb/en-gb/content/getsbccontent?url=homeware%2Fsofas-chairs%2Fstamford%2Fsize-3-seater-sofa-fabric-chunky-weave-mid-natural-feet-large-square-angle-brushed-brass",
+      "imageSource": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/G15391_28_T24085.jpg"
+    },
+    {
+      "id": "H37060",
+      "title": "Noa Deep Relaxed Sit 3 Seater Small Sofa",
+      "fabric": "Plush Velvet Easy Clean",
+      "colour": "Ginger Orange",
+      "width": 193,
+      "depth": 105,
+      "height": 87,
+      "image": "noa.jpg",
+      "url": "https://www.next.co.uk/homeware/sofas-chairs/noa-deep-relaxed-sit/size-3-seater-small-sofa-fabric-plush-velvet-easy-clean-ginger-orange-feet-high-leg-mid",
+      "price": 1299.0,
+      "checked": "2026-12-22T14:38:14.406655+00:00",
+      "source": "https://api.next.co.uk/api/catalogue/v3/gb/en-gb/content/getsbccontent?url=homeware%2Fsofas-chairs%2Fnoa-deep-relaxed-sit%2Fsize-3-seater-small-sofa-fabric-plush-velvet-easy-clean-ginger-orange-feet-high-leg-mid",
+      "imageSource": "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/Search/Lge/H37060_27_C48175.jpg"
+    }
+  ]
+}

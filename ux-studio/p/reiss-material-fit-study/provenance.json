@@ -1,0 +1,16 @@
+{
+  "retrieved": "2026-12-22",
+  "data_status": "Public Reiss product-page snapshots, some cached; price/stock not live. Size preference is not a recommendation. No physical fit is predicted.",
+  "products": [
+    "https://www.reiss.com/style/sv278589/658640",
+    "https://www.reiss.com/style/sv115205/y70191"
+  ],
+  "image_sources": {
+    "bodhi.jpg": "https://cdn.platform.next/common/items/default/default/itemimages/3_4Ratio/product/lge/658640s.jpg?im=Resize,width=720",
+    "lauryn.jpg": "https://cdn.platform.next/common/items/default/default/itemimages/3_4Ratio/product/lge/Y70191s.jpg?im=Resize,width=720"
+  },
+  "service_sources": [
+    "https://help.reiss.com/hc/en-gb/articles/4409557702545-Personal-shopping-alteration-service",
+    "https://www.reiss.com/personal-shopping"
+  ]
+}

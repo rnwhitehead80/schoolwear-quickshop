@@ -28,4 +28,4 @@ for f in out.rglob('*'):
   if bad in t:errors.append('Private content: '+str(f.relative_to(out)))
 for bad in ['worker','drizzle','.openai','source/sierra-audit.json']:
  if (out/bad).exists():errors.append('Private route present: '+bad)
-assert not errors,'\n'.join(errors[:25]);print('Verified',len(catalogue['items']),'static prototype routes, local asset links, base paths, sanitisation and no blocked runtime host.')
+assert not errors,'\n'.join(errors[:25]);print('Verified',len(json.loads((out/'data/admin-catalogue.json').read_text())['items']),'shareable routes;',len(catalogue['items']),'gallery cards, local asset links, base paths, sanitisation and no blocked runtime host.')
