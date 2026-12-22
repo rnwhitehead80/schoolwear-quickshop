@@ -1,5 +1,6 @@
 from pathlib import Path
 import json,re,shutil,argparse
+from install_legacy import apply_legacy
 parser=argparse.ArgumentParser();parser.add_argument('--base-path',default='');parser.add_argument('--output',default='docs');args=parser.parse_args()
 root=Path(__file__).resolve().parents[1];base='/'+args.base_path.strip('/') if args.base_path.strip('/') else '';out=root/args.output
 if out.resolve() in [root.resolve(),(root/'assets').resolve(),(root/'src').resolve()]:raise ValueError('Unsafe output path')
@@ -46,7 +47,7 @@ for p in known.values():
  original=known[p['id']]['path']
  if original.startswith('/p/'):
   src=root/'assets/prototypes'/p['id'];dest=out/'p'/p['id'];shutil.copytree(src,dest)
-  for f in dest.rglob('*.html'):f.write_text(rewrite_html(f.read_text()))
+  for f in dest.rglob('*.html'):f.write_text(rewrite_html(apply_legacy(f.read_text(),p['id'],root)))
  elif original.startswith('/demo/'):
   id=p['id'];folder=out/'demo'/id;folder.mkdir(parents=True);(folder/'index.html').write_text(demo_html);(out/'data/demos'/f'{id}.json').write_text(json.dumps(models[id],ensure_ascii=False))
  else:raise ValueError('Unknown prototype path')

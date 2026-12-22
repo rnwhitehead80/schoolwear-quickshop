@@ -1,0 +1,72 @@
+/* Shared Next UK retail chrome and interactions. The black strip always identifies the simulation. */
+body {background:var(--background-paper)}
+.retail-header {background:var(--components-app-bar-brand-bar-default-background-color);color:var(--components-app-bar-brand-bar-default-text-color);border-bottom:1px solid var(--components-divider-default-border-color)}
+.retail-header a {color:inherit}
+.retail-strip {background:var(--components-app-bar-global-bar-default-background-color);color:var(--components-app-bar-global-bar-default-text-color)}
+.retail-strip>div,.retail-brand,.retail-nav {max-width:1440px;margin:auto;padding-inline:40px}
+.retail-strip>div {display:grid;grid-template-columns:1fr auto 1fr;min-height:36px;gap:16px;align-items:center;text-align:center}
+.retail-strip a {display:flex;align-items:center;min-height:32px}
+.retail-strip a:first-child {justify-self:start}
+.retail-strip a:last-child {justify-self:end}
+.retail-brand {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:64px;padding-block:10px 6px;column-gap:8px}
+.retail-left,.retail-actions {display:flex;align-items:center;min-width:0}
+.retail-actions {justify-self:end;gap:12px}
+.retail-logo {display:flex;align-items:center;min-height:44px}
+.retail-logo img {display:block;width:83px;height:auto;max-width:100%}
+.retail-search,.retail-action {background:transparent;border:0;min-height:44px;padding:0;display:inline-flex;justify-content:center;align-items:center;color:var(--components-app-bar-brand-bar-default-icon-color);text-decoration:none}
+.retail-action {min-width:44px;position:relative;border-radius:var(--global-icon-button-large-border-radius)}
+.retail-action:hover {background:var(--action-strong-hovered-background-color)}
+.retail-action svg,.retail-search svg,.retail-save svg,.retail-zoom svg {width:24px;height:24px;fill:currentColor;flex-shrink:0}
+.retail-search {color:var(--text-secondary);background:var(--action-strong-enabled-background-color);border-radius:var(--global-text-field-medium-border-radius);width:min(296px,100%);padding:0 12px;justify-content:space-between;gap:8px;text-align:left}
+.retail-search:hover {background:var(--action-strong-hovered-background-color)}
+.retail-search svg {color:var(--components-app-bar-brand-bar-default-icon-color)}
+.retail-action span {position:absolute;top:50%;transform:translateY(-34%);color:var(--components-app-bar-brand-bar-default-text-color)}
+.retail-header .retail-checkout {width:auto;min-height:44px;padding:8px 24px;margin:0;color:var(--components-button-contained-primary-enabled-contrast-text-color)}
+.retail-nav {display:flex;gap:32px;align-items:center;justify-content:safe center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--components-app-bar-nav-bar-default-background-color)}
+.retail-nav::-webkit-scrollbar {display:none}
+.retail-nav a {display:flex;align-items:center;min-height:42px;padding-block:6px;text-decoration:none;border-bottom:3px solid transparent}
+.retail-nav a:hover,.retail-nav a[aria-current] {border-color:var(--components-app-bar-brand-bar-default-tab-default-active-border-color)}
+.retail-header :focus-visible,.tray-tabs button:focus-visible,.switch button:focus-visible {outline-offset:-3px}
+.retail-left .retail-menu {display:none}
+.retail-crumb {padding:8px 40px;margin:0;background:var(--components-breadcrumb-default-background-color);border-block:1px solid var(--components-breadcrumb-default-border-bottom-color);color:var(--text-primary)}
+.retail-crumb>div {max-width:1360px;margin:auto}
+.retail-crumb span {padding-inline:8px;color:var(--text-secondary)}
+.retail-save,.retail-zoom {display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:44px;height:44px;color:var(--action-default-enabled-icon-color);background:var(--action-default-enabled-background-color);border:1px solid var(--action-default-enabled-border-color);border-radius:var(--global-icon-button-large-border-radius);padding:0}
+.retail-save:hover,.retail-zoom:hover {background:var(--action-strong-hovered-background-color);border-color:var(--action-default-hovered-border-color)}
+.retail-save[aria-pressed=true] {color:var(--components-button-contained-primary-enabled-contrast-text-color);background:var(--components-button-contained-primary-enabled-background-color);border-color:var(--components-button-contained-primary-enabled-background-color)}
+.retail-suggestions {display:grid;margin-block:12px 16px}
+.retail-suggestions a,.retail-suggestions button {display:flex;gap:12px;align-items:center;border:0;border-radius:0;border-bottom:1px solid var(--components-divider-default-border-color);text-align:left;padding:12px 0;min-height:52px;color:var(--text-primary);background:var(--background-paper);text-decoration:none}
+.retail-suggestions img {width:44px;height:58px;object-fit:cover}
+.retail-suggestions a:hover,.retail-suggestions button:hover {background:var(--action-strong-hovered-background-color);text-decoration:underline}
+.retail-suggestions [hidden] {display:none}
+body select:not(#test-switch) {appearance:none;background-image:url('retail-chevron.svg');background-size:24px;background-position:right 10px center;background-repeat:no-repeat;padding-inline-end:40px;border-radius:var(--global-select-medium-border-radius)}
+body summary {display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;min-height:44px}
+body summary::-webkit-details-marker {display:none}
+body details>summary::after {content:'';display:block;flex:0 0 24px;height:24px;background:url('retail-chevron.svg') no-repeat center}
+body details[open]>summary::after {content:'';transform:rotate(180deg)}
+@media(max-width:920px){
+ .retail-brand,.retail-nav,.retail-strip>div,.retail-crumb {padding-inline:16px}
+ .retail-header .retail-checkout {display:none}
+ .retail-actions {gap:4px}
+}
+@media(max-width:720px){
+ .retail-strip>div {grid-template-columns:auto 1fr;gap:12px;text-align:right;min-height:32px}
+ .retail-strip a:last-child,.retail-strip .retail-extra {display:none}
+ .retail-brand {min-height:52px;padding:4px 8px}
+ .retail-actions {gap:0}
+ .retail-logo img {width:72px}
+ .retail-left .retail-menu {display:inline-flex}
+ .retail-search {background:transparent;width:44px;padding:0}
+ .retail-search span {display:none}
+ .retail-nav {gap:22px;justify-content:flex-start}
+ .retail-nav a {min-height:40px}
+ .retail-crumb {display:none}
+}
+@media(max-width:374px){.retail-brand{column-gap:0;padding-inline:4px}.retail-logo img{width:68px}}
+@media(forced-colors:active){body select:not(#test-switch){appearance:auto}body details>summary::after{background:none;content:'+'}body details[open]>summary::after{content:'−'}}
+
+/* Fabric typography. Keep the type, weight, case and spacing together. */
+.retail-strip{font-family:var(--global-body-4-font-family),system-ui,sans-serif;font-weight:var(--global-body-4-font-weight);text-transform:var(--global-body-4-text-transform);text-decoration:var(--global-body-4-text-decoration);font-size:var(--global-body-4-font-size);letter-spacing:var(--global-body-4-letter-spacing);line-height:var(--global-body-4-line-height);font-style:var(--global-body-4-font-style);}
+.retail-nav a{font-family:var(--component-tab-text-nav-font-family),system-ui,sans-serif;font-weight:var(--component-tab-text-nav-font-weight);text-transform:var(--component-tab-text-nav-text-transform);text-decoration:var(--component-tab-text-nav-text-decoration);font-size:var(--component-tab-text-nav-font-size);letter-spacing:var(--component-tab-text-nav-letter-spacing);line-height:var(--component-tab-text-nav-line-height);font-style:var(--component-tab-text-nav-font-style);}
+.retail-crumb{font-family:var(--global-body-2-font-family),system-ui,sans-serif;font-weight:var(--global-body-2-font-weight);text-transform:var(--global-body-2-text-transform);text-decoration:var(--global-body-2-text-decoration);font-size:var(--global-body-2-font-size);letter-spacing:var(--global-body-2-letter-spacing);line-height:var(--global-body-2-line-height);font-style:var(--global-body-2-font-style);}
+.retail-action span{font-family:var(--component-badge-label-font-family),system-ui,sans-serif;font-weight:var(--component-badge-label-font-weight);text-transform:var(--component-badge-label-text-transform);text-decoration:var(--component-badge-label-text-decoration);font-size:var(--component-badge-label-font-size);letter-spacing:var(--component-badge-label-letter-spacing);line-height:var(--component-badge-label-line-height);font-style:var(--component-badge-label-font-style);}

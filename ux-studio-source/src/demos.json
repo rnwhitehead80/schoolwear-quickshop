@@ -65,7 +65,7 @@
         ]
       },
       {
-        "agent": "I’m looking for an olive curved sofa with a soft textured finish. Is that right?",
+        "agent": "Would you like to keep that item and its colour as your starting point?",
         "choices": [
           "Yes",
           "Change the colour",
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "agent": "These are similar options from the current range.",
+        "agent": "Here are some examples to explore. Which detail would you like to compare?",
         "choices": [
           "Closest style",
           "Lower price",
@@ -175,7 +175,7 @@
         ]
       },
       {
-        "agent": "Here are options for the measurements and finish you selected. Please check the summary before choosing.",
+        "agent": "Check the heading and drop against your measurements before choosing. These photos show one eyelet pair.",
         "choices": [
           "Edit measurements",
           "Change lining",
@@ -219,7 +219,7 @@
         ]
       },
       {
-        "agent": "These three fit your width limit. Compare the dimensions and choose your preferred feel.",
+        "agent": "Compare these examples and check the measurements on the product page. I can’t verify a fit in this preview.",
         "choices": [
           "Compare",
           "See colours",
@@ -313,7 +313,7 @@
       "Save a capsule or view the products"
     ],
     "mode": "luxury",
-    "theme": "Seasons"
+    "theme": "Reiss_Vision"
   },
   "luxury-private-edit": {
     "id": "luxury-private-edit",
@@ -330,7 +330,7 @@
       "Use a verified stylist contact or booking route"
     ],
     "mode": "luxury",
-    "theme": "Reiss_Vision"
+    "theme": "Seasons"
   },
   "social-context": {
     "id": "social-context",

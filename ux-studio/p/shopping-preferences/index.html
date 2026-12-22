@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-visualize-standalone>
+<html data-fabric-poc="shopping-preferences" lang="en" data-visualize-standalone>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1624,7 +1624,89 @@ html:where([data-visualize-live]) > body {
 }
 
 html>body{padding:0}</style>
-<style>body{max-width:1060px;margin:0 auto}</style></head>
+<style>body{max-width:1060px;margin:0 auto}</style><style data-fabric-legacy>/* Fabric alignment for older prototype exports. Existing theme scopes determine
+   the client (including the client switch within Cross-brand journeys). */
+html[data-fabric-poc] {color-scheme: light; font-size:100%}
+html[data-fabric-poc][data-visualize-standalone] > body {padding:0}
+html[data-fabric-poc] :is(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline:2px solid var(--interactive-focus-default-outline-color, currentColor) !important;
+  outline-offset:2px;
+}
+html[data-fabric-poc] :is(input,select,textarea) {max-width:100%}
+html[data-fabric-poc] button:not(:disabled) {cursor:pointer}
+@media (prefers-reduced-motion:reduce) {
+  html[data-fabric-poc],html[data-fabric-poc] * {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+/* Embedded Next layouts. Size the mark in proportion to the live brand bar.
+   Retain alternative marks and distinct brand colours on partner pages. */
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-header,.pp-top,.gq-header,.nx-brandbar,.vs-header,.sd-header,.cb-header,.mm-head) {
+  min-height:56px; padding-block:8px;
+  background:var(--components-app-bar-brand-bar-default-background-color);
+  color:var(--components-app-bar-brand-bar-default-text-color);
+  border-bottom-color:var(--components-divider-default-border-color)
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-header .pp-logo,.pp-top .pp-logo,.gq-logo,.nx-logo,.vs-logo,.sd-header .sd-logo,.cb-header .cb-logo.next,.mm-logo) svg {
+  width:83px;height:auto;max-width:100%;display:block
+}
+html[data-fabric-poc] :is(#next-aftercare .pp-top .pp-logo,#next-store-digital .sd-header .sd-logo,#next-cross-brand .cb-header .cb-logo.next,#next-shopping-memory .mm-logo) {width:83px}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-dialoghead,.nx-dialoghead,.vs-dialoghead,.sd-dialoghead,.cb-dialoghead,.mm-dialoghead,.gq-dialoghead) {
+  background:var(--components-dialog-dialog-header-default-background-color);
+  color:var(--components-dialog-dialog-header-default-text-color);
+  border-bottom:1px solid var(--components-dialog-dialog-header-default-border-color);
+  min-height:52px; padding:4px 16px
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-primary,.pp-secondary,.nx-primary,.nx-secondary,.vs-primary,.vs-secondary,.sd-primary,.sd-secondary,.cb-primary,.cb-secondary,.mm-primary,.mm-secondary){
+  font-family:var(--component-button-medium-font-family),Arial,sans-serif;
+  font-weight:var(--component-button-medium-font-weight);
+  font-size:var(--component-button-medium-font-size);
+  font-style:var(--component-button-medium-font-style);
+  line-height:var(--component-button-medium-line-height);
+  letter-spacing:var(--component-button-medium-letter-spacing);
+  text-transform:var(--component-button-medium-text-transform);
+  text-decoration:var(--component-button-medium-text-decoration);
+  border-radius:var(--global-button-medium-border-radius);
+  min-height:44px;padding:10px 16px; white-space:normal; overflow-wrap:anywhere; max-width:100%
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-iconbutton,.gq-iconbutton,.vs-iconbutton,.sd-iconbutton,.cb-iconbutton,.mm-iconbutton){min-width:40px; min-height:44px; padding:4px}
+html[data-fabric-poc] :is(#next-looks .nx-widget,#next-looks .nx-tile h3){min-height:0}
+html[data-fabric-poc] :is(#next-shopping-memory .mm-app,#next-cross-brand .cb-app) {border-color:var(--components-divider-default-border-color)}
+html[data-fabric-poc] :is(#next-shopping-memory .mm-demo,#next-cross-brand .cb-demo){padding:12px 16px; background:var(--background-main)}
+html[data-fabric-poc] :is(#next-looks .nx-grid,#gift-quickshop .gq-grid,#next-vs .vs-grid,#next-cross-brand .cb-grid,.family-app .pp-products) {column-gap:16px}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory) :is(.pp-pick,.gq-options button,.sd-size,.mm-chip,.cb-filter,.nx-stepbutton) {
+  min-height:44px;
+  border-radius:var(--global-size-pill-medium-border-radius)
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-pick,.gq-options button,.sd-size,.mm-chip,.cb-filter)[aria-pressed="true"]{
+  color:var(--components-pill-default-active-text-color);background:var(--components-pill-default-active-background-color);
+  border-color:var(--components-pill-default-active-border-color);box-shadow:inset 0 0 0 1px var(--components-pill-default-active-border-color);
+  font-weight:var(--component-pill-label-2-font-weight)
+}
+@media (min-width:769px) and (pointer:fine) {
+  html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+    :is(.pp-primary,.pp-secondary,.nx-primary,.nx-secondary,.vs-primary,.vs-secondary,.sd-primary,.sd-secondary,.cb-primary,.cb-secondary,.mm-primary,.mm-secondary) {
+    min-height:36px; padding-block:6px
+  }
+}
+@media (max-width:530px) {
+  html[data-fabric-poc] :is(#next-looks .nx-grid,#gift-quickshop .gq-grid,#next-vs .vs-grid,#next-cross-brand .cb-grid,.family-app .pp-products){column-gap:10px}
+  html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+    :is(.pp-header,.pp-top,.gq-header,.nx-brandbar,.vs-header,.sd-header,.cb-header,.mm-head) {padding-inline:16px;gap:8px;min-height:52px}
+  html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+    :is(.pp-dialogbody,.nx-dialogbody,.gq-dialogpadding,.vs-dialogbody,.sd-dialogbody,.cb-dialogbody,.mm-dialogbody){padding:16px}
+  html[data-fabric-poc] :is(#next-store-digital .sd-preview,#next-store-digital .sd-phone){padding-inline:0;border-inline:0;border-radius:0;max-width:100%}
+}
+
+</style></head>
 <body>
 <script type="application/json" id="codex-visualization-widget-state">{}</script>
 <script>(() => {
@@ -3118,345 +3200,7 @@ dialog.addEventListener('cancel',()=>{modal=null;});render();
 </script>
 </div>
 
-<script>
-(() => {
-  let positioningReady = window.FloatingUIDOM
-    ? Promise.resolve(window.FloatingUIDOM)
-    : null;
-  const loadScript = (src) => new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.onload = resolve;
-    script.onerror = () => {
-      script.remove();
-      reject(new Error("Could not load tooltip positioning"));
-    };
-    document.head.appendChild(script);
-  });
-  const loadPositioning = async () => {
-    const domUrl = "https://unpkg.com/@floating-ui/alex@example.com/dist/floating-ui.dom.umd.min.js";
-    const preload = document.createElement("link");
-    preload.rel = "preload";
-    preload.as = "script";
-    preload.href = domUrl;
-    document.head.appendChild(preload);
-    try {
-      if (window.FloatingUICore == null) {
-        await loadScript("https://unpkg.com/@floating-ui/alex@example.com/dist/floating-ui.core.umd.min.js");
-      }
-      await loadScript(domUrl);
-      return window.FloatingUIDOM;
-    } finally {
-      preload.remove();
-    }
-  };
-  const getPositioning = () => positioningReady ??= loadPositioning().catch((error) => {
-    positioningReady = null;
-    throw error;
-  });
-  const tooltipPlacements = new Set(["top", "right", "bottom", "left"]);
-  const tooltipId = `codex-visualization-tooltip-${
-    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
-  }`;
-  const tooltipGap = 5;
-  const hoverDelay = 700;
-  const skipDelay = 300;
-  let activeTrigger = null;
-  let pendingTrigger = null;
-  let tooltip = null;
-  let openTimeout = null;
-  let autoUpdateCleanup = null;
-  let positionRequest = 0;
-  let skipDelayUntil = 0;
-  let lastPointerWasTouch = false;
-  let pinnedByTouch = false;
 
-  const getTrigger = (event) => {
-    for (const target of event.composedPath()) {
-      if (target?.nodeType === Node.ELEMENT_NODE) {
-        const trigger = target.closest("[data-tooltip]");
-        if (trigger) return trigger;
-      }
-    }
-    return null;
-  };
-  const containsTarget = (trigger, target) =>
-    target?.nodeType != null && trigger.contains(target);
-  const getContent = (trigger) =>
-    trigger.getAttribute("data-tooltip")?.trim() ?? "";
-  const getPlacement = (trigger) => {
-    const placement = trigger.getAttribute("data-tooltip-placement");
-    return tooltipPlacements.has(placement) ? placement : "top";
-  };
-  const getTooltip = () => {
-    if (tooltip == null) {
-      tooltip = document.createElement("div");
-      tooltip.id = tooltipId;
-      tooltip.className = "tooltip";
-      tooltip.setAttribute("role", "tooltip");
-    }
-    return tooltip;
-  };
-  const setDescribedBy = (trigger, described) => {
-    const ids = new Set(
-      (trigger.getAttribute("aria-describedby") ?? "")
-        .split(/\s+/)
-        .filter(Boolean),
-    );
-    if (described) {
-      ids.add(tooltipId);
-    } else {
-      ids.delete(tooltipId);
-    }
-    if (ids.size === 0) {
-      trigger.removeAttribute("aria-describedby");
-    } else {
-      trigger.setAttribute("aria-describedby", [...ids].join(" "));
-    }
-  };
-  const clearOpenTimeout = () => {
-    if (openTimeout != null) {
-      window.clearTimeout(openTimeout);
-      openTimeout = null;
-    }
-    pendingTrigger = null;
-  };
-  const closeTooltip = (activateSkipDelay = true) => {
-    clearOpenTimeout();
-    pinnedByTouch = false;
-    positionRequest += 1;
-    autoUpdateCleanup?.();
-    autoUpdateCleanup = null;
-    if (activeTrigger == null) {
-      return;
-    }
-    setDescribedBy(activeTrigger, false);
-    activeTrigger = null;
-    tooltip?.remove();
-    if (activateSkipDelay) {
-      skipDelayUntil = Date.now() + skipDelay;
-    }
-  };
-  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) => {
-    const request = ++positionRequest;
-    void computePosition(trigger, floating, {
-      middleware: [
-        offset(tooltipGap),
-        flip({ padding: tooltipGap }),
-        shift({ padding: tooltipGap }),
-        size({
-          padding: tooltipGap,
-          apply({ availableHeight, availableWidth, elements }) {
-            elements.floating.style.setProperty(
-              "--tooltip-available-width",
-              `${Math.max(0, availableWidth)}px`,
-            );
-            elements.floating.style.setProperty(
-              "--tooltip-available-height",
-              `${Math.max(0, availableHeight)}px`,
-            );
-          },
-        }),
-      ],
-      placement: getPlacement(trigger),
-      strategy: "fixed",
-    })
-      .then(({ x, y }) => {
-        if (activeTrigger !== trigger || request !== positionRequest) {
-          return;
-        }
-        const scale = window.devicePixelRatio || 1;
-        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
-        floating.style.visibility = "visible";
-      })
-      .catch(() => {
-        if (activeTrigger === trigger && request === positionRequest) {
-          closeTooltip(false);
-        }
-      });
-  };
-  const openTooltip = (trigger) => {
-    const content = getContent(trigger);
-    if (!trigger.isConnected || content.length === 0) {
-      return;
-    }
-    clearOpenTimeout();
-    if (activeTrigger === trigger) {
-      return;
-    }
-    closeTooltip();
-    const floating = getTooltip();
-    floating.textContent = content;
-    floating.style.visibility = "hidden";
-    floating.style.transform = "translate(0, 0)";
-    document.body.appendChild(floating);
-    activeTrigger = trigger;
-    setDescribedBy(trigger, true);
-    const request = positionRequest;
-    void getPositioning().then((positioning) => {
-      if (request !== positionRequest || !trigger.isConnected) return;
-      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () => {
-        updatePosition(trigger, floating, positioning);
-      });
-    }).catch(() => {
-      if (request === positionRequest) closeTooltip(false);
-    });
-  };
-  const requestOpen = (trigger, immediate = false) => {
-    if (
-      getContent(trigger).length === 0 ||
-      activeTrigger === trigger ||
-      pendingTrigger === trigger
-    ) {
-      return;
-    }
-    clearOpenTimeout();
-    pendingTrigger = trigger;
-    const delay =
-      immediate || activeTrigger != null || Date.now() < skipDelayUntil
-        ? 0
-        : hoverDelay;
-    if (delay === 0) {
-      openTooltip(trigger);
-      return;
-    }
-    openTimeout = window.setTimeout(() => {
-      openTimeout = null;
-      pendingTrigger = null;
-      openTooltip(trigger);
-    }, delay);
-  };
-  const handlePointerOpen = (event) => {
-    if (event.pointerType === "touch") {
-      return;
-    }
-    const trigger = getTrigger(event);
-    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
-      return;
-    }
-    requestOpen(trigger);
-  };
-  const handlePointer = (event) => {
-    lastPointerWasTouch =
-      event.type === "pointerdown" && event.pointerType === "touch";
-  };
-  const handleTouchClick = (event) => {
-    const isTouch = event.pointerType === "touch" || lastPointerWasTouch;
-    lastPointerWasTouch = false;
-    if (!isTouch || event.detail === 0) {
-      return;
-    }
-    const trigger = getTrigger(event);
-    if (
-      trigger == null ||
-      !trigger.isConnected ||
-      getContent(trigger).length === 0 ||
-      (pinnedByTouch && activeTrigger === trigger)
-    ) {
-      if (pinnedByTouch) {
-        closeTooltip();
-      }
-      return;
-    }
-    openTooltip(trigger);
-    pinnedByTouch = activeTrigger === trigger;
-    window.setTimeout(() => {
-      if (activeTrigger === trigger && !trigger.isConnected) {
-        closeTooltip(false);
-      }
-    }, 0);
-  };
-  const handleLeave = (event) => {
-    if (pinnedByTouch) {
-      return;
-    }
-    const trigger = getTrigger(event);
-    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
-      return;
-    }
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
-      closeTooltip();
-    }
-  };
-  const handleFocusIn = (event) => {
-    const trigger = getTrigger(event);
-    if (trigger?.matches(":focus-visible")) {
-      requestOpen(trigger, true);
-    }
-  };
-  const handleKeyDown = (event) => {
-    if (event.key === "Escape") {
-      closeTooltip();
-    }
-  };
-  const handleContextMenu = (event) => {
-    lastPointerWasTouch = false;
-    const trigger = getTrigger(event);
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
-      closeTooltip();
-    }
-  };
-  const handlers = {
-    pointerover: handlePointerOpen,
-    pointerdown: handlePointer,
-    pointercancel: handlePointer,
-    click: handleTouchClick,
-    pointerout: handleLeave,
-    focusin: handleFocusIn,
-    focusout: handleLeave,
-    keydown: handleKeyDown,
-    contextmenu: handleContextMenu,
-  };
-  const roots = new Map();
-  const handledEvents = new WeakSet();
-  const handleEvent = (event) => {
-    if (handledEvents.has(event)) return;
-    handledEvents.add(event);
-    handlers[event.type](event);
-  };
-  const discoverRoots = (node) => {
-    if (node.shadowRoot) listen(node.shadowRoot);
-    for (const element of node.querySelectorAll("*")) {
-      if (element.shadowRoot) listen(element.shadowRoot);
-    }
-  };
-  const listen = (root) => {
-    if (roots.has(root)) return;
-    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
-    const observer = new window.MutationObserver((records) => {
-      for (const { addedNodes } of records) {
-        for (const node of addedNodes) {
-          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
-        }
-      }
-      for (const [root, cleanup] of roots) {
-        if (root.host && !root.host.isConnected) {
-          cleanup();
-          roots.delete(root);
-        }
-      }
-      if (activeTrigger && !activeTrigger.isConnected) closeTooltip(false);
-    });
-    observer.observe(root, { childList: true, subtree: true });
-    roots.set(root, () => {
-      observer.disconnect();
-      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
-    });
-    discoverRoots(root);
-  };
-  const destroy = () => {
-    closeTooltip(false);
-    lastPointerWasTouch = false;
-    for (const cleanup of roots.values()) cleanup();
-    roots.clear();
-    tooltip = null;
-  };
-
-  // Events between children of one shadow root never reach the document.
-  listen(document);
-  window.addEventListener("pagehide", destroy, { once: true });
-})();
-</script>
 <script id="codex-visualization-tabs">
 (() => {
   const selector = '.nav[role="tablist"] [role="tab"]';
@@ -3551,7 +3295,7 @@ dialog.addEventListener('cancel',()=>{modal=null;});render();
       // Portable copy of the settings dropdown's legacy glyph; no 14px icon-package preset matches it.
       // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
       controls.innerHTML = `
-      <button type="button" class="viz-carousel-previous cursor-interaction"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="viz-carousel-previous cursor-interaction"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m14.05 6 .95.8-4.38 5.2L15 17.2l-.95.8L9 12l5.05-6Z"/></svg></button>
       <details class="viz-carousel-picker">
         <summary class="cursor-interaction">
           <span class="viz-carousel-count tabular-nums"></span>
@@ -3562,7 +3306,7 @@ dialog.addEventListener('cancel',()=>{modal=null;});render();
         </summary>
         <div class="viz-carousel-options"></div>
       </details>
-      <button type="button" class="viz-carousel-next cursor-interaction"><i data-lucide="chevron-right" aria-hidden="true"></i></button>`;
+      <button type="button" class="viz-carousel-next cursor-interaction"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.95 18 9 17.2l4.38-5.2L9 6.8l.95-.8L15 12l-5.05 6Z"/></svg></button>`;
       const previous = controls.querySelector(".viz-carousel-previous");
       const next = controls.querySelector(".viz-carousel-next");
       const picker = controls.querySelector(".viz-carousel-picker");
@@ -3720,21 +3464,7 @@ dialog.addEventListener('cancel',()=>{modal=null;});render();
     }
   })();
 </script>
-<script id="codex-visualization-lucide" async src="https://unpkg.com/alex@example.com/dist/umd/lucide.js"></script>
-<script>
-(() => {
-  const initialize = () => {
-    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
-  };
-  if (globalThis.lucide != null) {
-    initialize();
-    return;
-  }
-  document
-    .getElementById("codex-visualization-lucide")
-    ?.addEventListener("load", initialize, { once: true });
-})();
-</script>
+
 
 </body>
 </html>

@@ -22,6 +22,8 @@ def fingerprint(root,prototype):
     else:
         model=json.loads((root/'src/demos.json').read_text())[prototype['id']]
         files['demo-model']=hashlib.sha256(json.dumps(model,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    for name in ['build-pages.py','install_legacy.py']:
+        files['scripts/'+name]=hashlib.sha256((root/'scripts'/name).read_bytes()).hexdigest()
     # Include the generator that supplies the PDP/tray shell.
     files['guide-builder']=hashlib.sha256((root/'scripts/build-guide-pages.py').read_bytes()).hexdigest()
     return hashlib.sha256(json.dumps(files,sort_keys=True,separators=(',',':')).encode()).hexdigest()

@@ -3,7 +3,7 @@
  const script=document.querySelector('script[data-guide-app]'),assets=new URL('.',script.src),dialog=$('#sizeGuide'),result=$('#calculatorResult');let unit=c.units,opener=null,overflow='',selected={band:'',cup:'',jeanSize:'',length:'Regular',size:''};
  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3600)};
  function selectTab(id,focus=false){if(!$('#tab-'+id))id='size';$$('[role=tab]').forEach(t=>{const on=t.dataset.tab===id;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});$$('[role=tabpanel]').forEach(p=>p.hidden=p.id!=='panel-'+id);const t=$('#tab-'+id);if(focus)t.focus();t.scrollIntoView?.({block:'nearest',inline:'nearest'});$('.tray-content').scrollTop=0}
- function openGuide(tab,source){opener=source||$('#mainSizeGuide');overflow=document.body.style.overflow;document.body.style.overflow='hidden';selectTab(tab);if(!dialog.open)dialog.showModal();$('#guideTitle').focus();syncSelection()}
+ function openGuide(tab,source){opener=source||$('#mainSizeGuide');overflow=document.body.style.overflow;document.body.style.overflow='hidden';if(!dialog.open)dialog.showModal();selectTab(tab);$('#guideTitle').focus();syncSelection()}
  function closeGuide(){if(dialog.open)dialog.close()}
  dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;opener?.focus()});dialog.addEventListener('cancel',e=>{e.preventDefault();closeGuide()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeGuide()}});
  $$('[data-open-guide]').forEach(b=>b.addEventListener('click',()=>openGuide(b.dataset.openGuide,b)));$$('[data-close-guide]').forEach(b=>b.addEventListener('click',closeGuide));$$('[data-switch-tab]').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.switchTab,true)));$$('[data-tab]').forEach(t=>{t.addEventListener('click',()=>selectTab(t.dataset.tab));t.addEventListener('keydown',e=>{const all=$$('[data-tab]'),i=all.indexOf(t);let n;if(e.key==='ArrowRight')n=(i+1)%all.length;else if(e.key==='ArrowLeft')n=(i-1+all.length)%all.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=all.length-1;else return;e.preventDefault();selectTab(all[n].dataset.tab,true)})});
@@ -19,7 +19,38 @@
  $$('[data-band]').forEach(b=>b.addEventListener('click',()=>{selected.band=b.dataset.band;syncSelection()}));$$('[data-cup]').forEach(b=>b.addEventListener('click',()=>{selected.cup=b.dataset.cup;syncSelection()}));$$('[data-jean-size]').forEach(b=>b.addEventListener('click',()=>{selected.jeanSize=b.dataset.jeanSize;syncSelection()}));$$('[data-length]').forEach(b=>b.addEventListener('click',()=>{selected.length=b.dataset.length;syncSelection()}));$('#productSize')?.addEventListener('change',e=>{selected.size=e.target.value;syncSelection()});
  function applySize(label){if(kind==='bras'){const match=label.match(/^(\d+)\s*([A-Z]+)$/);if(!match)return;selected.band=match[1];selected.cup=match[2]}else selected.size=label;syncSelection();closeGuide();toast('Selection updated: '+currentLabel())}
  $$('[data-apply-size]').forEach(b=>b.addEventListener('click',()=>applySize(b.dataset.applySize)));$$('[data-apply-length]').forEach(b=>b.addEventListener('click',()=>{selected.length=b.dataset.applyLength;syncSelection();closeGuide();toast('Length set to '+selected.length+'. Check the UK size combination before adding to bag.')}));
- $('#addToBag').addEventListener('click',()=>{const valid=c.product.options.some(x=>x.label===optionLabel());if(!valid){const e=$('#selectionError');e.hidden=false;e.textContent='Choose a size combination shown in the captured product options.';return}toast('Added to the demo bag: '+currentLabel()+'. No live order has been created.')});
+ // These examples live only in this page. Never submit sizes or searches to a service.
+ const shelf=$('#guideShelf'),search=$('#searchGuides'),items=$('#shelfItems'),save=$('.retail-save'),bag=[];
+ let shelfOpener=null,shelfOverflow='';
+ function filterGuides(){
+  const q=search.value.trim().toLowerCase(),links=$$('.retail-suggestions a');
+  links.forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));
+  $('#guideEmpty').hidden=links.some(a=>!a.hidden);
+ }
+ search.addEventListener('input',filterGuides);
+ $('#guideShelf [data-shelf-close]').addEventListener('click',()=>shelf.close());
+ shelf.addEventListener('close',()=>{document.body.style.overflow=shelfOverflow;shelfOpener?.focus()});
+ shelf.addEventListener('click',e=>{if(e.target===shelf&&e.clientX<shelf.getBoundingClientRect().left)shelf.close()});
+ save.addEventListener('click',()=>{
+  const on=save.getAttribute('aria-pressed')!=='true';
+  save.setAttribute('aria-pressed',String(on));toast(on?'Saved to favourites for this preview.':'Removed from favourites.');
+ });
+ $$('[data-shelf]').forEach(btn=>btn.addEventListener('click',()=>{
+  const mode=btn.dataset.shelf; shelfOpener=btn;shelfOverflow=document.body.style.overflow;
+  $('#shelfTitle').textContent={bag:'Shopping bag',saved:'Favourites',search:'Search guides',zoom:c.name}[mode];
+  $('#shelfSearch').hidden=mode!=='search';items.replaceChildren();shelf.classList.toggle('zoom-view',mode==='zoom');
+  if(mode==='search'){search.value='';filterGuides()}
+  if(mode==='zoom'){
+   const img=document.createElement('img');img.src=new URL(c.product.image,assets).href;img.alt=c.product.title;items.append(img);
+  }
+  if(mode==='bag'||mode==='saved'){
+   const lines=mode==='bag'?bag:save.getAttribute('aria-pressed')==='true'?['Saved in this preview']:[];
+   items.innerHTML=(lines.length?lines.map(line=>'<div class="shelf-line"><img src="'+E(new URL(c.product.image,assets).href)+'" alt=""><div><strong>'+E(c.product.title)+'</strong><p>'+E(line)+'</p></div></div>').join(''):'<p>'+(mode==='bag'?'Your demo bag is empty.':'Use the heart on this product to save it here.')+'</p>')+'<p class="fine">This preview resets when you leave this page. No order will be placed.</p>';
+  }
+  bindImages();document.body.style.overflow='hidden';shelf.showModal();(mode==='search'?search:$('#shelfTitle')).focus();
+ }));
+ $('a[href="#notes"]').addEventListener('click',()=>$('#notes').open=true);
+ $('#addToBag').addEventListener('click',()=>{const valid=c.product.options.some(x=>x.label===optionLabel());if(!valid){const e=$('#selectionError');e.hidden=false;e.textContent='Choose a size combination shown in the captured product options.';return}bag.push(currentLabel());$('#bagCount').textContent=String(bag.length);toast('Added to the demo bag: '+currentLabel()+'. No live order has been created.')});
  $$('[data-fit]').forEach(b=>b.addEventListener('click',()=>{const f=c.fits[+b.dataset.fit];$$('[data-fit]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#fitExample').innerHTML='<img src="'+new URL(f.image,assets).href+'" alt="'+E(f.name)+' jeans example"><h3>'+E(f.name)+'</h3><p>'+E(f.copy)+'</p><a href="'+E(f.url)+'" target="_blank" rel="noopener">View this example at Next</a>';bindImages()}));
  $$('[data-comfort]').forEach(b=>b.addEventListener('click',()=>{$$('[data-comfort]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#comfortNote').textContent='Your preference: '+b.dataset.comfort+'. The shown product remains Firm; compare other ranges if you prefer a different feel. This is not a medical recommendation.'}));
  function lengthValue(id,required=true,zero=false){const el=$('#'+id);if(!el)return null;if(el.value===''){if(!required)return null;throw {input:el,message:'Enter '+el.labels[0].textContent.trim().toLowerCase()+'.'}}const n=Number(el.value),cm=el.dataset.lengthInput!==undefined?Number(el.dataset.cm|| (unit==='cm'?n:n*2.54)):n;if(!Number.isFinite(cm)||cm>(kind==='bras'?200:10000)||(zero?cm<0:cm<=0))throw {input:el,message:'Use a '+(zero?'zero or positive':'positive')+' measurement in the units shown.'};return cm}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-visualize-standalone>
+<html data-fabric-poc="complete-the-look" lang="en" data-visualize-standalone>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,10 +8,10 @@
 <title>Next Complete Looks</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
-</head>
+<style>html:root{color-scheme:light}html>body{padding:0}</style></head>
 <body>
 <iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Next Complete Looks" data-srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;html data-fabric-poc=&quot;complete-the-look&quot; lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
@@ -1636,7 +1636,89 @@ html:where([data-visualize-live]) &gt; body {
 }
 
 html&gt;body{padding:0}&lt;/style&gt;
-&lt;/head&gt;
+&lt;style data-fabric-legacy&gt;/* Fabric alignment for older prototype exports. Existing theme scopes determine
+   the client (including the client switch within Cross-brand journeys). */
+html[data-fabric-poc] {color-scheme: light; font-size:100%}
+html[data-fabric-poc][data-visualize-standalone] &gt; body {padding:0}
+html[data-fabric-poc] :is(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline:2px solid var(--interactive-focus-default-outline-color, currentColor) !important;
+  outline-offset:2px;
+}
+html[data-fabric-poc] :is(input,select,textarea) {max-width:100%}
+html[data-fabric-poc] button:not(:disabled) {cursor:pointer}
+@media (prefers-reduced-motion:reduce) {
+  html[data-fabric-poc],html[data-fabric-poc] * {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+/* Embedded Next layouts. Size the mark in proportion to the live brand bar.
+   Retain alternative marks and distinct brand colours on partner pages. */
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-header,.pp-top,.gq-header,.nx-brandbar,.vs-header,.sd-header,.cb-header,.mm-head) {
+  min-height:56px; padding-block:8px;
+  background:var(--components-app-bar-brand-bar-default-background-color);
+  color:var(--components-app-bar-brand-bar-default-text-color);
+  border-bottom-color:var(--components-divider-default-border-color)
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-header .pp-logo,.pp-top .pp-logo,.gq-logo,.nx-logo,.vs-logo,.sd-header .sd-logo,.cb-header .cb-logo.next,.mm-logo) svg {
+  width:83px;height:auto;max-width:100%;display:block
+}
+html[data-fabric-poc] :is(#next-aftercare .pp-top .pp-logo,#next-store-digital .sd-header .sd-logo,#next-cross-brand .cb-header .cb-logo.next,#next-shopping-memory .mm-logo) {width:83px}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-dialoghead,.nx-dialoghead,.vs-dialoghead,.sd-dialoghead,.cb-dialoghead,.mm-dialoghead,.gq-dialoghead) {
+  background:var(--components-dialog-dialog-header-default-background-color);
+  color:var(--components-dialog-dialog-header-default-text-color);
+  border-bottom:1px solid var(--components-dialog-dialog-header-default-border-color);
+  min-height:52px; padding:4px 16px
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-primary,.pp-secondary,.nx-primary,.nx-secondary,.vs-primary,.vs-secondary,.sd-primary,.sd-secondary,.cb-primary,.cb-secondary,.mm-primary,.mm-secondary){
+  font-family:var(--component-button-medium-font-family),Arial,sans-serif;
+  font-weight:var(--component-button-medium-font-weight);
+  font-size:var(--component-button-medium-font-size);
+  font-style:var(--component-button-medium-font-style);
+  line-height:var(--component-button-medium-line-height);
+  letter-spacing:var(--component-button-medium-letter-spacing);
+  text-transform:var(--component-button-medium-text-transform);
+  text-decoration:var(--component-button-medium-text-decoration);
+  border-radius:var(--global-button-medium-border-radius);
+  min-height:44px;padding:10px 16px; white-space:normal; overflow-wrap:anywhere; max-width:100%
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-iconbutton,.gq-iconbutton,.vs-iconbutton,.sd-iconbutton,.cb-iconbutton,.mm-iconbutton){min-width:40px; min-height:44px; padding:4px}
+html[data-fabric-poc] :is(#next-looks .nx-widget,#next-looks .nx-tile h3){min-height:0}
+html[data-fabric-poc] :is(#next-shopping-memory .mm-app,#next-cross-brand .cb-app) {border-color:var(--components-divider-default-border-color)}
+html[data-fabric-poc] :is(#next-shopping-memory .mm-demo,#next-cross-brand .cb-demo){padding:12px 16px; background:var(--background-main)}
+html[data-fabric-poc] :is(#next-looks .nx-grid,#gift-quickshop .gq-grid,#next-vs .vs-grid,#next-cross-brand .cb-grid,.family-app .pp-products) {column-gap:16px}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory) :is(.pp-pick,.gq-options button,.sd-size,.mm-chip,.cb-filter,.nx-stepbutton) {
+  min-height:44px;
+  border-radius:var(--global-size-pill-medium-border-radius)
+}
+html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+  :is(.pp-pick,.gq-options button,.sd-size,.mm-chip,.cb-filter)[aria-pressed=&quot;true&quot;]{
+  color:var(--components-pill-default-active-text-color);background:var(--components-pill-default-active-background-color);
+  border-color:var(--components-pill-default-active-border-color);box-shadow:inset 0 0 0 1px var(--components-pill-default-active-border-color);
+  font-weight:var(--component-pill-label-2-font-weight)
+}
+@media (min-width:769px) and (pointer:fine) {
+  html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+    :is(.pp-primary,.pp-secondary,.nx-primary,.nx-secondary,.vs-primary,.vs-secondary,.sd-primary,.sd-secondary,.cb-primary,.cb-secondary,.mm-primary,.mm-secondary) {
+    min-height:36px; padding-block:6px
+  }
+}
+@media (max-width:530px) {
+  html[data-fabric-poc] :is(#next-looks .nx-grid,#gift-quickshop .gq-grid,#next-vs .vs-grid,#next-cross-brand .cb-grid,.family-app .pp-products){column-gap:10px}
+  html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+    :is(.pp-header,.pp-top,.gq-header,.nx-brandbar,.vs-header,.sd-header,.cb-header,.mm-head) {padding-inline:16px;gap:8px;min-height:52px}
+  html[data-fabric-poc] :is(.family-app,#next-preferences,#gift-quickshop,#next-looks,#next-vs,#next-aftercare,#next-store-digital,#next-cross-brand,#next-shopping-memory)
+    :is(.pp-dialogbody,.nx-dialogbody,.gq-dialogpadding,.vs-dialogbody,.sd-dialogbody,.cb-dialogbody,.mm-dialogbody){padding:16px}
+  html[data-fabric-poc] :is(#next-store-digital .sd-preview,#next-store-digital .sd-phone){padding-inline:0;border-inline:0;border-radius:0;max-width:100%}
+}
+
+&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
 &lt;script&gt;(() =&gt; {
@@ -3128,345 +3210,7 @@ renderAll();
 &lt;/script&gt;
 &lt;/div&gt;
 
-&lt;script&gt;
-(() =&gt; {
-  let positioningReady = window.FloatingUIDOM
-    ? Promise.resolve(window.FloatingUIDOM)
-    : null;
-  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
-    const script = document.createElement(&quot;script&quot;);
-    script.src = src;
-    script.onload = resolve;
-    script.onerror = () =&gt; {
-      script.remove();
-      reject(new Error(&quot;Could not load tooltip positioning&quot;));
-    };
-    document.head.appendChild(script);
-  });
-  const loadPositioning = async () =&gt; {
-    const domUrl = &quot;https://unpkg.com/@floating-ui/alex@example.com/dist/floating-ui.dom.umd.min.js&quot;;
-    const preload = document.createElement(&quot;link&quot;);
-    preload.rel = &quot;preload&quot;;
-    preload.as = &quot;script&quot;;
-    preload.href = domUrl;
-    document.head.appendChild(preload);
-    try {
-      if (window.FloatingUICore == null) {
-        await loadScript(&quot;https://unpkg.com/@floating-ui/alex@example.com/dist/floating-ui.core.umd.min.js&quot;);
-      }
-      await loadScript(domUrl);
-      return window.FloatingUIDOM;
-    } finally {
-      preload.remove();
-    }
-  };
-  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
-    positioningReady = null;
-    throw error;
-  });
-  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
-  const tooltipId = `codex-visualization-tooltip-${
-    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
-  }`;
-  const tooltipGap = 5;
-  const hoverDelay = 700;
-  const skipDelay = 300;
-  let activeTrigger = null;
-  let pendingTrigger = null;
-  let tooltip = null;
-  let openTimeout = null;
-  let autoUpdateCleanup = null;
-  let positionRequest = 0;
-  let skipDelayUntil = 0;
-  let lastPointerWasTouch = false;
-  let pinnedByTouch = false;
 
-  const getTrigger = (event) =&gt; {
-    for (const target of event.composedPath()) {
-      if (target?.nodeType === Node.ELEMENT_NODE) {
-        const trigger = target.closest(&quot;[data-tooltip]&quot;);
-        if (trigger) return trigger;
-      }
-    }
-    return null;
-  };
-  const containsTarget = (trigger, target) =&gt;
-    target?.nodeType != null &amp;&amp; trigger.contains(target);
-  const getContent = (trigger) =&gt;
-    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
-  const getPlacement = (trigger) =&gt; {
-    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
-    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
-  };
-  const getTooltip = () =&gt; {
-    if (tooltip == null) {
-      tooltip = document.createElement(&quot;div&quot;);
-      tooltip.id = tooltipId;
-      tooltip.className = &quot;tooltip&quot;;
-      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
-    }
-    return tooltip;
-  };
-  const setDescribedBy = (trigger, described) =&gt; {
-    const ids = new Set(
-      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
-        .split(/\s+/)
-        .filter(Boolean),
-    );
-    if (described) {
-      ids.add(tooltipId);
-    } else {
-      ids.delete(tooltipId);
-    }
-    if (ids.size === 0) {
-      trigger.removeAttribute(&quot;aria-describedby&quot;);
-    } else {
-      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
-    }
-  };
-  const clearOpenTimeout = () =&gt; {
-    if (openTimeout != null) {
-      window.clearTimeout(openTimeout);
-      openTimeout = null;
-    }
-    pendingTrigger = null;
-  };
-  const closeTooltip = (activateSkipDelay = true) =&gt; {
-    clearOpenTimeout();
-    pinnedByTouch = false;
-    positionRequest += 1;
-    autoUpdateCleanup?.();
-    autoUpdateCleanup = null;
-    if (activeTrigger == null) {
-      return;
-    }
-    setDescribedBy(activeTrigger, false);
-    activeTrigger = null;
-    tooltip?.remove();
-    if (activateSkipDelay) {
-      skipDelayUntil = Date.now() + skipDelay;
-    }
-  };
-  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
-    const request = ++positionRequest;
-    void computePosition(trigger, floating, {
-      middleware: [
-        offset(tooltipGap),
-        flip({ padding: tooltipGap }),
-        shift({ padding: tooltipGap }),
-        size({
-          padding: tooltipGap,
-          apply({ availableHeight, availableWidth, elements }) {
-            elements.floating.style.setProperty(
-              &quot;--tooltip-available-width&quot;,
-              `${Math.max(0, availableWidth)}px`,
-            );
-            elements.floating.style.setProperty(
-              &quot;--tooltip-available-height&quot;,
-              `${Math.max(0, availableHeight)}px`,
-            );
-          },
-        }),
-      ],
-      placement: getPlacement(trigger),
-      strategy: &quot;fixed&quot;,
-    })
-      .then(({ x, y }) =&gt; {
-        if (activeTrigger !== trigger || request !== positionRequest) {
-          return;
-        }
-        const scale = window.devicePixelRatio || 1;
-        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
-        floating.style.visibility = &quot;visible&quot;;
-      })
-      .catch(() =&gt; {
-        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
-          closeTooltip(false);
-        }
-      });
-  };
-  const openTooltip = (trigger) =&gt; {
-    const content = getContent(trigger);
-    if (!trigger.isConnected || content.length === 0) {
-      return;
-    }
-    clearOpenTimeout();
-    if (activeTrigger === trigger) {
-      return;
-    }
-    closeTooltip();
-    const floating = getTooltip();
-    floating.textContent = content;
-    floating.style.visibility = &quot;hidden&quot;;
-    floating.style.transform = &quot;translate(0, 0)&quot;;
-    document.body.appendChild(floating);
-    activeTrigger = trigger;
-    setDescribedBy(trigger, true);
-    const request = positionRequest;
-    void getPositioning().then((positioning) =&gt; {
-      if (request !== positionRequest || !trigger.isConnected) return;
-      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
-        updatePosition(trigger, floating, positioning);
-      });
-    }).catch(() =&gt; {
-      if (request === positionRequest) closeTooltip(false);
-    });
-  };
-  const requestOpen = (trigger, immediate = false) =&gt; {
-    if (
-      getContent(trigger).length === 0 ||
-      activeTrigger === trigger ||
-      pendingTrigger === trigger
-    ) {
-      return;
-    }
-    clearOpenTimeout();
-    pendingTrigger = trigger;
-    const delay =
-      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
-        ? 0
-        : hoverDelay;
-    if (delay === 0) {
-      openTooltip(trigger);
-      return;
-    }
-    openTimeout = window.setTimeout(() =&gt; {
-      openTimeout = null;
-      pendingTrigger = null;
-      openTooltip(trigger);
-    }, delay);
-  };
-  const handlePointerOpen = (event) =&gt; {
-    if (event.pointerType === &quot;touch&quot;) {
-      return;
-    }
-    const trigger = getTrigger(event);
-    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
-      return;
-    }
-    requestOpen(trigger);
-  };
-  const handlePointer = (event) =&gt; {
-    lastPointerWasTouch =
-      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
-  };
-  const handleTouchClick = (event) =&gt; {
-    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
-    lastPointerWasTouch = false;
-    if (!isTouch || event.detail === 0) {
-      return;
-    }
-    const trigger = getTrigger(event);
-    if (
-      trigger == null ||
-      !trigger.isConnected ||
-      getContent(trigger).length === 0 ||
-      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
-    ) {
-      if (pinnedByTouch) {
-        closeTooltip();
-      }
-      return;
-    }
-    openTooltip(trigger);
-    pinnedByTouch = activeTrigger === trigger;
-    window.setTimeout(() =&gt; {
-      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
-        closeTooltip(false);
-      }
-    }, 0);
-  };
-  const handleLeave = (event) =&gt; {
-    if (pinnedByTouch) {
-      return;
-    }
-    const trigger = getTrigger(event);
-    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
-      return;
-    }
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
-      closeTooltip();
-    }
-  };
-  const handleFocusIn = (event) =&gt; {
-    const trigger = getTrigger(event);
-    if (trigger?.matches(&quot;:focus-visible&quot;)) {
-      requestOpen(trigger, true);
-    }
-  };
-  const handleKeyDown = (event) =&gt; {
-    if (event.key === &quot;Escape&quot;) {
-      closeTooltip();
-    }
-  };
-  const handleContextMenu = (event) =&gt; {
-    lastPointerWasTouch = false;
-    const trigger = getTrigger(event);
-    if (activeTrigger === trigger || pendingTrigger === trigger) {
-      closeTooltip();
-    }
-  };
-  const handlers = {
-    pointerover: handlePointerOpen,
-    pointerdown: handlePointer,
-    pointercancel: handlePointer,
-    click: handleTouchClick,
-    pointerout: handleLeave,
-    focusin: handleFocusIn,
-    focusout: handleLeave,
-    keydown: handleKeyDown,
-    contextmenu: handleContextMenu,
-  };
-  const roots = new Map();
-  const handledEvents = new WeakSet();
-  const handleEvent = (event) =&gt; {
-    if (handledEvents.has(event)) return;
-    handledEvents.add(event);
-    handlers[event.type](event);
-  };
-  const discoverRoots = (node) =&gt; {
-    if (node.shadowRoot) listen(node.shadowRoot);
-    for (const element of node.querySelectorAll(&quot;*&quot;)) {
-      if (element.shadowRoot) listen(element.shadowRoot);
-    }
-  };
-  const listen = (root) =&gt; {
-    if (roots.has(root)) return;
-    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
-    const observer = new window.MutationObserver((records) =&gt; {
-      for (const { addedNodes } of records) {
-        for (const node of addedNodes) {
-          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
-        }
-      }
-      for (const [root, cleanup] of roots) {
-        if (root.host &amp;&amp; !root.host.isConnected) {
-          cleanup();
-          roots.delete(root);
-        }
-      }
-      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
-    });
-    observer.observe(root, { childList: true, subtree: true });
-    roots.set(root, () =&gt; {
-      observer.disconnect();
-      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
-    });
-    discoverRoots(root);
-  };
-  const destroy = () =&gt; {
-    closeTooltip(false);
-    lastPointerWasTouch = false;
-    for (const cleanup of roots.values()) cleanup();
-    roots.clear();
-    tooltip = null;
-  };
-
-  // Events between children of one shadow root never reach the document.
-  listen(document);
-  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
-})();
-&lt;/script&gt;
 &lt;script id=&quot;codex-visualization-tabs&quot;&gt;
 (() =&gt; {
   const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
@@ -3561,7 +3305,7 @@ renderAll();
       // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
       // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
       controls.innerHTML = `
-      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;m14.05 6 .95.8-4.38 5.2L15 17.2l-.95.8L9 12l5.05-6Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
       &lt;details class=&quot;viz-carousel-picker&quot;&gt;
         &lt;summary class=&quot;cursor-interaction&quot;&gt;
           &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
@@ -3572,7 +3316,7 @@ renderAll();
         &lt;/summary&gt;
         &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
       &lt;/details&gt;
-      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M9.95 18 9 17.2l4.38-5.2L9 6.8l.95-.8L15 12l-5.05 6Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;`;
       const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
       const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
       const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
@@ -3730,21 +3474,7 @@ renderAll();
     }
   })();
 &lt;/script&gt;
-&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/alex@example.com/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
-&lt;script&gt;
-(() =&gt; {
-  const initialize = () =&gt; {
-    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
-  };
-  if (globalThis.lucide != null) {
-    initialize();
-    return;
-  }
-  document
-    .getElementById(&quot;codex-visualization-lucide&quot;)
-    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
-})();
-&lt;/script&gt;
+
 
 &lt;/body&gt;
 &lt;/html&gt;

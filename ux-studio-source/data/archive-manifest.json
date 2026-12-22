@@ -2,344 +2,344 @@
   "version": 1,
   "prototypes": {
     "shopping-memory": {
-      "fingerprint": "4618830c389c7aa5129d21c53017b004b9d98aeb2398005782d88a5bdd1b2ca4",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "793ade245460cca0dc49300c9a609a193d6aad9264253935a1f387c08116c8ed",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "cross-brand-journeys": {
-      "fingerprint": "b0249add110bf6aeed4c523b915d225f68d0c01597a744cf074c42f035537342",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "41aba85786bf88f8bdd36355b9141ce0fa132c7c803c0d85dabf74e12dae69ed",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "store-to-digital": {
-      "fingerprint": "08cc10e1a057d8862e308079551744afe90fa4892e8d95b7f8d453cbfa42f254",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "0f810c7fe22024105cc09fc79bb255a0ca5c04a5d8a6309792478956d0d9d451",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "after-checkout": {
-      "fingerprint": "36e4336c49d580e2a34b5a3a0a6490c689f6698f21cadc752b69389a48509303",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "28248d27128d9818db3d6028e9bb49d04e6bae4178a5643072f743785757fb20",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "gift-finder": {
-      "fingerprint": "456892c531272393ba914d8f549fa26decf6b2b404d6c5fa783f401429b6c48d",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "df46da3f32f6300618b476badbefe157955135e12d8d17c270f749e6b3cb3505",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "switch-family-profiles": {
-      "fingerprint": "dc54d1c060fea7a6011b94f1563a2e99818f6d31a93297d6af0d6b1c43322266",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "1f82f22a710807a7a83b1701c912c979401691894db1f161db2521ead498e193",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "build-family-profiles": {
-      "fingerprint": "24cc3ace3a2a4446914062dd8c83d99f5e2f05e0b1728550912ae332a8984daa",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "0966121a77dee6c21cc470001534746e9bf2f2ac4451f2c8031558464278a318",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "shopping-preferences": {
-      "fingerprint": "d9b82dbb13927c1d45beab0e34d9e304bd0d4ffcb8739f75a4ac36f6741fe8e0",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "d134332d6d3bea221bc0666a2a4e219eb986ca791c9c16d42a3bf9399cedfd02",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "visual-search-2-0": {
-      "fingerprint": "b33b162fbf3c67e67637ccc6ee11ffab03ff4f9e1dcedd76c4ee97c215488123",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "137aaca9d23b02ba2e7aa895b4cfbd1e7c0df94d8c1d5b969209a29ad27a7285",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "complete-the-look": {
-      "fingerprint": "913bc383b86cb82ce9fc297b2cccca4e85288fb728d6c536a6bbc233b32aa0b3",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "72e69ad555ce438077badee36df2ed818b5d419036c553de959210ce45a65da4",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "order-amendments": {
-      "fingerprint": "c3be32741bf623edc19de4258e28f2c2fa977ac6a2b0de4f8f8b5077020653ff",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "e743775002349966f8789e66a014add7fa61ba6e1c118229232037083b3f4517",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "intelligent-exchanges": {
-      "fingerprint": "d1534ce9fc90c61890d62f2e2def5c70d2bf119da9db27fe71134720b9b0109c",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "9bf75b24f9ebfa7e5d459c909a15c1b7295eb561c315e987abc10bf1721b6868",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "size-and-fit-platform": {
-      "fingerprint": "145ecfa29c3d98ade2b8751b0c1cc9054c1b16bb38011ebe59752929d022df46",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "534e8e2fd3af118b6375dce28dd96836fa8786e227e2e1fd113050956d0ab064",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "homeware-discovery-lab": {
-      "fingerprint": "9b8b98eb258c07ca17175ac205b95f24e0e96d649272eff13303d1c36a53dba0",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "846263462e84a540f12b49675efb39522d9d252b0639974da7e2c227085b2a29",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "homeware-pdp-lab": {
-      "fingerprint": "2ed0c1b224085cd58e8ff6aa0426f97adcbd91cf9959d906f2960ff1802fa476",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "18f538fde6424098313b18119f1c352b47dabe6fb3b970ab2e78e5d6dbcdfd28",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "social-landing-pdp-lab": {
-      "fingerprint": "52d977120be4e89ca80e30e95700059065d46acedb6bc1c1ee0f90590e81fe29",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "5c4d629d95df23a75c855d2983e23d1cc305ceb9e9241760c6d03d2b169aee3b",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "schoolwear-quickshop": {
-      "fingerprint": "5c2430bdd50a0e11e48b387d0ec8bacfe494d9a3fd58e01dc52ad3f57c3e0dde",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "8e1d59ebe4fff7cbb260a848ef6074e2f8809e17cf23d2032ef3c95936174038",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "home-design-consultancy": {
-      "fingerprint": "695a253500cace39aefd0a89c4d42a1525f5553ce11a4d6bf7097f62f36052da",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "7963fc0d0068591060bc108139e39342b93af6f2fdc81301d1c418b0df4e5c43",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "otp-checkout": {
-      "fingerprint": "f7445bfc32b85381a3b328e0003456bffc07bd1479bfdff2d4e73e76f59cc620",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "a7ebc3b209d0cc76f9ebf5c5980b672d179f1d1750d1aa682ff012ad0a44c5b0",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "customer-checkout-journey": {
-      "fingerprint": "4e0f815259083dd5c0fb3267f9121991c83fa9a3758b0dbf2e4346fb6fdcc4e2",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "906c54bdc83d33df46a891298edecdf9b069939087b130021454d1886ebe9a07",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "apple-pay-express-bridge": {
-      "fingerprint": "ddf0a7dfef81f361f00ceb9a4329948bcd3256fa10da14aefd8d369cbe084641",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "8b7b72485b96b49c6998a004571724e2c9fb834f6964b2a60a017053080df0ef",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "checkout-experience-lab": {
-      "fingerprint": "0e2cd26584951e0d6ae4bc25c7dcb0a2688a1f53e34ca164efe67909553bdacc",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "831c56e6c762d67e0e66017244b335a5f681c2ed2e9cd7ccb940b8a0faf14c7f",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "women-s-navigation": {
-      "fingerprint": "edeb6c23ac4b85bcb36025358b16a6e63d28456a992f1ad028d17b000af1d2a8",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "26c6e914338434c0df46d33c1f1b4237f87af88c97893988eeb080cdf9ab8070",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "men-s-navigation": {
-      "fingerprint": "be472268e5f909af7cf4aa16bb9eb25b2ae6f052280c4a7aee92abb0cdc637ad",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "de6ccfbc154fcc6bfc9232d8cbeb672fcfe1df029a48ce90f4b30f392f746a67",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "intuitive-login-optimisations": {
-      "fingerprint": "fc5ef28fdfcba11763970286a9e1bd080dc02c27aab43efe13f046817c22f772",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "75e22453ee3917fb21b83c3d0c7ec250589e8ca5e171aff37873512931da82af",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "commerce-vision": {
-      "fingerprint": "f24c1ef8b009c2029d9a26e7f63c1c0af96051efd505747991e91656d9bd2613",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "345fddd863a088fef6757ded795c7b2ee03157d5c9f9aadd1073872b3dae8863",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "style-room": {
-      "fingerprint": "204b4380f924f5b6c87554efd192b51a9ce44b218383d03968200bc9ca1f94ec",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "f395b2c77a8ecceb025826a95fceabe35f620dee3a5bcdda1e16525c4ff8fa3c",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "visual-search": {
-      "fingerprint": "9911cfdcb0afab613d801bf69f938d3562bba567643dbe46f6ca99352441fb94",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "6f6cd7b95c43ee0d8ad8120427263d002e03aa6dae83304145867b705ec40d3d",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "inspire-me": {
-      "fingerprint": "7cc99c8d4edc99ddf33acf8d8d6753bc335c3d03038f8b7a489164c5445a52d5",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "efb57958a1ff1df98c171533b2799d714b64f1c6994a630add1988990fb947ac",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "curtains": {
-      "fingerprint": "b6394347067c4b75f90cad7c9bc375882bec436f2905f6f87f9af2534b9a23b0",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "2a28fffda3ebfde0dd9ec8fe4eb1e387a2bf427646d8d9bcf4304d95cb165918",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "find-sofa": {
-      "fingerprint": "3ea86ef700cb056a93a88c7358d8ae8f1b6596095b4d39da59eb21a808908926",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "6f1dfc1a477cc303193e7b6d93c40358286e51e13e34db1685fe8ae3d1706784",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "guide-sofas": {
-      "fingerprint": "8797d317eca170d8aed359c19dbb120f0d1119d48bf7875840596d23a92c4e85",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "5aefccefa9eacc23796be7366b638bd1a0b4fe0463435692634b22207f473b0d",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "guide-curtains": {
-      "fingerprint": "62c636dd9165db84901bdf9acf52823f96c199e7c285ac02aef254beda117241",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "874df97740983576e60235e17c3c957d54b5f0be6036130ea813975653916dee",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "guide-bedding": {
-      "fingerprint": "a1974d5e44483f68d699e8845c19dd40afbcd2f0446ac0309c13f0c53ef3bdc9",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "921286991941248db5d39de46ff899ff2358f5a83cdb3db5723c0443525e2471",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "luxury-occasion-concierge": {
-      "fingerprint": "c6d22084d9f7869a84927a7ee7fa2d03feac0a6396f06c31ffdef54b75f50dad",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "9267fa488b0d96601699d9ca92ac181c2870c1bde9d66f5cb8f2603beb265e52",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "luxury-wardrobe-atelier": {
-      "fingerprint": "bd3090a2335f7b3eb5327bb95dcb76ff9fa0124cbb288de90d71172e96c6a13d",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "d5dbec241fdd5ec2bbe33b3b2556ed4b0872119bfcdc39b59c385527bc06423c",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "luxury-private-edit": {
-      "fingerprint": "0c5c6c659fb44c90846da1a99390aace9bce4b6a2f2aef6d6cf4d04ba22150fe",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "fab09116f04f3307fde87240eb0af8c486bfb8acac9630d42832e7d41a7e54bc",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "social-context": {
-      "fingerprint": "773583467f07f5cbf895b05f5cddaebb5ee96504948178f765630fa2dc592fb7",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "aadb5e1615d896096b5cb9b544fb36429be06622518855c19678f024ceaadaac",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "app-shortlist": {
-      "fingerprint": "3b66d4a5adbcf255e687c882c22a11e071c4e232be3244f785769ddd048c1a29",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "696b081c4e8ea788cb5829d662fac2ac320ca8cf5c419cc4c0ca7fde4c52ff6d",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "checkout-confidence": {
-      "fingerprint": "756a607371cd42e9e3de230451eba15176ced5fdf13f5a0bb8ed38e257dd97a1",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "6c5033c58b93fa5873a541e59f3c0a57da34871a558046815a15cad1b399d3c9",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "colour-refinement": {
-      "fingerprint": "2068111229a21bf84000a7f8680ddb10f79a950561317c67f384b31452709710",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "ec41b8f1d48318882780552d36404bf80b45e083e00a20864f9656ab969fa84b",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "mobile-vision": {
-      "fingerprint": "14b287b1592de63a428e64333c79e349f0b05882f4999cd7cbdef6432a9c7a25",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "8553e204ac665e987082480b1cdc8676f76450becdfef4e2914a66c0efe07393",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "new-baby-expert": {
-      "fingerprint": "b03b7477fe54ea30a8861009bd59c80583b0be7d43c70ebaf6c8c22e9125e3fc",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "96dc15ba67e773c346bdc63d534e5cb21603ba129ba7dcd82e3ebb721bda9960",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "lingerie-expert": {
-      "fingerprint": "ab25fe0ecaa0dbf27cb3dab3520c0a16c3772c908f5277c6de2bb081a272c54d",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "a8b9f35ba6737a8e0591c4a763ed8ad5baf5c2cfb102281f53cd913be545735b",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "sofa-builder": {
-      "fingerprint": "828d9c54a724a2317f388ed43ec73c1b545f3b80c133afb40082f39837fd80a3",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "6821ba47d63f4a82e9aeb1ebab3643e79e95ba47ff303843d09d606911c0608d",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "progressive-checkout": {
-      "fingerprint": "69c51147ca12f2e64c30a4fee157d50f31868da0b416ee522b116e2c3435bd4d",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "dc7724f1e65c633fc5a422eb12e644c505ec9669540ed636b4572d50e846fbe7",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "lightweight-checkout": {
-      "fingerprint": "3c0ec9faa9db80efc17df782f611f23db9bd8948b783c5cff459504bb8ec54bc",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "e28b6434aa2aafff715bef358fa509d3576e5e7e9392004367f5b930dd34a915",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "homeware-measure-match": {
-      "fingerprint": "0ef92ef56ab0a1153fd5e1cdff1b560663158dafa7f0e5283668983ff81ed5aa",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "983985691fab92ac42fa067a30fc4d607e1548907797b26cfe9e45ae7a43a798",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "bag-budget-edit": {
-      "fingerprint": "fc292e63aa619fcf0d5708f778a6bb56d2b942008b33d4d571cb354d2b6cf7b5",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "13670f48cda590769cad64a5fc014358b4f78bff0358389b36999917bb096864",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "reiss-material-fit-study": {
-      "fingerprint": "ab714d2c85f82623155b911ff547f242271bcdd452f4636f7d7232f3fa3bafbf",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "b3853840b7569a40f6a92363e3ff0a7d1a43ee254cba45556fb15e194ce66586",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "mattress-size-fit-style": {
-      "fingerprint": "07cad0d21e8a25c0bc52bd5a3611996ba17d313b69f9b38012b152ed95290681",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "31fe436336bf878fb6525e836c83328b6636c6cce82a5bac2312463525c71092",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "test-05-applied-filters": {
-      "fingerprint": "a86e16d359378638a7de775ba405604e4bff2ab377bfd9a5907d9439f52b53ac",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "08657f0ce300332fbddcf23f9e9fc3d8e6e3e7de706c0dd390b58abeb019204a",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "test-10-delivery-clarity": {
-      "fingerprint": "990789adba5218d71d903de8349fdef92b4f7a957f07d82d7ef636dc5a1b2f67",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "a81aa554826d3fb30ca792f7f7b06c6573d2e596e1aa59ca192525729bbdcf2e",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "test-14-checkout-prominence": {
-      "fingerprint": "60ca74838e5c62d7f44cb101d0cc48ee84cab8b11717189a4ed4f07dc361b11b",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "ecebe04586020459ff77c46a98df0daf65723a87c7acd2028aab1f1c836f138e",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "test-18-account-entry": {
-      "fingerprint": "28ae043721fcfea1d53122964a190a8fdfdc392f85e4dec163d1f1289680bedc",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "c9f39eb05359da8e6ee0f3ae874e3fbc1c3eb73fc0394540c627b601aa70368d",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "guide-bras": {
-      "fingerprint": "3d54040cc461996f66d68c53b110a1aa1de5f25889765dd61864f75fdbec51d3",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "918c76091fb1cea46dd1f71c846062930311e6f8819cf54b184064b9669bf662",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     },
     "guide-jeans": {
-      "fingerprint": "1fd7521238b4ef0a8480f144692f3a2a3beaf53980b57a032bd31246171971e4",
-      "archiveSha256": "853c3393a998b12e1ccb7e509ab1cb24e2c0d1df427a33023c5bbc0cf1641510",
+      "fingerprint": "60d5af0b5b45b75a2ce841534c6b7348e1bc71660dad455dc99461aa09fcd459",
+      "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
     }
