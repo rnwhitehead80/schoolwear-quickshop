@@ -457,5 +457,77 @@
     "path": "/p/mattress-size-fit-style/",
     "visible": false,
     "featured": false
+  },
+  {
+    "id": "test-05-applied-filters",
+    "title": "Test 05: Visible applied filters",
+    "description": "Remove individual filter chips, clear selections and review exact sample counts. Control and variant share the same filters.",
+    "path": "/p/test-05-applied-filters/",
+    "visible": false,
+    "featured": false,
+    "bucket": "Browse & navigation",
+    "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
+    "sources": [
+      "/assets/optimisation-products.json"
+    ],
+    "designerBrief": "/assets/optimisation-handoff.md",
+    "preview": "Embedded interactive page",
+    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
+    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
+  },
+  {
+    "id": "test-10-delivery-clarity",
+    "title": "Test 10: Earlier delivery clarity",
+    "description": "Compare delivery information in an accordion with a summary beside the purchase decision. Explore furniture, fashion and unknown-fee states.",
+    "path": "/p/test-10-delivery-clarity/",
+    "visible": false,
+    "featured": false,
+    "bucket": "PDP & discovery",
+    "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
+    "sources": [
+      "/assets/optimisation-products.json"
+    ],
+    "designerBrief": "/assets/optimisation-handoff.md",
+    "preview": "Embedded interactive page",
+    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
+    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
+  },
+  {
+    "id": "test-14-checkout-prominence",
+    "title": "Test 14: Checkout prominence",
+    "description": "Edit sizes and quantities, save or remove with undo, and compare recommendation prominence before continuing to example checkout.",
+    "path": "/p/test-14-checkout-prominence/",
+    "visible": false,
+    "featured": false,
+    "bucket": "Bag & checkout",
+    "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
+    "sources": [
+      "/assets/optimisation-products.json"
+    ],
+    "designerBrief": "/assets/optimisation-handoff.md",
+    "preview": "Embedded interactive page",
+    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
+    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
+  },
+  {
+    "id": "test-18-account-entry",
+    "title": "Test 18: Clearer account-entry next steps",
+    "description": "Compare account-entry wording and explore example sign-in, registration, recovery, rejection and service-error journeys.",
+    "path": "/p/test-18-account-entry/",
+    "visible": false,
+    "featured": false,
+    "bucket": "Bag & checkout",
+    "evidenceStatus": "Design hypothesis. Illustrative control awaiting current UK mobile validation.",
+    "sources": [
+      "/assets/optimisation-products.json"
+    ],
+    "designerBrief": "/assets/optimisation-handoff.md",
+    "preview": "Embedded interactive page",
+    "customerBenefit": "See in-page design brief. Hypothesis, not measured uplift.",
+    "businessBenefit": "Conversion and reducing avoidable exits. Hypothesis, not measured uplift.",
+    "risks": "Product freshness, data accuracy, route eligibility and accessible interaction. See designer handoff."
   }
 ]
