@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 1,
+  "revision": 2,
   "visible": [
     "homeware-discovery-lab",
     "schoolwear-quickshop",
@@ -48,8 +48,12 @@
     "luxury-occasion-concierge",
     "luxury-wardrobe-atelier",
     "women-s-navigation",
-    "luxury-private-edit"
+    "luxury-private-edit",
+    "homeware-measure-match",
+    "bag-budget-edit",
+    "reiss-material-fit-study"
   ],
-  "updatedAt": "2026-12-22T14:00:00Z",
-  "updatedBy": "rnwhitehead80"
+  "updatedAt": "2026-12-22T15:26:33.403648+00:00",
+  "updatedBy": "rnwhitehead80",
+  "requestNumber": 1
 }
