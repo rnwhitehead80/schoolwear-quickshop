@@ -13,7 +13,7 @@ const routes={
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()!=='GET')mutations.push(r.method()+' '+r.url())});
  const go=async(id,params='')=>{await page.goto(`${base}/p/${routes[id]}/?${params}`);await page.waitForSelector('main h1');};
  const variant=async(v)=>page.locator(`[data-variant="${v}"]`).click();
- const scenario=async(s)=>{await page.locator('[data-act="review"]').click();await page.locator('#scenario').selectOption(s);await page.waitForFunction(()=>!document.querySelector('#drawer').open);};
+ const scenario=async(s)=>{await page.locator('[data-act="review"]').first().click();await page.locator('#scenario').selectOption(s);await page.waitForFunction(()=>!document.querySelector('#drawer').open);};
 
  // Filter state must survive independent removal, cancellation and treatment changes.
  await go('05');assert.equal(await page.locator('#result-count').innerText(),'1 product');
