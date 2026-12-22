@@ -19,7 +19,7 @@ GitHub authentication never passes through the static app. No passwords, persona
 
 `ux-studio-source/data/gallery-settings.json` is the only publishing authority. The old Sites feed is no longer polled and cannot overwrite these selections. New POCs must first be reviewed and added to the public catalogue/source. Private studio records, Sierra audits and research are excluded.
 
-Visibility is public curation, not private access control: previously published code remains in public Git history. Demos use labelled product snapshots. Removing an item excludes its card and compiled demo route from subsequent builds; source remains in the public repository.
+Visibility is public curation, not private access control: previously published code remains in public Git history. Demos use labelled product snapshots. Hiding an item removes its homepage card while its direct prototype URL stays available for UX team sharing. All reviewed public prototypes are hosted, including new ones that start hidden from the homepage. The admin includes an Open shareable prototype link for every item.
 
 ## Files
 
@@ -28,3 +28,7 @@ Visibility is public curation, not private access control: previously published 
 - `.github/workflows/sync-ux-gallery.yml`: owner request validation, publication and deployment check.
 
 Run `python3 ux-studio-source/tests/test-publishing.py` and the build/verify scripts from the workflow. GitHub Pages deployment timing varies; the admin does not claim publication until the published revision matches.
+
+## Agent delivery standard
+
+Deliver findings, research, recommendations, benefits, risks and the designer brief in ChatGPT. Host every working customer-facing prototype here and include its exact verified direct Pages URL in the ChatGPT deliverable. The private studio is optional and must not be the only way to read an output. Preserve homepage selections; new prototypes start as hidden cards with working public direct links. Internal evidence and transcripts stay out of this public repository.

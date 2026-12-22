@@ -36,7 +36,7 @@ class Publishing(unittest.TestCase):
         for body in ['not JSON','<!-- ux-gallery-request-v1 -->\n```json\n{}\n```',event()['issue']['body']*2]:
             e=event();e['issue']['body']=body
             with self.subTest(body=body[:20]),self.assertRaises((ValueError,TypeError)):parse(e)
-    def test_actual_publication_hides_routes_and_keeps_admin_available(self):
+    def test_gallery_visibility_preserves_all_direct_share_links(self):
         # Use the real builder with a temporary copy of public sources, never production files.
         import shutil
         with tempfile.TemporaryDirectory() as td:
@@ -50,7 +50,10 @@ class Publishing(unittest.TestCase):
                 site=Path(td)/'site';d=json.loads((site/'data/catalogue.json').read_text())
                 self.assertEqual([p['id'] for p in d['items']],visible)
                 self.assertTrue((site/'admin/index.html').exists())
-                self.assertEqual((site/'demo'/chosen['id']).exists(),chosen['id'] in visible)
+                self.assertTrue((site/'demo'/chosen['id']).exists())
+                for row in json.loads((site/'data/admin-catalogue.json').read_text())['items']:
+                    target=site/row['path'].removeprefix('/schoolwear-quickshop/ux-studio/').strip('/')
+                    self.assertTrue(target.exists(),row['id'])
                 self.assertEqual(len(json.loads((site/'data/admin-catalogue.json').read_text())['items']),len(KNOWN))
                 self.assertNotIn('chatgpt.site',(site/'admin.js').read_text())
 

@@ -14,7 +14,7 @@ for f in out.rglob('*.html'):
  for match in re.finditer(r'(?:href|src)\s*=\s*([\"\'])([^\"\']+)\1',t):
   url=html.unescape(match[2]);target=resolve(url,f)
   if target is not None and not target.exists():errors.append(str(f.relative_to(out))+': missing '+url)
-for row in catalogue['items']:
+for row in json.loads((out/'data/admin-catalogue.json').read_text())['items']:
  target=resolve(row['path'],out/'index.html')
  if not target or not target.exists():errors.append('Missing prototype '+row['id'])
 for f in [out/'gallery.js',out/'demo.js',out/'admin.js']:

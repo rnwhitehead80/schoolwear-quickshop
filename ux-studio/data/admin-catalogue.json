@@ -59,283 +59,330 @@
       "id": "homeware-discovery-lab",
       "title": "Homeware discovery lab",
       "bucket": "Social landing & PDP",
-      "description": "Compare sticky product discovery patterns for homeware."
+      "description": "Compare sticky product discovery patterns for homeware.",
+      "path": "/schoolwear-quickshop/ux-studio/p/homeware-discovery-lab/"
     },
     {
       "id": "schoolwear-quickshop",
       "title": "Schoolwear Quickshop",
       "bucket": "Guided shopping",
-      "description": "Answer mission questions, then shop by uniform category."
+      "description": "Answer mission questions, then shop by uniform category.",
+      "path": "/schoolwear-quickshop/ux-studio/p/schoolwear-quickshop/"
     },
     {
       "id": "shopping-memory",
       "title": "Shopping memory",
       "bucket": "Personalisation",
-      "description": "Save preferences in context as customers shop."
+      "description": "Save preferences in context as customers shop.",
+      "path": "/schoolwear-quickshop/ux-studio/p/shopping-memory/"
     },
     {
       "id": "size-and-fit-platform",
       "title": "Size and fit platform",
       "bucket": "Fit & style",
-      "description": "Show fit recommendations and reusable size profiles."
+      "description": "Show fit recommendations and reusable size profiles.",
+      "path": "/schoolwear-quickshop/ux-studio/p/size-and-fit-platform/"
     },
     {
       "id": "social-context",
       "title": "Stay with the room",
       "bucket": "Innovation",
-      "description": "Help a social landing customer explore the room around the product they arrived on."
+      "description": "Help a social landing customer explore the room around the product they arrived on.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/social-context"
     },
     {
       "id": "style-room",
       "title": "Style My Room",
       "bucket": "Home inspiration",
-      "description": "Improve a real room while keeping existing pieces"
+      "description": "Improve a real room while keeping existing pieces",
+      "path": "/schoolwear-quickshop/ux-studio/demo/style-room"
     },
     {
       "id": "visual-search-2-0",
       "title": "Visual Search 2.0",
       "bucket": "Innovation",
-      "description": "Use a photo or screenshot to explore similar products."
+      "description": "Use a photo or screenshot to explore similar products.",
+      "path": "/schoolwear-quickshop/ux-studio/p/visual-search-2-0/"
     },
     {
       "id": "app-shortlist",
       "title": "A room shortlist that travels",
       "bucket": "Innovation",
-      "description": "Save an in-progress homeware mission in the app, with an explicit save action."
+      "description": "Save an in-progress homeware mission in the app, with an explicit save action.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/app-shortlist"
     },
     {
       "id": "after-checkout",
       "title": "After checkout",
       "bucket": "My Account & service",
-      "description": "Care, delivery and relevant next steps after ordering."
+      "description": "Care, delivery and relevant next steps after ordering.",
+      "path": "/schoolwear-quickshop/ux-studio/p/after-checkout/"
     },
     {
       "id": "apple-pay-express-bridge",
       "title": "Apple Pay express bridge",
       "bucket": "Login & checkout",
-      "description": "Explore the bridge between express payment and required order details."
+      "description": "Explore the bridge between express payment and required order details.",
+      "path": "/schoolwear-quickshop/ux-studio/p/apple-pay-express-bridge/"
     },
     {
       "id": "guide-bedding",
       "title": "Bedding · Size, fit & style",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats."
+      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-bedding"
     },
     {
       "id": "build-family-profiles",
       "title": "Build family profiles",
       "bucket": "Personalisation",
-      "description": "Create reusable shopping profiles for the household."
+      "description": "Create reusable shopping profiles for the household.",
+      "path": "/schoolwear-quickshop/ux-studio/p/build-family-profiles/"
     },
     {
       "id": "checkout-confidence",
       "title": "Check the room before checkout",
       "bucket": "Innovation",
-      "description": "Give homeware customers one concise review of the facts that affect a large purchase."
+      "description": "Give homeware customers one concise review of the facts that affect a large purchase.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/checkout-confidence"
     },
     {
       "id": "checkout-experience-lab",
       "title": "Checkout experience lab",
       "bucket": "Login & checkout",
-      "description": "Compare checkout interactions in a standalone build."
+      "description": "Compare checkout interactions in a standalone build.",
+      "path": "/schoolwear-quickshop/ux-studio/p/checkout-experience-lab/"
     },
     {
       "id": "colour-refinement",
       "title": "Colour refinement",
       "bucket": "Navigation & discovery",
-      "description": "Refine a global colour into specific shades while preserving broad browsing."
+      "description": "Refine a global colour into specific shades while preserving broad browsing.",
+      "path": "/schoolwear-quickshop/ux-studio/p/colour-refinement/"
     },
     {
       "id": "commerce-vision",
       "title": "Commerce vision",
       "bucket": "Innovation",
-      "description": "Recovered interactive build from the existing prototype archive."
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/schoolwear-quickshop/ux-studio/p/commerce-vision/"
     },
     {
       "id": "complete-the-look",
       "title": "Complete the look",
       "bucket": "Innovation",
-      "description": "Explore coordinated pieces around a product."
+      "description": "Explore coordinated pieces around a product.",
+      "path": "/schoolwear-quickshop/ux-studio/p/complete-the-look/"
     },
     {
       "id": "cross-brand-journeys",
       "title": "Cross-brand journeys",
       "bucket": "Personalisation",
-      "description": "Discover related brands while retaining shopping context."
+      "description": "Discover related brands while retaining shopping context.",
+      "path": "/schoolwear-quickshop/ux-studio/p/cross-brand-journeys/"
     },
     {
       "id": "guide-curtains",
       "title": "Curtains · Size, fit & style",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats."
+      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-curtains"
     },
     {
       "id": "curtains",
       "title": "Curtains, Step by Step",
       "bucket": "Home inspiration",
-      "description": "Choose suitable curtains with reliable measurement guidance"
+      "description": "Choose suitable curtains with reliable measurement guidance",
+      "path": "/schoolwear-quickshop/ux-studio/demo/curtains"
     },
     {
       "id": "customer-checkout-journey",
       "title": "Customer checkout journey",
       "bucket": "Login & checkout",
-      "description": "Explore checkout stages from the customer’s perspective."
+      "description": "Explore checkout stages from the customer’s perspective.",
+      "path": "/schoolwear-quickshop/ux-studio/p/customer-checkout-journey/"
     },
     {
       "id": "visual-search",
       "title": "Find It From a Photo",
       "bucket": "Home inspiration",
-      "description": "Find a product or similar style from inspiration"
+      "description": "Find a product or similar style from inspiration",
+      "path": "/schoolwear-quickshop/ux-studio/demo/visual-search"
     },
     {
       "id": "find-sofa",
       "title": "Find My Sofa",
       "bucket": "Home inspiration",
-      "description": "Shortlist sofas that meet space and living needs"
+      "description": "Shortlist sofas that meet space and living needs",
+      "path": "/schoolwear-quickshop/ux-studio/demo/find-sofa"
     },
     {
       "id": "gift-finder",
       "title": "Gift finder",
       "bucket": "Guided shopping",
-      "description": "Find gifts through recipient, budget and occasion."
+      "description": "Find gifts through recipient, budget and occasion.",
+      "path": "/schoolwear-quickshop/ux-studio/p/gift-finder/"
     },
     {
       "id": "home-design-consultancy",
       "title": "Home design consultancy",
       "bucket": "Home inspiration",
-      "description": "Explore a room consultation journey."
+      "description": "Explore a room consultation journey.",
+      "path": "/schoolwear-quickshop/ux-studio/p/home-design-consultancy/"
     },
     {
       "id": "homeware-pdp-lab",
       "title": "Homeware PDP lab",
       "bucket": "Social landing & PDP",
-      "description": "Explore product detail and supporting room context."
+      "description": "Explore product detail and supporting room context.",
+      "path": "/schoolwear-quickshop/ux-studio/p/homeware-pdp-lab/"
     },
     {
       "id": "inspire-me",
       "title": "Inspire Me",
       "bucket": "Home inspiration",
-      "description": "Create a useful starting direction without a questionnaire"
+      "description": "Create a useful starting direction without a questionnaire",
+      "path": "/schoolwear-quickshop/ux-studio/demo/inspire-me"
     },
     {
       "id": "intelligent-exchanges",
       "title": "Intelligent exchanges",
       "bucket": "My Account & service",
-      "description": "Exchange a product for an eligible size or colour."
+      "description": "Exchange a product for an eligible size or colour.",
+      "path": "/schoolwear-quickshop/ux-studio/p/intelligent-exchanges/"
     },
     {
       "id": "intuitive-login-optimisations",
       "title": "Intuitive login optimisations",
       "bucket": "Login & checkout",
-      "description": "Recovered interactive build from the existing prototype archive."
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/schoolwear-quickshop/ux-studio/p/intuitive-login-optimisations/"
     },
     {
       "id": "lightweight-checkout",
       "title": "Lightweight checkout",
       "bucket": "Login & checkout",
-      "description": "Explore a recovered version of the checkout journey."
+      "description": "Explore a recovered version of the checkout journey.",
+      "path": "/schoolwear-quickshop/ux-studio/p/lightweight-checkout/"
     },
     {
       "id": "lingerie-expert",
       "title": "Lingerie expert",
       "bucket": "Guided shopping",
-      "description": "Explore progressive category, occasion and support preferences."
+      "description": "Explore progressive category, occasion and support preferences.",
+      "path": "/schoolwear-quickshop/ux-studio/p/lingerie-expert/"
     },
     {
       "id": "men-s-navigation",
       "title": "Men’s navigation",
       "bucket": "Navigation & discovery",
-      "description": "Recovered interactive build from the existing prototype archive."
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/schoolwear-quickshop/ux-studio/p/men-s-navigation/"
     },
     {
       "id": "mobile-vision",
       "title": "Mobile commerce vision",
       "bucket": "App & omnichannel",
-      "description": "Explore a mobile-first commerce vision with editorial discovery."
+      "description": "Explore a mobile-first commerce vision with editorial discovery.",
+      "path": "/schoolwear-quickshop/ux-studio/p/mobile-vision/"
     },
     {
       "id": "new-baby-expert",
       "title": "New baby expert",
       "bucket": "Guided shopping",
-      "description": "Explore a guided baby shopping mission."
+      "description": "Explore a guided baby shopping mission.",
+      "path": "/schoolwear-quickshop/ux-studio/p/new-baby-expert/"
     },
     {
       "id": "order-amendments",
       "title": "Order amendments",
       "bucket": "My Account & service",
-      "description": "Change eligible order details before fulfilment."
+      "description": "Change eligible order details before fulfilment.",
+      "path": "/schoolwear-quickshop/ux-studio/p/order-amendments/"
     },
     {
       "id": "otp-checkout",
       "title": "OTP checkout",
       "bucket": "Login & checkout",
-      "description": "Explore email-led checkout and one-time-code flows."
+      "description": "Explore email-led checkout and one-time-code flows.",
+      "path": "/schoolwear-quickshop/ux-studio/p/otp-checkout/"
     },
     {
       "id": "progressive-checkout",
       "title": "Progressive checkout",
       "bucket": "Login & checkout",
-      "description": "Explore a recovered version of the checkout journey."
+      "description": "Explore a recovered version of the checkout journey.",
+      "path": "/schoolwear-quickshop/ux-studio/p/progressive-checkout/"
     },
     {
       "id": "shopping-preferences",
       "title": "Shopping preferences",
       "bucket": "Personalisation",
-      "description": "Capture brand, fit and style preferences."
+      "description": "Capture brand, fit and style preferences.",
+      "path": "/schoolwear-quickshop/ux-studio/p/shopping-preferences/"
     },
     {
       "id": "social-landing-pdp-lab",
       "title": "Social landing PDP lab",
       "bucket": "Social landing & PDP",
-      "description": "Compare ways to continue shopping from social and search landings."
+      "description": "Compare ways to continue shopping from social and search landings.",
+      "path": "/schoolwear-quickshop/ux-studio/p/social-landing-pdp-lab/"
     },
     {
       "id": "sofa-builder",
       "title": "Sofa configuration lab",
       "bucket": "Home inspiration",
-      "description": "Configure sofa choices through a recovered standalone journey."
+      "description": "Configure sofa choices through a recovered standalone journey.",
+      "path": "/schoolwear-quickshop/ux-studio/p/sofa-builder/"
     },
     {
       "id": "guide-sofas",
       "title": "Sofas · Size, fit & style",
       "bucket": "Fit & style",
-      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats."
+      "description": "Tabbed measuring, suitability and style advice, with product-specific caveats.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/guide-sofas"
     },
     {
       "id": "store-to-digital",
       "title": "Store to digital",
       "bucket": "App & omnichannel",
-      "description": "Connect store shopping with digital discovery and saved products."
+      "description": "Connect store shopping with digital discovery and saved products.",
+      "path": "/schoolwear-quickshop/ux-studio/p/store-to-digital/"
     },
     {
       "id": "switch-family-profiles",
       "title": "Switch family profiles",
       "bucket": "Personalisation",
-      "description": "Switch size and preference context between family members."
+      "description": "Switch size and preference context between family members.",
+      "path": "/schoolwear-quickshop/ux-studio/p/switch-family-profiles/"
     },
     {
       "id": "luxury-occasion-concierge",
       "title": "The Occasion Concierge",
       "bucket": "Reiss & Seasons",
-      "description": "A quiet guided edit starts with the occasion and dress code, then offers three complete looks. Refine one detail at a time and save the look with size and availability checks."
+      "description": "A quiet guided edit starts with the occasion and dress code, then offers three complete looks. Refine one detail at a time and save the look with size and availability checks.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/luxury-occasion-concierge"
     },
     {
       "id": "luxury-wardrobe-atelier",
       "title": "The Wardrobe Atelier",
       "bucket": "Reiss & Seasons",
-      "description": "A product-led capsule shows three ways to wear a hero piece using a few curated companions. Customers can mark pieces they already own before seeing the remaining edit."
+      "description": "A product-led capsule shows three ways to wear a hero piece using a few curated companions. Customers can mark pieces they already own before seeing the remaining edit.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/luxury-wardrobe-atelier"
     },
     {
       "id": "women-s-navigation",
       "title": "Women’s navigation",
       "bucket": "Navigation & discovery",
-      "description": "Recovered interactive build from the existing prototype archive."
+      "description": "Recovered interactive build from the existing prototype archive.",
+      "path": "/schoolwear-quickshop/ux-studio/p/women-s-navigation/"
     },
     {
       "id": "luxury-private-edit",
       "title": "Your Private Edit",
       "bucket": "Reiss & Seasons",
-      "description": "Translate curated editorial into a saved personal edit. Customers choose what resonates, receive a concise stylist rationale and can request real stylist help only through a supported booking/contact path."
+      "description": "Translate curated editorial into a saved personal edit. Customers choose what resonates, receive a concise stylist rationale and can request real stylist help only through a supported booking/contact path.",
+      "path": "/schoolwear-quickshop/ux-studio/demo/luxury-private-edit"
     }
   ]
 }

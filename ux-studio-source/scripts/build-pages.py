@@ -9,6 +9,8 @@ settings=json.loads((root/'data/gallery-settings.json').read_text())
 if settings.get('version') != 1 or type(settings.get('revision')) is not int:raise ValueError('Invalid gallery settings')
 visible=settings.get('visible')
 if not isinstance(visible,list) or any(not isinstance(id,str) or id not in known for id in visible) or len(set(visible)) != len(visible):raise ValueError('Unreviewed or duplicate prototype ID')
+for id in known:
+ if not re.fullmatch(r'[a-z0-9-]+',id):raise ValueError('Invalid prototype ID')
 public=[]
 for id in visible:
  if not re.fullmatch(r'[a-z0-9-]+',id):raise ValueError('Invalid prototype ID')
@@ -34,10 +36,11 @@ t=(root/'src/demo.js').read_text();t=t.replace("fetch('/api/demo/'+id)","fetch(S
 admin=out/'admin';admin.mkdir();(admin/'index.html').write_text(rewrite_html((root/'src/admin.html').read_text()))
 (out/'admin.js').write_text('const SITE_BASE='+json.dumps(base)+';\n'+(root/'src/admin.js').read_text())
 ordered=list(dict.fromkeys(visible+list(known)))
-admin_items=[{k:known[id][k] for k in ['id','title','bucket','description']} for id in ordered]
+admin_items=[{**{k:known[id][k] for k in ['id','title','bucket','description']},'path':base+known[id]['path']} for id in ordered]
 (out/'data/admin-catalogue.json').write_text(json.dumps({'settings':settings,'items':admin_items},ensure_ascii=False,indent=2))
-models=json.loads((root/'src/demos.json').read_text());visible_ids={p['id'] for p in public}
-for p in public:
+# Homepage visibility never breaks a direct link already shared with the design team.
+models=json.loads((root/'src/demos.json').read_text())
+for p in known.values():
  original=known[p['id']]['path']
  if original.startswith('/p/'):
   src=root/'assets/prototypes'/p['id'];dest=out/'p'/p['id'];shutil.copytree(src,dest)
@@ -49,4 +52,4 @@ for p in public:
 if (root/'data/products-sofas.json').exists():shutil.copy(root/'data/products-sofas.json',out/'data/products-sofas.json')
 else:(out/'data/products-sofas.json').write_text(json.dumps({'source':'unavailable','products':[],'cards':[]}))
 (out/'robots.txt').write_text('User-agent: *\nDisallow: /\n');(out/'.nojekyll').touch();(out/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Prototype unavailable</title><h1>This prototype is unavailable</h1><p><a href="'+base+'/">Return to the prototype gallery</a></p></html>')
-print('Built',len(public),'static prototypes at',str(out),'with base path',base or '/')
+print('Built',len(known),'shareable prototypes;',len(public),'gallery cards at',str(out),'with base path',base or '/')
