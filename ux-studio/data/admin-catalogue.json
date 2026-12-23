@@ -535,6 +535,14 @@
       "bucket": "Reiss & Seasons",
       "description": "Plan how to give a luxury item using verified included packaging, practical service facts and known limitations alongside the original PDP.",
       "path": "/schoolwear-quickshop/ux-studio/p/seasons-gift-confidence/"
+    },
+    {
+      "archiveReady": false,
+      "id": "social-proof-pdp",
+      "title": "Social proofing PDP · Message lab",
+      "bucket": "Social landing & PDP",
+      "description": "Compare ten black PDP image-overlay messages, hold durations, icon treatment, single/rotation and pause or hide.",
+      "path": "/schoolwear-quickshop/ux-studio/p/social-proof-pdp/"
     }
   ]
 }

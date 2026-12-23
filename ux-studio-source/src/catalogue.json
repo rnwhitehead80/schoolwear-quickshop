@@ -639,5 +639,23 @@
       "https://seasons-help.next.co.uk/hc/en-gb/articles/28861425522577-Online-Returns-Policy",
       "https://www.net-a-porter.com/en-gb/content/help/holiday-orders/"
     ]
+  },
+  {
+    "id": "social-proof-pdp",
+    "title": "Social proofing PDP · Message lab",
+    "bucket": "Social landing & PDP",
+    "description": "Compare ten black PDP image-overlay messages, hold durations, icon treatment, single/rotation and pause or hide.",
+    "path": "/p/social-proof-pdp/",
+    "visible": false,
+    "featured": false,
+    "customerBenefit": "Help customers assess demand, fit and product reassurance without leaving the product.",
+    "businessBenefit": "Hypothesis: improve confident decisions and reduce unnecessary product exits.",
+    "risks": "All messages are fixtures. Validate real counts, eligibility, comparison methodology, freshness, accessibility and consumer-law implications.",
+    "evidenceStatus": "Supplied screenshot state and actual public H79-742 photography. Social-proof data simulated.",
+    "sources": [
+      "https://www.next.co.uk/style/su842176/h79742",
+      "https://www.gov.uk/government/publications/using-urgency-and-price-reduction-claims-online",
+      "https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html"
+    ]
   }
 ]
