@@ -46,7 +46,7 @@ function hero(id){return `<figure class="intro">${roomPic(id)}${btn(`<b>${room()
 const intro=()=>!s.room?reply('Which room shall we style?')+rooms():reply('Hello! Let’s style your '+room().toLowerCase()+'.','Where would you like to start? '+link('Change room','rooms'))+`<div class="choices">
  ${choice('spark','Describe your look','Tell me the mood you have in mind.','describe')}
  ${choice('camera-m-default','Find similar','Find pieces from a photo you love.','photo')}
- ${choice('home','Style my space','Start with a photo or measurements.','space')}</div>`;
+ ${choice('home','Style my space','Try AI with a photo or enter measurements.','space')}</div>`;
 const lookOptions=()=>`<div class="styles">${[['living','natural'],['hero','modern'],['colour','colourful']].map(([file,style])=>btn(roomPic(file)+styleNames[style],'style',style,'styleOption')).join('')}</div>`;
 function describe(){
  return reply('What would you like the room to feel like?','Try “A cosy reading corner under £500”. Or pick a look to get started.')+lookOptions()+`<div class="row gap">${btn('Surprise me','style','any')}${btn('Show me ideas','results')}</div>`;
@@ -65,10 +65,10 @@ function measure(){
 }
 function photos(own){
  const pre=own?reply('Let’s work with the room you have.','Show me the colours you want to keep, or start with the space you’ve measured.'):reply('Show me a look you love.','Use a screenshot, a saved photo or one of these rooms. You’ll be able to choose which pieces to match.');
- return pre+`<div class="choices">${own?choice('home','Enter measurements','Check a clear area in cm.','measure'):''}
+ return pre+`<div class="choices">${choice('spark','Style with AI','Read my room and refine the look in chat.','airoom')}${own?choice('home','Enter measurements','Check a clear area in cm.','measure'):''}
  ${choice('camera-m-default',own?'Use my room photo':'Upload a photo','Choose a JPEG, PNG or WebP.','upload',own?'own':'look')}</div>
  <div class="line gap">${link('Take a photo','take',own?'own':'look')}${link('Describe it instead','describe')}</div>
- <p class="muted">Your photo stays in this tab. Remove it at any time. Avoid photos with faces or personal details.</p>
+ <p class="muted">Standard uploads stay in this tab. AI requires confirmation. Remove it at any time. Avoid photos with faces or personal details.</p>
  <details class="gap"><summary>Try an example room</summary><div class="photoGrid gap">${[['living','Soft neutrals'],['colour','Bold accents'],['bedroom','Layered bedding'],['dining','Natural dining']].map(([id,n])=>btn(roomPic(id)+n,'scene',id,'')).join('')}</div></details>`;
 }
 const spots={living:[['lamp',91,53],['cushion',48,52],['table',31,79],['rug',72,91],['vase',26,72],['sofa',64,66]],colour:[['sofa',32,67],['cushion',51,46],['table',60,70],['rug',78,90],['mirror',83,18]],bedroom:[['bedding',40,67],['cushion',76,39],['throw',69,53],['bedside table',39,42],['vase',38,33]],dining:[['dining chair',83,60],['dining table',56,45],['vase',73,37]]};
@@ -190,7 +190,7 @@ function settings(){
  <div class="row gap">${btn('A · Guided chat','mode','guided','chip',active(mode==='guided'))}${btn('B · Visual shortlist','mode','visual','chip',active(mode==='visual'))}</div>
  <div class="split"><label class="fieldlabel">Starting page<select id="entry">${Object.entries({...roomNames,general:'General chat · no room'}).map(([k,v])=>`<option value="${k}" ${k===entry?'selected':''}>${v}</option>`).join('')}</select></label>
  ${btn('Restart from this page','entry','','cta block')}<small>Restart clears your conversation and photo. Your demo bag stays in this tab.</small></div>
- <div class="split"><b>About this demo</b><p>${products.length} Next UK product options. ${quiet} The chat uses local rules. The sample photos have preset markers. Your own photo stays in this tab and is used for colours only.</p>
+ <div class="split"><b>About this demo</b><p>${products.length} Next UK product options. ${quiet} Outside Style with AI, chat uses local rules. The sample photos have preset markers. Only Style with AI sends photos for analysis.</p>
  <p>Quick Buy uses a demo bag. Product links open Next UK in a new tab.</p></div>
  <div class="row">${btn('My brief','brief') }${btn('Need help?','help') }${btn('Ask a person','human')}</div>`)
 }
@@ -333,6 +333,7 @@ function action(a,v,el){
  const start=$('entry')?.value;
  if($('sheet').open)dismiss();
  switch(a){
+ case 'airoom':return openStylist();
  case 'dismiss':return;
  case 'open':openChat();return;
  case 'close':$('stage').classList.add('closed');$('fab').focus();return;
@@ -442,3 +443,63 @@ async function checkCards(){
 }
 
 storeView();setMode(mode);
+
+function openStylist(){
+ if(!['next-ux-prototypes.vercel.app','127.0.0.1','localhost'].includes(location.hostname))return sheet('Style with AI','<a href="https://next-ux-prototypes.vercel.app/prototypes/p/homeware-inspiration-chat/">Open on Vercel → Style my space → Style with AI</a>');
+ const d=document.createElement('dialog');
+ d.style.cssText='width:min(100%,410px);height:min(94dvh,820px);max-height:100dvh;max-width:100%;margin:auto;padding:0;border:0;background:white;color:#111';
+ d.innerHTML=`<section style="display:flex;flex-direction:column;height:100%;font-size:15px;line-height:1.5">
+ <header class="line" style="padding:16px;border-bottom:1px solid #ddd"><strong>NEXT &nbsp; | &nbsp; Style with AI</strong><button class="chip">End chat</button></header>
+ <div style="overflow:auto;padding:18px;flex:1" id="conversation">
+ <h3>Show me your room</h3><p>I'll suggest pieces around what you already have. What would you like to keep?</p>
+ <div id="setup"><label class="fieldlabel gap">Team demo code<input class="field" type="password" autocomplete="off" id="pin"></label>
+ <input style="margin:16px 0;width:100%" type="file" id="roomfile" accept="image/jpeg,image/png,image/webp">
+ <button class="chip" id="example">Try an example living room</button>
+ <p class="muted gap">Use a room photo without people or personal details. Each send shares a reduced copy and chat context with OpenAI via Vercel AI Gateway. End chat clears this tab’s copy. AI may make mistakes. Check dimensions before ordering.</p>
+ <label><input type="checkbox" id="consent"> I agree to send my photo and chat for AI styling</label></div>
+ <img id="preview" hidden alt="Room preview" style="width:100%;max-height:240px;object-fit:contain;margin:12px 0">
+ <div id="thread"></div></div>
+ <div style="padding:12px;border-top:1px solid #ddd"><div role="status" id="progress"></div><form style="display:flex;gap:6px"><input aria-label="Message your stylist" class="field" maxlength="450" style="flex:1;min-width:0;font-size:16px" placeholder="Keep my sofa, warmer tones, £200"><button class="cta">Send</button></form></div></section>`;
+ document.body.append(d);d.showModal();
+ const form=d.querySelector('form'),input=form.querySelector('input'),status=$('progress'),log=$('thread'),preview=$('preview'),abort=new AbortController();
+ let image='',turns=[],ticket=0;
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>{abort.abort();image='';turns=[];d.remove()};
+ async function prepare(src){
+ const id=++ticket;image='';preview.hidden=true;
+ try{
+ const i=new Image();i.src=src;await i.decode();if(id!==ticket)return;
+ const c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(i.width,i.height));c.width=i.width*scale;c.height=i.height*scale;
+ c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ image=c.toDataURL('image/jpeg',.8);preview.src=image;preview.hidden=false;status.textContent='';preview.scrollIntoView({block:'nearest'});
+ }catch{status.textContent='Please choose a JPEG, PNG or WebP.'}finally{if(src.startsWith('blob:'))URL.revokeObjectURL(src)}
+ }
+ $('example').onclick=()=>{$('roomfile').value='';prepare('rooms/living.jpg')};
+ $('roomfile').onchange=e=>{const f=e.target.files[0];if(f&&f.size<=12000000&&/^image\/(jpeg|png|webp)$/.test(f.type))prepare(URL.createObjectURL(f));else{image='';preview.hidden=true;status.textContent='Choose an image under 12 MB.'}};
+ form.onsubmit=async e=>{
+ e.preventDefault();e.stopPropagation();
+ if(!image||!$('consent').checked||!$('pin').value)return status.textContent='Choose a photo, enter the demo code and confirm consent.';
+ const message=input.value.trim()||'How would you style this room?';
+ form.querySelector('button').disabled=input.disabled=true;status.textContent='Looking at your room…';
+ const setup=$('setup');setup.inert=true;
+ try{
+ const r=await fetch('/api/stylist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,code:$('pin').value.trim(),turns:[...turns,message]}),signal:abort.signal});
+ const x=await r.json();if(!r.ok)throw Error(x.error);
+ status.textContent='Checking Next prices…';
+ const list=await Promise.all(x.picks.map(async a=>{
+ const p=byId[a.id];if(!p)return;
+ const check=await live(p).catch(()=>null);if(check&&!check.inStock)return;
+ return {...p,price:check?.price??p.price,checked:!!check,why:a.why};
+ }));
+ if(!d.open)return;
+ let total=0;const shown=list.filter(p=>{if(!p||x.budget!=null&&total+p.price>x.budget)return false;total+=p.price;return true});
+ turns.push(message,'Stylist: '+shown.map(p=>p.id).join(', ')+' Budget '+(x.budget??'open')+' '+x.note.slice(0,320));
+ setup.hidden=true;
+ const turn=document.createElement('div');
+ turn.innerHTML=`<p style="background:#eee;padding:12px;margin:15px 0 15px 30px;border-radius:14px 14px 0 14px">${safe(message)}</p><p>${safe(x.note)}</p>
+ ${shown.map(p=>`<article style="display:grid;grid-template-columns:34% 1fr;gap:12px;margin:18px 0"><a href="${p.url}" target="_blank" rel="noopener"><img style="width:100%" src="${p.image}" alt="${safe(p.name)}"></a><div><a href="${p.url}" target="_blank" rel="noopener"><b>${safe(p.name)} ↗</b></a><p>${money(p.price)} · ${p.checked?'In stock':'Saved price, check stock'}</p><small>${safe(p.why)}</small></div></article>`).join('')}
+ <b>${shown.length?'Look total '+money(total):'No matching pieces to show'}${x.budget!=null?' · Budget '+money(x.budget):''}</b><p class="muted">Excludes delivery. Confirm prices and availability on Next.</p>`;
+ log.append(turn);turn.scrollIntoView({block:'start',behavior:'smooth'});input.value='';input.placeholder='Swap the lamp, keep it under £100…';status.textContent='';
+ }catch(err){status.textContent=err.message.slice(0,110)}finally{setup.inert=false;form.querySelector('button').disabled=input.disabled=turns.length>=14;if(turns.length>=14)status.textContent='Demo limit reached. End chat to start again.'}
+ };
+}
