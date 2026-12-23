@@ -39,14 +39,14 @@ function sheet(title,content){
  $('sheet').scrollTop=0;$('sheet').querySelector('header button').focus({preventScroll:true});
 }
 function dismiss(){++latest;$('sheet').close()}
-function dropImage(){if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';s.photo='';s.palette=[];s.selected=[];s.prefer=[];for(const prev of saved){prev.photo='';prev.palette=[];prev.selected=[];prev.prefer=[];if(prev.stage==='objects')prev.stage='photo'}}
+function dropImage(){s.tone='';for(const prev of saved){prev.tone='';if(['mood','anchor'].includes(prev.stage))prev.stage='space'}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';s.photo='';s.palette=[];s.selected=[];s.prefer=[];for(const prev of saved){prev.photo='';prev.palette=[];prev.selected=[];prev.prefer=[];if(prev.stage==='objects')prev.stage='photo'}}
 function reset(){dropImage();saved=[];s=blank();$('ask').value='';show()}
 function rooms(a='room'){return `<div class="row">${Object.entries(roomNames).map(([id,n])=>btn(n,a,id,'chip',active(s.room===id))).join('')}</div>`}
 function hero(id){return `<figure class="intro">${roomPic(id)}${btn(`<b>${room()}</b><span>Change</span>`,'rooms','','change')}</figure>`}
 const intro=()=>!s.room?reply('Which room shall we style?')+rooms():reply('Hello! Let’s style your '+room().toLowerCase()+'.','Where would you like to start? '+link('Change room','rooms'))+`<div class="choices">
  ${choice('spark','Describe your look','Tell me the mood you have in mind.','describe')}
  ${choice('camera-m-default','Find similar','Find pieces from a photo you love.','photo')}
- ${choice('home','Style my space','Try AI with a photo or enter measurements.','space')}</div>`;
+ ${choice('home','Style my space','Start with your room photo or measurements.','space')}</div>`;
 const lookOptions=()=>`<div class="styles">${[['living','natural'],['hero','modern'],['colour','colourful']].map(([file,style])=>btn(roomPic(file)+styleNames[style],'style',style,'styleOption')).join('')}</div>`;
 function describe(){
  return reply('What would you like the room to feel like?','Try “A cosy reading corner under £500”. Or pick a look to get started.')+lookOptions()+`<div class="row gap">${btn('Surprise me','style','any')}${btn('Show me ideas','results')}</div>`;
@@ -64,11 +64,16 @@ function measure(){
  <p class="muted gap">A photo can suggest colours. It can’t tell me the scale or whether furniture will get through a door.</p>`;
 }
 function photos(own){
+ if(own)return reply('Show me your room','Take a photo from a corner so I can see the colours across the space.')+`
+ <div class="choices">${choice('camera-m-default','Upload my room','JPEG, PNG or WebP up to 12 MB','upload','own')}</div>
+ <div class="line gap">${link('Take a photo','take','own')}${link('Enter measurements','measure')}</div>
+ <div class="gap">${btn(roomPic('living')+'<b>Try an example living room →</b>','sampleRoom','','sampleHome')}</div>
+ <p class="muted gap">Your photo stays on this device. I sample the colours and use simulated styling advice. You can remove it at any time.</p>`;
  const pre=own?reply('Let’s work with the room you have.','Show me the colours you want to keep, or start with the space you’ve measured.'):reply('Show me a look you love.','Use a screenshot, a saved photo or one of these rooms. You’ll be able to choose which pieces to match.');
- return pre+`<div class="choices">${choice('spark','Style with AI','Read my room and refine the look in chat.','airoom')}${own?choice('home','Enter measurements','Check a clear area in cm.','measure'):''}
+ return pre+`<div class="choices">${own?choice('home','Enter measurements','Check a clear area in cm.','measure'):''}
  ${choice('camera-m-default',own?'Use my room photo':'Upload a photo','Choose a JPEG, PNG or WebP.','upload',own?'own':'look')}</div>
  <div class="line gap">${link('Take a photo','take',own?'own':'look')}${link('Describe it instead','describe')}</div>
- <p class="muted">Standard uploads stay in this tab. AI requires confirmation. Remove it at any time. Avoid photos with faces or personal details.</p>
+ <p class="muted">Your photo stays in this tab. This demo samples colours and simulates styling advice. Remove it at any time. Avoid photos with faces or personal details.</p>
  <details class="gap"><summary>Try an example room</summary><div class="photoGrid gap">${[['living','Soft neutrals'],['colour','Bold accents'],['bedroom','Layered bedding'],['dining','Natural dining']].map(([id,n])=>btn(roomPic(id)+n,'scene',id,'')).join('')}</div></details>`;
 }
 const spots={living:[['lamp',91,53],['cushion',48,52],['table',31,79],['rug',72,91],['vase',26,72],['sofa',64,66]],colour:[['sofa',32,67],['cushion',51,46],['table',60,70],['rug',78,90],['mirror',83,18]],bedroom:[['bedding',40,67],['cushion',76,39],['throw',69,53],['bedside table',39,42],['vase',38,33]],dining:[['dining chair',83,60],['dining table',56,45],['vase',73,37]]};
@@ -92,7 +97,7 @@ function card(p,i){
  return `<article class="product" data-id="${p.id}">
  ${btn(productImg(p),'detail',p.id,'')}
  <div>${btn(title+meta,'detail',p.id,'name')}
- <p class="why">${safe(p.detail)}</p>
+ <p class="why">${s.tone&&s.photo?placement(p):safe(p.detail)}</p>
  <div class="price"><strong>${money(p.price)}</strong><small class="${p.inStock?'success':'error'}">${stock(p)}</small></div>
  <div class="actions">${btn(bought?'View bag':'Quick Buy',bought?'bag':'quick',p.id,'cta')}${link(kept?'Unkeep':'Keep','keep',p.id)}<details><summary>More</summary>${link('Swap','swap',p.id)}${link('Remove','remove',p.id)}</details></div>
  </div></article>`;
@@ -115,7 +120,7 @@ function results(){
  
  let top=visual&&starter?`<div class="row">${btn('Describe a look','describe')}${btn('Find similar','photo')}${btn('Style my space','space')}</div>`:'';
  const head=`<div class="row gap">${btn(room(),'rooms') }${btn(limits(),'budget') }${btn(styleNames[s.style]||'Style','editStyle')}</div>`;
- const context=`${s.photo?'<div class="line">'+link('Edit photo choices','objects')+link('Remove photo','removePhoto')+'</div>':''}
+ const context=`${s.tone&&s.photo?snapshot(false):''}${s.photo&&!s.tone?'<div class="line">'+link('Edit photo choices','objects')+link('Remove photo','removePhoto')+'</div>':''}
  ${s.exclude.length?`<p class="muted gap">Excluded · ${s.exclude.join(', ')} &nbsp; ${link('Edit','categories')}</p>`:''}`;
  if(conflict)return lead+`<p class="notice">${conflict}</p><p>Kept · ${s.kept.map(id=>safe(byId[id].name)).join(', ')}</p><div class="row gap">${btn('Release kept pieces','release') }${btn('Change budget','budget') }${btn('Edit space','measure')}</div>`;
  if(!items.length)return lead+head+context+`<p class="notice">No available ${s.want.join(' or ')||'pieces'} in this selection meet all your limits. I’ve left the limits in place.</p><div class="row">${btn('Edit pieces','categories') }${btn('Change budget','budget') }${btn('Edit space','measure') }${btn('Other ideas','all')}</div>`;
@@ -132,6 +137,12 @@ const prompts=['Warm neutrals for my bedroom under £100','A modern lamp and a c
 function help(){return reply('Try giving me one detail.','Type a room, a colour, a budget or a clear floor size. Tap an example to see it work.')+
  prompts.map(t=>btn('“'+t+'”','prompt',t,'sample')).join('')+`<p class="gap">Change your mind at any point. Try “no rugs”, “swap the lamp” or “make it warmer”.</p><div class="row gap">${btn('How to measure','measure')}${btn('Find similar','photo')}${btn('Ask a person','human')}</div>`}
 function screen(){
+ if(s.photo&&s.tone&&s.stage==='anchor'){
+ const options={living:['sofa','rug','chair'],bedroom:['bedding','bedside table','rug'],dining:['dining table','dining chair','rug']}[s.room];
+ return reply('I’m picking up '+s.tone+'.','What’s the main piece you’d like to keep?')+snapshot(true)+`<div class="row gap">${options.map(k=>btn('My '+k,'anchor',k)).join('')}${btn('Start fresh','anchor')}</div><p class="muted gap">Or type your brief, like “Keep my sofa and add warmth for under £200”.</p>`;
+ }
+ if(s.photo&&s.tone&&s.stage==='mood')return reply('How should the room feel?',s.exclude.length?'I’ll work around your '+s.exclude.join(' and ')+'.':'Let’s build a look around your colours.')+snapshot(false)+`<div class="choices">${[s.style,...['modern','natural','colourful'].filter(k=>k!==s.style)].map((k,i)=>btn(roomPic(({natural:'living',modern:'hero',colourful:'colour'})[k])+'<span><b>'+styleNames[k]+'</b><small>'+(i?'':'Suggested · ')+({natural:'Layer soft textures and wood',modern:'Contrast clean shapes and dark accents',colourful:'Add a bolder focal point'})[k]+'</small></span>','direction',k,'choice moodTile')).join('')}</div>`;
+
  if(s.stage==='help')return help();
  if(s.stage==='start')return mode==='guided'||!s.room?intro():results();
  if(s.stage==='rooms')return reply('Which room should I use?','I’ll retain your style and budget. A different room clears the measurements and room-specific choices.')+rooms();
@@ -172,7 +183,7 @@ function step(stage,label,patch={}){
  s.stage=stage;show();
  if(document.activeElement===document.body&&document.documentElement.matches(':focus-within'))$('scroll').focus({preventScroll:true});
 }
-function changeRoom(newRoom){return newRoom!==s.room&&s.room?{room:newRoom,width:null,depth:null,space:false,want:[],exclude:[],kept:[],prefer:[],chosen:[],photo:'',palette:[],selected:[],hint:'I’ve kept your budget and style and cleared the previous room’s measurements and pieces.'}:{room:newRoom}}
+function changeRoom(newRoom){return newRoom!==s.room&&s.room?{room:newRoom,width:null,depth:null,space:false,want:[],exclude:[],kept:[],prefer:[],chosen:[],tone:'',photo:'',palette:[],selected:[],hint:'I’ve kept your budget and style and cleared the previous room’s measurements and pieces.'}:{room:newRoom}}
 function setMode(value){
  mode=value;openChat();
  if(mode==='visual'&&['describe','budget'].includes(s.stage)&&s.room)step('results','',{hint:'Here’s your current look. You can edit the budget or style below.'});
@@ -190,7 +201,7 @@ function settings(){
  <div class="row gap">${btn('A · Guided chat','mode','guided','chip',active(mode==='guided'))}${btn('B · Visual shortlist','mode','visual','chip',active(mode==='visual'))}</div>
  <div class="split"><label class="fieldlabel">Starting page<select id="entry">${Object.entries({...roomNames,general:'General chat · no room'}).map(([k,v])=>`<option value="${k}" ${k===entry?'selected':''}>${v}</option>`).join('')}</select></label>
  ${btn('Restart from this page','entry','','cta block')}<small>Restart clears your conversation and photo. Your demo bag stays in this tab.</small></div>
- <div class="split"><b>About this demo</b><p>${products.length} Next UK product options. ${quiet} Outside Style with AI, chat uses local rules. The sample photos have preset markers. Only Style with AI sends photos for analysis.</p>
+ <div class="split"><b>About this demo</b><p>${products.length} Next UK product options. ${quiet} Chat uses local rules. Uploaded photos stay on your device. The demo samples colours and uses preset markers for example rooms.</p>
  <p>Quick Buy uses a demo bag. Product links open Next UK in a new tab.</p></div>
  <div class="row">${btn('My brief','brief') }${btn('Need help?','help') }${btn('Ask a person','human')}</div>`)
 }
@@ -257,7 +268,7 @@ function useScene(id){
  dropImage();
  step('objects','Use this room',Object.assign(changeRoom(rk),{photo:id,space:own,prefer:prefer[id],style:id==='colour'?'colourful':'natural',selected:spots[id].slice(0,3).map(t=>t[0]).filter(c=>!s.exclude.includes(c))}));
 }
-async function photo(file,own){
+async function photo(file,own,sample=false){
  if(!file)return;
  if(file.size>12*1024*1024||!['image/png','image/webp','image/jpeg'].includes(file.type))return fileError();
  let url=URL.createObjectURL(file),ticket=++latest;
@@ -274,6 +285,12 @@ async function photo(file,own){
   }
   const palette=Object.values(bins).sort((a,b)=>b[3]-a[3]).slice(0,5).map(t=>'rgb('+t.slice(0,3).map(x=>Math.round(x/t[3])).join(',')+')');
   dropImage();objectUrl=url;
+  if(own){
+   const [r,g,b]=Object.values(bins).sort((a,b)=>b[3]-a[3])[0].slice(0,3);
+   const tone=rich>45000?(g>r&&g>b?'leafy greens':b>r?'cool accents':'rich colour'):(warm>8000?'warm neutrals':warm< -4500?'cool tones':(r+g+b)/3072<105?'deep neutrals':'soft neutrals');
+   const rk=sample?'living':s.room||'living';
+   return step('anchor',sample?'Use the example room':'Use my room photo',{...changeRoom(rk),room:rk,photo:'custom',palette,tone,space:true,style:rich>45000?'colourful':warm< -4500?'modern':'natural',selected:[],prefer:[],chosen:[],colour:'',cheap:false});
+  }
   step('objects','Use my photo',{photo:'custom',palette,room:s.room,style:rich>45000?'colourful':warm>8000?'natural':'modern',selected:[],space:own});
  }catch{URL.revokeObjectURL(url);fileError()}
 }
@@ -290,7 +307,8 @@ function human(){
 }
 function say(t){
  t=t.trim();if(!t)return;
- const {intent,target,...p}=parseBrief(t,s);
+ const {intent,target,...p}=parseBrief(s.tone?t.replace(/luxurious|luxury|hotel chic/ig,'warm neutrals').replace(/less busy|more minimal/ig,'modern'):t,s);
+ if(s.tone&&p.exclude)p.want=(p.want||s.want).filter(k=>!p.exclude.includes(k));
  if(s.stage==='measure'&&s.width&&!s.depth&&p.width&&!p.depth&&!/wide|width|across/i.test(t)){p.depth=p.width;delete p.width}
  if(intent==='back')return back();
  if(intent==='reset')return reset();
@@ -333,7 +351,10 @@ function action(a,v,el){
  const start=$('entry')?.value;
  if($('sheet').open)dismiss();
  switch(a){
- case 'airoom':return openStylist();
+ case 'sampleRoom':return sampleRoom();
+ case 'direction':return step(s.budget==null?'budget':'results',styleNames[v],{style:v,chosen:[],prefer:[],colour:'',cheap:false});
+ case 'anchor':return step('mood',v?'Keep my '+v:'Start fresh',{exclude:v?[...new Set([...s.exclude,v])]:s.exclude,want:s.want.filter(c=>c!==v),kept:s.kept.filter(id=>byId[id].category!==v)});
+
  case 'dismiss':return;
  case 'open':openChat();return;
  case 'close':$('stage').classList.add('closed');$('fab').focus();return;
@@ -361,7 +382,7 @@ function action(a,v,el){
  case 'style':return step(s.stage==='objects'?'objects':mode==='guided'&&s.budget==null&&s.stage==='describe'?'budget':'results',styleNames[v],{style:v,prefer:[],chosen:[],cheap:false,colour:''});
  case 'budget':return step('budget','Set my budget');
  case 'limit':return step('results',v?'Up to '+money(+v):'No set budget',{budget:v?+v:null,strict:false});
- case 'photo':return step('photo','Find similar');
+ case 'photo':if(el?.closest('#composer'))return step('space','Use my room photo');return step('photo','Find similar');
  case 'space':return step('space','Style my space');
  case 'measure':return step('measure','Check my space',{space:true});
  case 'exampleSpace':return step('results','220 × 120 cm',{space:true,width:220,depth:120});
@@ -371,7 +392,7 @@ function action(a,v,el){
  case 'upload':case 'take':{
   const input=$(a==='take'?'camera':'file');input.value='';input.onchange=()=>photo(input.files[0],v==='own');input.click();return;
  }
- case 'removePhoto':dropImage();return step(s.stage==='objects'?'photo':'results','Remove photo');
+ case 'removePhoto':dropImage();return step(['anchor','mood'].includes(s.stage)?'space':s.stage==='objects'?'photo':'results','Remove photo');
  case 'pick':{
   s.selected=s.selected.includes(v)?s.selected.filter(x=>x!==v):s.selected.concat(v);
   show(true);$('messages').querySelector(`.current button[data-a="pick"][data-v="${v}"].${el.classList.contains('hot')?'hot':'chip'}`)?.focus({preventScroll:true});return;
@@ -444,62 +465,14 @@ async function checkCards(){
 
 storeView();setMode(mode);
 
-function openStylist(){
- if(!['next-ux-prototypes.vercel.app','127.0.0.1','localhost'].includes(location.hostname))return sheet('Style with AI','<a href="https://next-ux-prototypes.vercel.app/prototypes/p/homeware-inspiration-chat/">Open on Vercel → Style my space → Style with AI</a>');
- const d=document.createElement('dialog');
- d.style.cssText='width:min(100%,410px);height:min(94dvh,820px);max-height:100dvh;max-width:100%;margin:auto;padding:0;border:0;background:white;color:#111';
- d.innerHTML=`<section style="display:flex;flex-direction:column;height:100%;font-size:15px;line-height:1.5">
- <header class="line" style="padding:16px;border-bottom:1px solid #ddd"><strong>NEXT &nbsp; | &nbsp; Style with AI</strong><button class="chip">End chat</button></header>
- <div style="overflow:auto;padding:18px;flex:1" id="conversation">
- <h3>Show me your room</h3><p>I'll suggest pieces around what you already have. What would you like to keep?</p>
- <div id="setup"><label class="fieldlabel gap">Team demo code<input class="field" type="password" autocomplete="off" id="pin"></label>
- <input style="margin:16px 0;width:100%" type="file" id="roomfile" accept="image/jpeg,image/png,image/webp">
- <button class="chip" id="example">Try an example living room</button>
- <p class="muted gap">Use a room photo without people or personal details. Each send shares a reduced copy and chat context with OpenAI via Vercel AI Gateway. End chat clears this tab’s copy. AI may make mistakes. Check dimensions before ordering.</p>
- <label><input type="checkbox" id="consent"> I agree to send my photo and chat for AI styling</label></div>
- <img id="preview" hidden alt="Room preview" style="width:100%;max-height:240px;object-fit:contain;margin:12px 0">
- <div id="thread"></div></div>
- <div style="padding:12px;border-top:1px solid #ddd"><div role="status" id="progress"></div><form style="display:flex;gap:6px"><input aria-label="Message your stylist" class="field" maxlength="450" style="flex:1;min-width:0;font-size:16px" placeholder="Keep my sofa, warmer tones, £200"><button class="cta">Send</button></form></div></section>`;
- document.body.append(d);d.showModal();
- const form=d.querySelector('form'),input=form.querySelector('input'),status=$('progress'),log=$('thread'),preview=$('preview'),abort=new AbortController();
- let image='',turns=[],ticket=0;
- d.querySelector('button').onclick=()=>d.close();
- d.onclose=()=>{abort.abort();image='';turns=[];d.remove()};
- async function prepare(src){
- const id=++ticket;image='';preview.hidden=true;
- try{
- const i=new Image();i.src=src;await i.decode();if(id!==ticket)return;
- const c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(i.width,i.height));c.width=i.width*scale;c.height=i.height*scale;
- c.getContext('2d').drawImage(i,0,0,c.width,c.height);
- image=c.toDataURL('image/jpeg',.8);preview.src=image;preview.hidden=false;status.textContent='';preview.scrollIntoView({block:'nearest'});
- }catch{status.textContent='Please choose a JPEG, PNG or WebP.'}finally{if(src.startsWith('blob:'))URL.revokeObjectURL(src)}
- }
- $('example').onclick=()=>{$('roomfile').value='';prepare('rooms/living.jpg')};
- $('roomfile').onchange=e=>{const f=e.target.files[0];if(f&&f.size<=12000000&&/^image\/(jpeg|png|webp)$/.test(f.type))prepare(URL.createObjectURL(f));else{image='';preview.hidden=true;status.textContent='Choose an image under 12 MB.'}};
- form.onsubmit=async e=>{
- e.preventDefault();e.stopPropagation();
- if(!image||!$('consent').checked||!$('pin').value)return status.textContent='Choose a photo, enter the demo code and confirm consent.';
- const message=input.value.trim()||'How would you style this room?';
- form.querySelector('button').disabled=input.disabled=true;status.textContent='Looking at your room…';
- const setup=$('setup');setup.inert=true;
- try{
- const r=await fetch('/api/stylist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,code:$('pin').value.trim(),turns:[...turns,message]}),signal:abort.signal});
- const x=await r.json();if(!r.ok)throw Error(x.error);
- status.textContent='Checking Next prices…';
- const list=await Promise.all(x.picks.map(async a=>{
- const p=byId[a.id];if(!p)return;
- const check=await live(p).catch(()=>null);if(check&&!check.inStock)return;
- return {...p,price:check?.price??p.price,checked:!!check,why:a.why};
- }));
- if(!d.open)return;
- let total=0;const shown=list.filter(p=>{if(!p||x.budget!=null&&total+p.price>x.budget)return false;total+=p.price;return true});
- turns.push(message,'Stylist: '+shown.map(p=>p.id).join(', ')+' Budget '+(x.budget??'open')+' '+x.note.slice(0,320));
- setup.hidden=true;
- const turn=document.createElement('div');
- turn.innerHTML=`<p style="background:#eee;padding:12px;margin:15px 0 15px 30px;border-radius:14px 14px 0 14px">${safe(message)}</p><p>${safe(x.note)}</p>
- ${shown.map(p=>`<article style="display:grid;grid-template-columns:34% 1fr;gap:12px;margin:18px 0"><a href="${p.url}" target="_blank" rel="noopener"><img style="width:100%" src="${p.image}" alt="${safe(p.name)}"></a><div><a href="${p.url}" target="_blank" rel="noopener"><b>${safe(p.name)} ↗</b></a><p>${money(p.price)} · ${p.checked?'In stock':'Saved price, check stock'}</p><small>${safe(p.why)}</small></div></article>`).join('')}
- <b>${shown.length?'Look total '+money(total):'No matching pieces to show'}${x.budget!=null?' · Budget '+money(x.budget):''}</b><p class="muted">Excludes delivery. Confirm prices and availability on Next.</p>`;
- log.append(turn);turn.scrollIntoView({block:'start',behavior:'smooth'});input.value='';input.placeholder='Swap the lamp, keep it under £100…';status.textContent='';
- }catch(err){status.textContent=err.message.slice(0,110)}finally{setup.inert=false;form.querySelector('button').disabled=input.disabled=turns.length>=14;if(turns.length>=14)status.textContent='Demo limit reached. End chat to start again.'}
- };
+
+function snapshot(big){
+ return `<div class="roomSnap ${big?'roomBig':''}"><img src="${safe(objectUrl)}" alt="Room reference"><div><b>${room()}</b><div class="row">${s.palette.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div>${link('Remove photo','removePhoto')}</div></div>`
+}
+function placement(p){
+ const tips={lamp:'Put this beside your seating for a pool of evening light.',throw:'Drape it over one arm to soften the outline of your sofa.',rug:'Use this to tie the seating area together. Check the footprint first.',cushion:'Layer this against a plain cushion for contrast.',vase:'Group this with a low stack of books on a table.',mirror:'Try it opposite a window to reflect daylight.',chair:'Angle it towards your sofa to create a conversation area.',table:'Leave space around it for an easy route through the room.'};
+ return safe(tips[p.category]||p.detail)
+}
+async function sampleRoom(){
+ try{const r=await fetch('rooms/living.jpg');if(!r.ok)throw Error();await photo(await r.blob(),true,true)}catch{fileError()}
 }

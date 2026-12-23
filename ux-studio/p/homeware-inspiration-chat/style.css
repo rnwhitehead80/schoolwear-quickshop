@@ -37,3 +37,16 @@ summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:13px;text-decora
 @keyframes pulse{50%{transform:translateY(-4px)}}
 @keyframes arrive{from{opacity:0;transform:translateY(9px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
 @media(prefers-reduced-motion:reduce){.enter *{animation:none!important}.typing{display:none}}
+
+.sampleHome{display:block;width:100%;text-align:left;background:#f6f5f2;padding:0;border:0}
+.sampleHome img{width:100%;height:150px;object-fit:cover;display:block}
+.sampleHome b{display:block;padding:13px}
+.roomSnap{display:flex;align-items:center;gap:14px;margin:15px 0;background:#f7f6f3;padding:10px}
+.roomSnap img,.choice.moodTile img{width:76px;height:74px;object-fit:cover}
+.roomSnap .row{gap:4px;margin:6px 0}
+.roomSnap .swatch{width:21px;height:21px;border:1px solid #0002;border-radius:50%}
+.roomBig{display:block;padding:0}
+.roomBig img{width:100%;height:clamp(135px,25dvh,230px);object-fit:contain;background:#f0efeb}
+.roomBig>div{padding:8px 13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}
+.roomBig b{display:none}
+.choice.moodTile{display:flex;align-items:center;gap:14px;padding:8px;text-align:left}
