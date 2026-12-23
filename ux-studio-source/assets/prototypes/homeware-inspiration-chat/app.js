@@ -68,6 +68,7 @@ function photos(own){
  <div class="choices">${choice('camera-m-default','Upload my room','JPEG, PNG or WebP up to 12 MB','upload','own')}</div>
  <div class="line gap">${link('Take a photo','take','own')}${link('Enter measurements','measure')}</div>
  <div class="gap">${btn(roomPic('living')+'<b>Try an example living room →</b>','sampleRoom','','sampleHome')}</div>
+ ${btn('See before & after','compare','','outline block')}
  <p class="muted gap">Your photo stays on this device. I sample the colours and use simulated styling advice. You can remove it at any time.</p>`;
  const pre=own?reply('Let’s work with the room you have.','Show me the colours you want to keep, or start with the space you’ve measured.'):reply('Show me a look you love.','Use a screenshot, a saved photo or one of these rooms. You’ll be able to choose which pieces to match.');
  return pre+`<div class="choices">${own?choice('home','Enter measurements','Check a clear area in cm.','measure'):''}
@@ -120,7 +121,7 @@ function results(){
  
  let top=visual&&starter?`<div class="row">${btn('Describe a look','describe')}${btn('Find similar','photo')}${btn('Style my space','space')}</div>`:'';
  const head=`<div class="row gap">${btn(room(),'rooms') }${btn(limits(),'budget') }${btn(styleNames[s.style]||'Style','editStyle')}</div>`;
- const context=`${s.tone&&s.photo?snapshot(false):''}${s.photo&&!s.tone?'<div class="line">'+link('Edit photo choices','objects')+link('Remove photo','removePhoto')+'</div>':''}
+ const context=`${s.room==='living'&&!starter?btn(items.length===4&&items.every(p=>lookIds.includes(p.id))?'See these pieces in the example room':'Before & after · Example living room','compare','','outline block'):''}${s.tone&&s.photo?snapshot(false):''}${s.photo&&!s.tone?'<div class="line">'+link('Edit photo choices','objects')+link('Remove photo','removePhoto')+'</div>':''}
  ${s.exclude.length?`<p class="muted gap">Excluded · ${s.exclude.join(', ')} &nbsp; ${link('Edit','categories')}</p>`:''}`;
  if(conflict)return lead+`<p class="notice">${conflict}</p><p>Kept · ${s.kept.map(id=>safe(byId[id].name)).join(', ')}</p><div class="row gap">${btn('Release kept pieces','release') }${btn('Change budget','budget') }${btn('Edit space','measure')}</div>`;
  if(!items.length)return lead+head+context+`<p class="notice">No available ${s.want.join(' or ')||'pieces'} in this selection meet all your limits. I’ve left the limits in place.</p><div class="row">${btn('Edit pieces','categories') }${btn('Change budget','budget') }${btn('Edit space','measure') }${btn('Other ideas','all')}</div>`;
@@ -137,6 +138,8 @@ const prompts=['Warm neutrals for my bedroom under £100','A modern lamp and a c
 function help(){return reply('Try giving me one detail.','Type a room, a colour, a budget or a clear floor size. Tap an example to see it work.')+
  prompts.map(t=>btn('“'+t+'”','prompt',t,'sample')).join('')+`<p class="gap">Change your mind at any point. Try “no rugs”, “swap the lamp” or “make it warmer”.</p><div class="row gap">${btn('How to measure','measure')}${btn('Find similar','photo')}${btn('Ask a person','human')}</div>`}
 function screen(){
+ if(s.stage==='compare')return compareRoom();
+
  if(s.photo&&s.tone&&s.stage==='anchor'){
  const options={living:['sofa','rug','chair'],bedroom:['bedding','bedside table','rug'],dining:['dining table','dining chair','rug']}[s.room];
  return reply('I’m picking up '+s.tone+'.','What’s the main piece you’d like to keep?')+snapshot(true)+`<div class="row gap">${options.map(k=>btn('My '+k,'anchor',k)).join('')}${btn('Start fresh','anchor')}</div><p class="muted gap">Or type your brief, like “Keep my sofa and add warmth for under £200”.</p>`;
@@ -351,6 +354,7 @@ function action(a,v,el){
  const start=$('entry')?.value;
  if($('sheet').open)dismiss();
  switch(a){
+ case 'compare':return step('compare','See the before and after');
  case 'sampleRoom':return sampleRoom();
  case 'direction':return step(s.budget==null?'budget':'results',styleNames[v],{style:v,chosen:[],prefer:[],colour:'',cheap:false});
  case 'anchor':return step('mood',v?'Keep my '+v:'Start fresh',{exclude:v?[...new Set([...s.exclude,v])]:s.exclude,want:s.want.filter(c=>c!==v),kept:s.kept.filter(id=>byId[id].category!==v)});
@@ -463,6 +467,8 @@ async function checkCards(){
  }
 }
 
+const lookIds=['923136','A78884','W80849','309412'];
+if(params.get('view')==='room')s.stage='compare';
 storeView();setMode(mode);
 
 
@@ -476,3 +482,31 @@ function placement(p){
 async function sampleRoom(){
  try{const r=await fetch('rooms/living.jpg');if(!r.ok)throw Error();await photo(await r.blob(),true,true)}catch{fileError()}
 }
+
+function compareRoom(){
+ const pieces=lookIds.map(id=>byId[id]);
+ return reply('Same sofa, a softer look','Drag the divider to see what changes with four new pieces.')+`
+ <figure class="reveal" style="--cut:46%">
+ <img src="rooms/living.jpg" alt="Before, neutral sofa with a pink cushion and turned wooden side table">
+ <img class="styledRoom" src="rooms/styled.jpg" alt="After, a sage striped cushion, biscuit throw, oak effect side table and gold lamp">
+ <span class="beforeLabel">Before</span><span class="afterLabel">After</span>
+ <div class="divider"><span>‹ &nbsp; ›</span></div>
+ <input type="range" min="0" max="100" value="46" aria-label="Compare rooms, move left for the styled room" aria-valuetext="54% after">
+ </figure>
+ <div class="line compareBtns"><button data-cut="100">Before</button><button data-cut="46">Compare</button><button data-cut="0">After</button></div>
+ <p class="muted">Illustrative room mock-up. Colours and scale may vary. Editing your shortlist won’t change this image.</p>
+ <div class="line gap"><strong>Shop the look</strong><b>${money(sum(pieces))}</b></div>
+ <p class="muted">4 pieces · Excludes delivery</p>
+ <div class="shopExample">${pieces.map(p=>btn(productImg(p)+'<span>'+safe(p.name)+'</span><b>'+money(p.price)+'</b>','detail',p.id,'lookPiece')).join('')}</div>
+ ${btn('Style my space','space','','cta block')}${link('Back to chat','back')}`;
+}
+function moveDivider(input,value){
+ input.value=value;
+ const box=input.closest('.reveal');
+ box.style.setProperty('--cut',value+'%');
+ box.querySelector('.beforeLabel').hidden=value<27;
+ box.querySelector('.afterLabel').hidden=value>73;
+ input.setAttribute('aria-valuetext',(100-value)+'% after');
+}
+document.addEventListener('input',e=>{if(e.target.matches('.reveal input'))moveDivider(e.target,+e.target.value)});
+document.addEventListener('click',e=>{if(e.target.matches('[data-cut]'))moveDivider(document.querySelector('.reveal input'),+e.target.dataset.cut)});
