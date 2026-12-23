@@ -43,17 +43,17 @@ function dropImage(){if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';s.
 function reset(){dropImage();saved=[];s=blank();$('ask').value='';show()}
 function rooms(a='room'){return `<div class="row">${Object.entries(roomNames).map(([id,n])=>btn(n,a,id,'chip',active(s.room===id))).join('')}</div>`}
 function hero(id){return `<figure class="intro">${roomPic(id)}${btn(`<b>${room()}</b><span>Change</span>`,'rooms','','change')}</figure>`}
-const intro=()=>`${reply(s.room?'How would you like to style your '+room().toLowerCase()+'?':'Which room would you like to style?',s.room?'Tell me what you like, show me a photo or start with your space. You can type at any time.':'Choose a room or describe it in your own words.')}${s.room?hero(s.room):rooms()}<div class="choices">
- ${choice('spark','Describe your look','Start with a style, a budget or an idea.','describe')}
- ${choice('camera-m-default','Find similar','Shop a look from Pinterest or a saved photo.','photo')}
- ${choice('home','Style my space','Use a room photo or enter measurements.','space')}</div>`;
+const intro=()=>!s.room?reply('Which room shall we style?')+rooms():reply('Hello! Let’s style your '+room().toLowerCase()+'.','Where would you like to start? '+link('Change room','rooms'))+`<div class="choices">
+ ${choice('spark','Describe your look','Tell me the mood you have in mind.','describe')}
+ ${choice('camera-m-default','Find similar','Find pieces from a photo you love.','photo')}
+ ${choice('home','Style my space','Start with a photo or measurements.','space')}</div>`;
 const lookOptions=()=>`<div class="styles">${[['living','natural'],['hero','modern'],['colour','colourful']].map(([file,style])=>btn(roomPic(file)+styleNames[style],'style',style,'styleOption')).join('')}</div>`;
 function describe(){
  return reply('What would you like the room to feel like?','Try “A cosy reading corner under £500”. Or pick a look to get started.')+lookOptions()+`<div class="row gap">${btn('Surprise me','style','any')}${btn('Show me ideas','results')}</div>`;
 }
 function budgetForm(){return `<form id="budget" class="row gap"><label class="fieldlabel" style="flex:1">Maximum spend (£)<input id="amount" class="field" inputmode="decimal" type="number" step="0.01" min="0.01" max="999999" required placeholder="e.g. 250" value="${s.budget??''}"></label><button class="cta" style="align-self:end">Apply</button></form>`}
 function budget(){
- return reply('What’s your budget for the whole look?','I’ll add up the pieces together, excluding delivery.')+`<div class="row">${[75,150,300,600].map(n=>btn('Up to '+money(n),'limit',n)).join('')}</div>`+budgetForm()+btn('No set budget','limit','','outline block');
+ return reply('What’s your budget for the whole look?','I’ll add up the pieces together, excluding delivery.')+`<div class="row">${[75,150,300,600].map(n=>btn('Up to '+money(n),'limit',n)).join('')}</div>`+`<details class="gap"><summary>Enter a different amount</summary>${budgetForm()}</details>`+link('No set budget','limit');
 }
 function measure(){
  return reply('How much space can we use?','Measure a clear rectangle along one wall. Leave out door swings, radiators and the space you need to walk around.')+
@@ -69,7 +69,7 @@ function photos(own){
  ${choice('camera-m-default',own?'Use my room photo':'Upload a photo','Choose a JPEG, PNG or WebP.','upload',own?'own':'look')}</div>
  <div class="line gap">${link('Take a photo','take',own?'own':'look')}${link('Describe it instead','describe')}</div>
  <p class="muted">Your photo stays in this tab. Remove it at any time. Avoid photos with faces or personal details.</p>
- <h3 class="gap">Try an example</h3><div class="photoGrid gap">${[['living','Soft neutrals'],['colour','Bold accents'],['bedroom','Layered bedding'],['dining','Natural dining']].map(([id,n])=>btn(roomPic(id)+n,'scene',id,'')).join('')}</div>`;
+ <details class="gap"><summary>Try an example room</summary><div class="photoGrid gap">${[['living','Soft neutrals'],['colour','Bold accents'],['bedroom','Layered bedding'],['dining','Natural dining']].map(([id,n])=>btn(roomPic(id)+n,'scene',id,'')).join('')}</div></details>`;
 }
 const spots={living:[['lamp',91,53],['cushion',48,52],['table',31,79],['rug',72,91],['vase',26,72],['sofa',64,66]],colour:[['sofa',32,67],['cushion',51,46],['table',60,70],['rug',78,90],['mirror',83,18]],bedroom:[['bedding',40,67],['cushion',76,39],['throw',69,53],['bedside table',39,42],['vase',38,33]],dining:[['dining chair',83,60],['dining table',56,45],['vase',73,37]]};
 const prefer={living:['791772','G05375','479456','191429','653838'],colour:['Y24370','191286','G55748','K80111'],bedroom:['309412','G05375'],dining:['E26637','181201','191429']};
@@ -94,7 +94,7 @@ function card(p,i){
  <div>${btn(title+meta,'detail',p.id,'name')}
  <p class="why">${safe(p.detail)}</p>
  <div class="price"><strong>${money(p.price)}</strong><small class="${p.inStock?'success':'error'}">${stock(p)}</small></div>
- <div class="actions">${btn(bought?'View bag':'Quick Buy',bought?'bag':'quick',p.id,'cta')}${link(kept?'Unkeep':'Keep','keep',p.id)}${link('Swap','swap',p.id)}${link('Remove','remove',p.id)}</div>
+ <div class="actions">${btn(bought?'View bag':'Quick Buy',bought?'bag':'quick',p.id,'cta')}${link(kept?'Unkeep':'Keep','keep',p.id)}<details><summary>More</summary>${link('Swap','swap',p.id)}${link('Remove','remove',p.id)}</details></div>
  </div></article>`;
 }
 function floorView(plan){
@@ -119,12 +119,13 @@ function results(){
  ${s.exclude.length?`<p class="muted gap">Excluded · ${s.exclude.join(', ')} &nbsp; ${link('Edit','categories')}</p>`:''}`;
  if(conflict)return lead+`<p class="notice">${conflict}</p><p>Kept · ${s.kept.map(id=>safe(byId[id].name)).join(', ')}</p><div class="row gap">${btn('Release kept pieces','release') }${btn('Change budget','budget') }${btn('Edit space','measure')}</div>`;
  if(!items.length)return lead+head+context+`<p class="notice">No available ${s.want.join(' or ')||'pieces'} in this selection meet all your limits. I’ve left the limits in place.</p><div class="row">${btn('Edit pieces','categories') }${btn('Change budget','budget') }${btn('Edit space','measure') }${btn('Other ideas','all')}</div>`;
- return lead+top+head+context+
- `<div class="line total"><div><strong>${items.length} ${items.length===1?'piece':'pieces'} · ${money(total)}</strong><div class="muted">${s.budget!=null?money(+(s.budget-total).toFixed(2))+' left · ':''}Excludes delivery</div></div>${link('Edit pieces','categories')}</div>
+ return lead+top+context+
+ `<div class="line total"><div><strong>${items.length} ${items.length===1?'piece':'pieces'} · ${money(total)}</strong><div class="muted">${s.budget!=null?money(+(s.budget-total).toFixed(2))+' left · ':''}Excludes delivery</div></div>${link('Edit brief','brief')}</div>
  ${missing.length?`<p class="notice">I couldn’t include ${missing.join(', ')} within all your limits. ${link('Change pieces','categories')}</p>`:''}
- ${floorView(plan)}
- <div class="${visual?'board':'list'}">${items.map(card).join('')}</div>
- <div class="row gap">${btn('Spend less','cheaper')}${btn('Check my space','measure')}${btn('View bag','bag')}</div>
+ ${s.width&&s.depth&&plan?.blocks.length?'<details class="fit"><summary>View floor plan · '+dims()+'</summary>'+floorView(plan)+'</details>':floorView(plan)}
+ <div class="${visual?'board':'list'}">${items.slice(0,visual?2:1).map(card).join('')}</div>
+ ${items.length>(visual?2:1)?`<details class="rest"><summary>See the other ${items.length-(visual?2:1)} ${items.length-(visual?2:1)===1?'piece':'pieces'}</summary><div class="${visual?'board':'list'}">${items.slice(visual?2:1).map(card).join('')}</div></details>`:''}
+ <div class="row gap">${link('Spend less','cheaper')}${link('Check my space','measure')}</div>
  <p class="muted gap">${quiet} Select a product to see details and visit Next.</p>`;
 }
 const prompts=['Warm neutrals for my bedroom under £100','A modern lamp and a cushion under £75','A sofa for a 170 × 200 cm space, up to £550'];
@@ -147,10 +148,15 @@ function screen(){
 function show(noScroll=false){
  document.querySelectorAll('[data-a=mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===mode)));
  const history=s.log.map(l=>`<p class="previous">${safe(l.bot)}</p><div class="bubble">${safe(l.user)}</div>`).join('');
- const content=screen();
+ const content=screen();const expanded=noScroll?[...$('messages').querySelectorAll('details')].map(d=>d.open):[];
  $('messages').innerHTML=`<div class="timestamp">Today ${s.when}</div>${history}<section class="current">${content}</section>`;
- $('shortcuts').innerHTML=(s.stage==='start'&&mode==='guided'?'':(saved.length?btn('‹ Back','back'):'')+btn('My brief','brief')+btn('Budget','budget')+btn('Style','editStyle')+btn('Space','measure')+btn('Pieces','categories'));
- const view=$('messages').querySelector('.current');checkCards();
+ $('shortcuts').innerHTML=saved.length?link('‹ Back','back')+link('My brief','brief'):'';
+ const view=$('messages').querySelector('.current');view.querySelectorAll('details').forEach((d,i)=>d.open=!!expanded[i]);checkCards();
+ if(!noScroll&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cue=document.createElement('div');cue.className='typing';cue.setAttribute('aria-hidden','true');cue.innerHTML=icon('brand')+'<i></i><i></i><i></i>';view.prepend(cue);
+  view.classList.add('enter');
+  setTimeout(()=>{cue.remove();view.classList.remove('enter')},850)
+ }
  $('announce').textContent=[view.querySelector('.reply')?.textContent,view.querySelector('.total')?.innerText].filter(Boolean).join(' ');
  if(!noScroll){
   const scroll=$('scroll');scroll.scrollTop=0;
@@ -164,7 +170,7 @@ function step(stage,label,patch={}){
  Object.assign(s,{hint:''},patch);
  if(['results','describe','categories'].includes(stage)&&!s.room){s.resume=stage;stage='rooms'}
  s.stage=stage;show();
- if(document.activeElement===document.body)$('scroll').focus({preventScroll:true});
+ if(document.activeElement===document.body&&document.documentElement.matches(':focus-within'))$('scroll').focus({preventScroll:true});
 }
 function changeRoom(newRoom){return newRoom!==s.room&&s.room?{room:newRoom,width:null,depth:null,space:false,want:[],exclude:[],kept:[],prefer:[],chosen:[],photo:'',palette:[],selected:[],hint:'I’ve kept your budget and style and cleared the previous room’s measurements and pieces.'}:{room:newRoom}}
 function setMode(value){
@@ -346,7 +352,7 @@ function action(a,v,el){
  case 'rooms':return step('rooms','Change room',{resume:s.stage==='start'?'start':s.stage==='objects'?'objects':'results'});
  case 'photoRoom':return step('objects',roomNames[v],{room:v});
  case 'room':{
-  const next=s.resume||'results',newRoom=changeRoom(v);
+  const next=s.resume||(s.stage==='start'?'start':'results'),newRoom=changeRoom(v);
   return step(next==='objects'&&newRoom.photo===''?'results':next,roomNames[v],{...newRoom,resume:''});
  }
  case 'describe':return step('describe','Describe my look');
