@@ -657,5 +657,22 @@
       "https://www.gov.uk/government/publications/using-urgency-and-price-reduction-claims-online",
       "https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html"
     ]
+  },
+  {
+    "id": "homeware-inspiration-chat",
+    "title": "Homeware Inspiration Chat",
+    "bucket": "Home inspiration",
+    "description": "Compare guided chat and an editable visual shortlist. Style a room from a brief, an inspiration photo or a measured space.",
+    "path": "/p/homeware-inspiration-chat/",
+    "visible": false,
+    "featured": false,
+    "customerBenefit": "See a coordinated set, its total and floor space before opening each product.",
+    "businessBenefit": "Test fewer chat exits and more orders across home categories.",
+    "risks": "Confirm exact options, image permissions and access. Room plans only check clear rectangles.",
+    "evidenceStatus": "Next UK option snapshot, 23 December 2026. Local chat rules, assisted photo matching and demo bag.",
+    "sources": [
+      "https://www.next.co.uk/edited/newneutrals-home",
+      "https://www.next.co.uk/style/st541215/h13967"
+    ]
   }
 ]

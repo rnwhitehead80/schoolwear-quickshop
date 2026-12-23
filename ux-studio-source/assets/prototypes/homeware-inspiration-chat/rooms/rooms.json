@@ -1,0 +1,222 @@
+[
+  {
+    "file": "living.jpg",
+    "source": "https://www.next.co.uk/edited/newneutrals-home",
+    "url": "https://cms.platform.next/cms2/content/v3/assets/blt95da0c6423440d3a/blt5f0ce31cb030ed2e/69d6ea7aca5dd71d483f4993/1550342.jpg",
+    "width": 1490,
+    "height": 1490,
+    "alt": "A cream sofa and cushions beside an orb lamp, a wooden coffee table and a patterned rug.",
+    "hotspots": [
+      {
+        "item": "cushion",
+        "x": 48,
+        "y": 52
+      },
+      {
+        "item": "sofa",
+        "x": 64,
+        "y": 66
+      },
+      {
+        "item": "lamp",
+        "x": 91,
+        "y": 53
+      },
+      {
+        "item": "side table",
+        "x": 91,
+        "y": 73
+      },
+      {
+        "item": "coffee table",
+        "x": 31,
+        "y": 79
+      },
+      {
+        "item": "rug",
+        "x": 72,
+        "y": 91
+      },
+      {
+        "item": "vase",
+        "x": 26,
+        "y": 72
+      },
+      {
+        "item": "curtains",
+        "x": 55,
+        "y": 26
+      }
+    ]
+  },
+  {
+    "file": "colour.jpg",
+    "source": "https://www.next.co.uk/homeware/next-at-home",
+    "url": "https://cms.platform.next/cms2/content/v3/assets/blt95da0c6423440d3a/blt2ad58d4521197866/69d6c9afca5dd753463f356c/315634.jpg",
+    "width": 1400,
+    "height": 800,
+    "alt": "A red corner sofa with a round coffee table, patterned rug, brass floor lamp and circular mirror.",
+    "hotspots": [
+      {
+        "item": "sofa",
+        "x": 32,
+        "y": 67
+      },
+      {
+        "item": "cushion",
+        "x": 51,
+        "y": 46
+      },
+      {
+        "item": "floor lamp",
+        "x": 10,
+        "y": 11
+      },
+      {
+        "item": "coffee table",
+        "x": 60,
+        "y": 70
+      },
+      {
+        "item": "side table",
+        "x": 17,
+        "y": 63
+      },
+      {
+        "item": "rug",
+        "x": 78,
+        "y": 90
+      },
+      {
+        "item": "mirror",
+        "x": 83,
+        "y": 18
+      }
+    ]
+  },
+  {
+    "file": "bedroom.jpg",
+    "source": "https://www.next.co.uk/edited/newneutrals-home",
+    "url": "https://cms.platform.next/cms2/content/v3/assets/blt95da0c6423440d3a/bltfd6126932bddd980/69d6ea7bca5dd75eca3f4997/1550346.jpg",
+    "width": 1490,
+    "height": 1490,
+    "alt": "A neutral upholstered bed with textured sheets, cushions, a fringed throw and an oak-toned bedside table.",
+    "hotspots": [
+      {
+        "item": "cushion",
+        "x": 76,
+        "y": 39
+      },
+      {
+        "item": "bed",
+        "x": 70,
+        "y": 20
+      },
+      {
+        "item": "bedding",
+        "x": 40,
+        "y": 67
+      },
+      {
+        "item": "throw",
+        "x": 69,
+        "y": 53
+      },
+      {
+        "item": "bedside table",
+        "x": 39,
+        "y": 42
+      },
+      {
+        "item": "rug",
+        "x": 48,
+        "y": 89
+      },
+      {
+        "item": "vase",
+        "x": 38,
+        "y": 33
+      }
+    ]
+  },
+  {
+    "file": "dining.jpg",
+    "source": "https://www.next.co.uk/homeware",
+    "url": "https://cms.platform.next/cms2/content/v3/assets/blt95da0c6423440d3a/blt7c8da80ff25d3417/6afc4aae9c6ec3395befe8b0/UK_LP_Home_2026_Style3_Hero.jpg",
+    "width": 1200,
+    "height": 1200,
+    "alt": "A round wooden dining table with an upholstered corner bench, a linen-toned chair and flowers.",
+    "hotspots": [
+      {
+        "item": "dining chair",
+        "x": 83,
+        "y": 60
+      },
+      {
+        "item": "dining table",
+        "x": 56,
+        "y": 45
+      },
+      {
+        "item": "cushion",
+        "x": 28,
+        "y": 44
+      },
+      {
+        "item": "vase",
+        "x": 73,
+        "y": 37
+      },
+      {
+        "item": "bench",
+        "x": 56,
+        "y": 34
+      }
+    ]
+  },
+  {
+    "file": "hero.jpg",
+    "source": "https://www.next.co.uk/homeware/furniture-favourites",
+    "url": "https://cms.platform.next/cms2/content/v3/assets/blt95da0c6423440d3a/bltad14dbd4430c1a0c/69d6bd4d6a9616f6d58aab2c/166130.jpg",
+    "width": 1400,
+    "height": 731,
+    "alt": "A grey sofa with pale cushions, a black lamp, a round side table and a mirror beside a tall window.",
+    "hotspots": [
+      {
+        "item": "sofa",
+        "x": 44,
+        "y": 67
+      },
+      {
+        "item": "cushion",
+        "x": 52,
+        "y": 51
+      },
+      {
+        "item": "lamp",
+        "x": 14,
+        "y": 38
+      },
+      {
+        "item": "side table",
+        "x": 77,
+        "y": 69
+      },
+      {
+        "item": "rug",
+        "x": 84,
+        "y": 93
+      },
+      {
+        "item": "mirror",
+        "x": 35,
+        "y": 12
+      },
+      {
+        "item": "curtains",
+        "x": 65,
+        "y": 24
+      }
+    ]
+  }
+]

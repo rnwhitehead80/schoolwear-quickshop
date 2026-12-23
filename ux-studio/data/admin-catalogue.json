@@ -543,6 +543,14 @@
       "bucket": "Social landing & PDP",
       "description": "Compare ten black PDP image-overlay messages, hold durations, icon treatment, single/rotation and pause or hide.",
       "path": "/schoolwear-quickshop/ux-studio/p/social-proof-pdp/"
+    },
+    {
+      "archiveReady": true,
+      "id": "homeware-inspiration-chat",
+      "title": "Homeware Inspiration Chat",
+      "bucket": "Home inspiration",
+      "description": "Compare guided chat and an editable visual shortlist. Style a room from a brief, an inspiration photo or a measured space.",
+      "path": "/schoolwear-quickshop/ux-studio/p/homeware-inspiration-chat/"
     }
   ]
 }

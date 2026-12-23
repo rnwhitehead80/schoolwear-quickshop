@@ -342,6 +342,12 @@
       "archiveSha256": "863e4e5df2a2c57b66b6b7aa7d1835aca9e9161def0072cc11276c614408ddd1",
       "savedInChatGPT": true,
       "savedAt": "2026-12-22"
+    },
+    "homeware-inspiration-chat": {
+      "fingerprint": "7119bbf81c74cd640fee526c1537aac84680ac30a36e7e6985bc71dc6d356a33",
+      "archiveSha256": "358335a69e9da310d63c82f32a135dc3bf8b890a802ec6a53d7681d2b7987476",
+      "savedInChatGPT": true,
+      "savedAt": "2026-12-23"
     }
   }
 }
