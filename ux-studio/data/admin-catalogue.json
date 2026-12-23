@@ -519,6 +519,22 @@
       "bucket": "Fit & style",
       "description": "Open a contextual Size Guide from the jeans PDP, then explore measuring, fit and inspiration in one tray.",
       "path": "/schoolwear-quickshop/ux-studio/demo/guide-jeans/"
+    },
+    {
+      "archiveReady": false,
+      "id": "find-my-size-again",
+      "title": "Find my size · Out-of-stock recovery",
+      "bucket": "Innovation",
+      "description": "Keep the chosen size and length when the exact variant is unavailable. Explicitly choose other colours, then recover to a purchasable variant without losing context.",
+      "path": "/schoolwear-quickshop/ux-studio/p/find-my-size-again/"
+    },
+    {
+      "archiveReady": false,
+      "id": "seasons-gift-confidence",
+      "title": "Seasons · Gift with confidence",
+      "bucket": "Reiss & Seasons",
+      "description": "Plan how to give a luxury item using verified included packaging, practical service facts and known limitations alongside the original PDP.",
+      "path": "/schoolwear-quickshop/ux-studio/p/seasons-gift-confidence/"
     }
   ]
 }

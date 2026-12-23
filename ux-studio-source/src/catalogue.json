@@ -601,5 +601,43 @@
       "https://www.next.co.uk/edited/fashion/women/denim-guide",
       "https://zendesk.next.co.uk/hc/en-gb/articles/28403405069073-Women-s-Sizing-Guides"
     ]
+  },
+  {
+    "id": "find-my-size-again",
+    "title": "Find my size · Out-of-stock recovery",
+    "bucket": "Innovation",
+    "description": "Keep the chosen size and length when the exact variant is unavailable. Explicitly choose other colours, then recover to a purchasable variant without losing context.",
+    "path": "/p/find-my-size-again/",
+    "visible": false,
+    "featured": false,
+    "customerBenefit": "Retain the exact size and length while exploring eligible alternatives.",
+    "businessBenefit": "Hypothesis: recover unavailable-variant exits and qualified add-to-bag.",
+    "risks": "Exact-variant stock must be trustworthy; never silently change colour, fit or length. Distinguish pre-orders from physical stock.",
+    "evidenceStatus": "Public Next UK product and help pages rechecked 23 December 2026; stock state simulated.",
+    "sources": [
+      "https://www.next.co.uk/style/su952314/w02532",
+      "https://www.next.co.uk/style/su952314/w10760",
+      "https://zendesk.next.co.uk/hc/en-gb/articles/47877364395025-How-can-I-check-if-you-have-an-item-in-stock",
+      "https://baymard.com/research-articles/handling-out-of-stock-products"
+    ]
+  },
+  {
+    "id": "seasons-gift-confidence",
+    "title": "Seasons · Gift with confidence",
+    "bucket": "Reiss & Seasons",
+    "description": "Plan how to give a luxury item using verified included packaging, practical service facts and known limitations alongside the original PDP.",
+    "path": "/p/seasons-gift-confidence/",
+    "visible": false,
+    "featured": false,
+    "customerBenefit": "Understand what is included, where the item can be delivered and what returns mean for a gift before committing.",
+    "businessBenefit": "Hypothesis: reduce uncertainty and improve qualified gift add-to-bag without promising unavailable services.",
+    "risks": "Confirm seasonal service policies, eligible items, recipient returns and paperwork; do not promise wrapping or price-free receipts.",
+    "evidenceStatus": "Seasons UK product and service pages rechecked 23 December 2026; local gift plan and bag simulated.",
+    "sources": [
+      "https://www.next.co.uk/seasons/style/sv163178/d97410",
+      "https://seasons-help.next.co.uk/hc/en-gb/articles/28860729580689-Delivery-Options",
+      "https://seasons-help.next.co.uk/hc/en-gb/articles/28861425522577-Online-Returns-Policy",
+      "https://www.net-a-porter.com/en-gb/content/help/holiday-orders/"
+    ]
   }
 ]

@@ -1,0 +1,15 @@
+{
+  "retrieved": "2026-12-23",
+  "market": "GB",
+  "data": "Public Next / Seasons product facts rechecked on indexed retailer pages. Stock, bag and gift-plan actions are simulations. Not a real reservation or order. Images from public product/editorial snapshots captured 22 December.",
+  "sources": [
+    "https://www.next.co.uk/style/su952314/w02532",
+    "https://www.next.co.uk/style/su952314/w10760",
+    "https://zendesk.next.co.uk/hc/en-gb/articles/47877364395025-How-can-I-check-if-you-have-an-item-in-stock",
+    "https://baymard.com/research-articles/handling-out-of-stock-products"
+  ],
+  "images": {
+    "black.jpg": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/W02532s.jpg",
+    "brown.jpg": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/W10760s.jpg?im=Resize,width=640"
+  }
+}
