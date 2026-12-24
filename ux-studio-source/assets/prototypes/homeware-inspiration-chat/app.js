@@ -139,6 +139,7 @@ function help(){return reply('Try giving me one detail.','Type a room, a colour,
  prompts.map(t=>btn('“'+t+'”','prompt',t,'sample')).join('')+`<p class="gap">Change your mind at any point. Try “no rugs”, “swap the lamp” or “make it warmer”.</p><div class="row gap">${btn('How to measure','measure')}${btn('Find similar','photo')}${btn('Ask a person','human')}</div>`}
 function screen(){
  if(s.stage==='pair')return pairScreen();
+ if(s.stage==='together')return together();
  if(s.stage==='compare')return compareRoom();
 
  if(s.photo&&s.tone&&s.stage==='anchor'){
@@ -360,6 +361,14 @@ function action(a,v,el){
  const start=$('entry')?.value;
  if($('sheet').open)dismiss();
  switch(a){
+ case 'together':return step('together','Style the example living room together',teamStart());
+ case 'viewTeam':return step('together',v==='partner'?'Open partner preview':v==='joint'?'Review our choices':'Edit my shortlist',{who:v});
+ case 'teamVote':{
+  const [id,choice]=v.split('|'),vote=s.who==='owner'?s.mine:s.theirs;
+  vote[id]=vote[id]===choice?'':choice;
+  show(true);document.querySelector('[data-a="teamVote"][data-v="'+v+'"]')?.focus({preventScroll:true});return;
+ }
+ case 'teamRestart':Object.assign(s,teamStart());return show();
  case 'pair':return beginPair();
  case 'pairSwap':return pairSwap(+v);
  case 'pairPick':return pairPick(v);
@@ -488,6 +497,7 @@ const pairSet=[
  ['409262','ST436745','Sage Green Kit Table Lamp',22],['V55707','SU414701','Sage Green Mini Bobbin Table Lamp',30],['M31229','ST886888','Green Connor Table Lamp',50],
  ['W80849','SU803941','Sage Green Chenille Stripe Cushion',14],['G98067','SU222952','Sage Green Aspen Faux Fur Cushion',18],['V52014','SV003926','Sage Green Herringbone Cushion',16],['G05375','SU593065','Natural Chunky Fringe Velvet Chenille Cushion',20]
 ].map(([id,style,name,price])=>({id,name,price,image:'images/'+id+'.jpg',url:'https://www.next.co.uk/style/'+style.toLowerCase()+'/'+id.toLowerCase()}));
+if(params.get('view')==='together')Object.assign(s,teamStart(),{stage:'together'});
 if(params.get('view')==='pair')Object.assign(s,pairStart(),{stage:'pair'});
 storeView();setMode(mode);
 
@@ -516,7 +526,7 @@ function compareRoom(){
  <div class="line compareBtns"><button data-cut="100">Before</button><button data-cut="46">Compare</button><button data-cut="0">After</button></div>
  <p class="muted">Illustrative room mock-up. Colours and scale may vary. Editing your shortlist won’t change this image.</p>
  <section id="planBox">${planMarkup(pieces)}</section>
- ${btn('Style my space','space','','cta block')}${link('Back to chat','back')}`;
+ ${btn('Review this look together','together','','cta block')}${btn('Style my space','space','','outline block')}${link('Back to chat','back')}`;
 }
 function moveDivider(input,value){
  input.value=value;
@@ -547,7 +557,7 @@ function refreshPlan(a,v){
  box.querySelector('[data-a="'+a+'"]'+(v?'[data-v="'+v+'"]':'')).focus();
 }
 
-function roomDemos(){return s.room==='living'?`<div class="row gap">${btn('Lamp + cushion · £50','pair')}</div>`:''}
+function roomDemos(){return s.room==='living'?`<div class="row gap">${btn('Lamp + cushion · £50','pair')}${btn('Style together','together')}</div>`:''}
 function pairStart(){return {room:'living',budget:50,strict:false,pair:[0,3],pairNote:'',want:['lamp','cushion'],exclude:[],kept:[],photo:'',tone:'',style:'',width:null,depth:null}}
 function beginPair(t){step('pair',t||'A sage green lamp and cushion for £50 in total',pairStart())}
 function pairTotal(){
@@ -576,4 +586,29 @@ function pairPick(v){
  const k=+v,i=k<3?0:1,pair=s.pair.slice();pair[i]=k;
  if(!pairSet[k]||sum(pair.map(n=>pairSet[n]))>50)return;
  step('pair','Choose the '+pairSet[k].name,{pair,pairNote:'I’ve kept the '+(i?'lamp':'cushion')+' and changed the '+(i?'cushion.':'lamp.')});
+}
+
+function teamStart(){
+ return {room:'living',who:'owner',mine:Object.fromEntries(['923136','A78884','W80849','309412'].map(id=>[id,'Yes'])),theirs:{},photo:'',tone:'',budget:null,kept:[],exclude:[],want:[]}
+}
+function together(){
+ const first=s.who==='owner',joint=s.who==='joint',pieces=lookIds.map(id=>byId[id]);
+ const proposed=pieces.filter(p=>s.mine[p.id]==='Yes'),yes=proposed.filter(p=>s.theirs[p.id]==='Yes'),pending=proposed.filter(p=>!s.theirs[p.id]),owned=proposed.filter(p=>s.theirs[p.id]==='Already own'),unsure=proposed.filter(p=>s.theirs[p.id]==='Maybe');
+ const total=joint||!first?sum(yes):sum(proposed),list=first?pieces:proposed;
+ const header=first?reply('Who would you style this room with?','Pick the pieces you like. Then see how your partner could review them.'):joint?reply(yes.length?'Here’s what you both like.':'No shared favourites yet.', 'Only pieces you both chose count towards this total.'):reply('What would you keep?','Your partner picked '+list.length+' pieces. Mark what you like, what needs a chat or what you already own.');
+ const cardFor=p=>{
+ const vote=(first?s.mine:s.theirs)[p.id],choices=first?['Yes','Skip']:['Yes','Maybe','Already own'];
+ return `<article class="teamPiece"><div class="teamProduct">${btn(productImg(p),'detail',p.id,'')}${btn('<b>'+safe(p.name)+'</b><br>'+money(p.price),'detail',p.id,'name')}</div>
+ ${joint?'<b class="decision">'+(vote==='Yes'?'Both like this':vote==='Maybe'?'Discuss together':vote||'Awaiting feedback')+'</b>'+(vote==='Yes'?btn('Quick Buy','quick',p.id,'chip'):''):'<div class="row" role="group" aria-label="'+safe(p.name)+'">'+choices.map(c=>btn(c==='Yes'?(first?'Include':'Love it'):c,'teamVote',p.id+'|'+c,'chip',active(vote===c))).join('')+'</div>'}</article>`
+ };
+ const action=first?btn('Preview as partner','viewTeam','partner','cta block',list.some(p=>s.mine[p.id]==='Yes')?'':'disabled'):joint?btn('Edit partner feedback','viewTeam','partner','outline block'):btn('See our shared edit','viewTeam','joint','cta block');
+ return `<div class="line"><b>${first?'01 · My shortlist':joint?'03 · Shared edit':'02 · Partner preview'}</b>${link('Start over','teamRestart')}</div>${header}
+ ${first?'<img class="teamHero" src="rooms/styled.jpg" alt="Illustrative living room with sage cushion, throw, side table and lamp">':''}
+ <div class="teamSum" role="status"><div class="line"><b>${first?'My shortlist · '+proposed.length:'Both like · '+yes.length}</b><strong>${money(total)}</strong></div>
+ <small>${first?'Choose at least one piece to continue.':'Original '+money(sum(proposed))+' · '+pending.length+' pending · '+unsure.length+' maybe · '+owned.length+' owned'}</small></div>
+ <p class="muted">Demo on one device. No invitation or photo is sent. Prices exclude delivery.</p>
+ ${joint?action:''}
+ ${(joint?[...yes,...unsure,...pending,...owned]:list).map(cardFor).join('')}
+ ${joint?'':action}
+ <div class="line gap">${first?link('Back to chat','back'):link('Edit my shortlist','viewTeam','owner')}${link('Compare room','compare')}</div>`
 }
