@@ -66,3 +66,14 @@ summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:13px;text-decora
 .lookPiece{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid #ddd;text-align:left}
 .lookPiece img{width:64px;height:76px;object-fit:cover}
 .planRow>.line{padding:0 0 12px 2px}.planRow .chip{min-height:40px}#planBox .outline{margin:12px 0}
+
+.pairSummary{padding:14px;background:#f2f5f0;margin:14px 0 4px}
+.pairSummary progress{width:100%;height:8px;accent-color:#415d48;display:block;margin-top:9px}
+.pairItem{display:grid;align-items:center;grid-template-columns:32% 1fr;gap:14px;text-align:left;width:100%;padding:12px 0;border-bottom:1px solid #ddd}
+.pairItem img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pairItem p{margin:5px 0 8px}
+.pairItem small{display:block;margin-top:6px}
+.pickPair:disabled{opacity:1;color:#666}
+.pickPair:disabled small{color:#98331f}
+.pickPair:disabled img{opacity:.55}
+.pickPair:not(:disabled) b{text-decoration:underline}

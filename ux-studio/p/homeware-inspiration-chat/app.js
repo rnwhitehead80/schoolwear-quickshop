@@ -46,7 +46,7 @@ function hero(id){return `<figure class="intro">${roomPic(id)}${btn(`<b>${room()
 const intro=()=>!s.room?reply('Which room shall we style?')+rooms():reply('Hello! Let’s style your '+room().toLowerCase()+'.','Where would you like to start? '+link('Change room','rooms'))+`<div class="choices">
  ${choice('spark','Describe your look','Tell me the mood you have in mind.','describe')}
  ${choice('camera-m-default','Find similar','Find pieces from a photo you love.','photo')}
- ${choice('home','Style my space','Start with your room photo or measurements.','space')}</div>`;
+ ${choice('home','Style my space','Start with your room photo or measurements.','space')}</div>`+roomDemos();
 const lookOptions=()=>`<div class="styles">${[['living','natural'],['hero','modern'],['colour','colourful']].map(([file,style])=>btn(roomPic(file)+styleNames[style],'style',style,'styleOption')).join('')}</div>`;
 function describe(){
  return reply('What would you like the room to feel like?','Try “A cosy reading corner under £500”. Or pick a look to get started.')+lookOptions()+`<div class="row gap">${btn('Surprise me','style','any')}${btn('Show me ideas','results')}</div>`;
@@ -138,6 +138,7 @@ const prompts=['Warm neutrals for my bedroom under £100','A modern lamp and a c
 function help(){return reply('Try giving me one detail.','Type a room, a colour, a budget or a clear floor size. Tap an example to see it work.')+
  prompts.map(t=>btn('“'+t+'”','prompt',t,'sample')).join('')+`<p class="gap">Change your mind at any point. Try “no rugs”, “swap the lamp” or “make it warmer”.</p><div class="row gap">${btn('How to measure','measure')}${btn('Find similar','photo')}${btn('Ask a person','human')}</div>`}
 function screen(){
+ if(s.stage==='pair')return pairScreen();
  if(s.stage==='compare')return compareRoom();
 
  if(s.photo&&s.tone&&s.stage==='anchor'){
@@ -310,6 +311,11 @@ function human(){
 }
 function say(t){
  t=t.trim();if(!t)return;
+ if(s.stage==='pair'&&!/start again|reset|exit|back/i.test(t)){
+  if(/swap|replace|change|another|different/i.test(t)&&/lamp|cushion/i.test(t))return pairSwap(/lamp/i.test(t)?0:1);
+  return step('pair',t,{pairNote:/total|left|cost|much/i.test(t)?pairTotal():'This example has a £50 limit. Try “Swap the lamp” or “Swap the cushion”.'});
+ }
+ if(/lamp/i.test(t)&&/cushion/i.test(t)&&/\b50\b/.test(t)&&!/under|less than/i.test(t))return beginPair(t);
  const {intent,target,...p}=parseBrief(s.tone?t.replace(/luxurious|luxury|hotel chic/ig,'warm neutrals').replace(/less busy|more minimal/ig,'modern'):t,s);
  if(s.tone&&p.exclude)p.want=(p.want||s.want).filter(k=>!p.exclude.includes(k));
  if(s.stage==='measure'&&s.width&&!s.depth&&p.width&&!p.depth&&!/wide|width|across/i.test(t)){p.depth=p.width;delete p.width}
@@ -354,6 +360,11 @@ function action(a,v,el){
  const start=$('entry')?.value;
  if($('sheet').open)dismiss();
  switch(a){
+ case 'pair':return beginPair();
+ case 'pairSwap':return pairSwap(+v);
+ case 'pairPick':return pairPick(v);
+ case 'pairReset':return beginPair();
+ case 'pairExit':return reset();
  case 'planMode':staging=!staging;return refreshPlan('planMode');
  case 'deferPiece':later.has(v)?later.delete(v):later.add(v);return refreshPlan(a,v);
  case 'undoPlan':later.clear();return refreshPlan('planMode');
@@ -473,6 +484,11 @@ async function checkCards(){
 const later=new Set();let staging=params.get('plan')==='stages';
 const lookIds=['923136','A78884','W80849','309412'];
 if(staging||params.get('view')==='room')s.stage='compare';
+const pairSet=[
+ ['409262','ST436745','Sage Green Kit Table Lamp',22],['V55707','SU414701','Sage Green Mini Bobbin Table Lamp',30],['M31229','ST886888','Green Connor Table Lamp',50],
+ ['W80849','SU803941','Sage Green Chenille Stripe Cushion',14],['G98067','SU222952','Sage Green Aspen Faux Fur Cushion',18],['V52014','SV003926','Sage Green Herringbone Cushion',16],['G05375','SU593065','Natural Chunky Fringe Velvet Chenille Cushion',20]
+].map(([id,style,name,price])=>({id,name,price,image:'images/'+id+'.jpg',url:'https://www.next.co.uk/style/'+style.toLowerCase()+'/'+id.toLowerCase()}));
+if(params.get('view')==='pair')Object.assign(s,pairStart(),{stage:'pair'});
 storeView();setMode(mode);
 
 
@@ -529,4 +545,35 @@ function planMarkup(pieces){
 function refreshPlan(a,v){
  const box=$('planBox');box.innerHTML=planMarkup(lookIds.map(id=>byId[id]));
  box.querySelector('[data-a="'+a+'"]'+(v?'[data-v="'+v+'"]':'')).focus();
+}
+
+function roomDemos(){return s.room==='living'?`<div class="row gap">${btn('Lamp + cushion · £50','pair')}</div>`:''}
+function pairStart(){return {room:'living',budget:50,strict:false,pair:[0,3],pairNote:'',want:['lamp','cushion'],exclude:[],kept:[],photo:'',tone:'',style:'',width:null,depth:null}}
+function beginPair(t){step('pair',t||'A sage green lamp and cushion for £50 in total',pairStart())}
+function pairTotal(){
+ const total=sum(s.pair.map(i=>pairSet[i]));
+ return money(total)+' for both. '+(total===50?'That’s your full £50 budget.':money(50-total)+' left before delivery.');
+}
+function pairScreen(){
+ const items=s.pair.map(i=>pairSet[i]),total=sum(items);
+ return (!s.log.length?'<div class="bubble">I’d like a sage green table lamp and cushion for my living room. £50 for both.</div>':'')+
+ reply(s.pairNote||'I’d pair these two in sage green.',s.pairNote===pairTotal()?'':pairTotal())+
+ `<div class="pairSummary" role="status"><div class="line"><b>${money(total)} of £50</b><b>${money(50-total)} left</b></div><progress max="50" value="${total}" aria-label="Pounds spent"></progress></div>
+ ${items.map((p,i)=>`<article class="pairItem"><a href="${p.url}" target="_blank" rel="noopener">${productImg(p)}</a><div><a href="${p.url}" target="_blank" rel="noopener"><b>${p.name} ↗</b></a><p>${money(p.price)}</p>${btn('Swap '+(i?'cushion':'lamp'),'pairSwap',i)}</div></article>`).join('')}
+ <p class="muted gap">UK demo prices · 24 Dec 2026 · Delivery excluded. Check current price and availability on Next.</p>
+ <div class="line gap">${link('Original pair','pairReset')}${link('Other room ideas','pairExit')}</div>`
+}
+function pairSwap(i){
+ const other=pairSet[s.pair[1-i]],limit=50-other.price;
+ sheet(i?'Swap cushion':'Swap lamp',`<p>Keeping the ${i?'lamp':'cushion'} at ${money(other.price)} leaves <b>${money(limit)}</b> for your ${i?'cushion':'lamp'}.</p>
+ ${pairSet.map((p,k)=>{
+ if((k<3)!==(i===0)||k===s.pair[i])return '';
+ const left=limit-p.price;
+ return btn(productImg(p)+'<span><b>'+p.name+' · '+money(p.price)+'</b><small>'+money(other.price+p.price)+' together · '+money(Math.abs(left))+(left<0?' over budget':' left')+'</small></span>','pairPick',k,'pairItem pickPair',left<0?'disabled':'')
+ }).join('')}${btn('Keep current pair','dismiss','','outline block')}`);
+}
+function pairPick(v){
+ const k=+v,i=k<3?0:1,pair=s.pair.slice();pair[i]=k;
+ if(!pairSet[k]||sum(pair.map(n=>pairSet[n]))>50)return;
+ step('pair','Choose the '+pairSet[k].name,{pair,pairNote:'I’ve kept the '+(i?'lamp':'cushion')+' and changed the '+(i?'cushion.':'lamp.')});
 }
