@@ -40,7 +40,7 @@ function sheet(title,content){
 }
 function dismiss(){++latest;$('sheet').close()}
 function dropImage(){s.tone='';for(const prev of saved){prev.tone='';if(['mood','anchor'].includes(prev.stage))prev.stage='space'}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';s.photo='';s.palette=[];s.selected=[];s.prefer=[];for(const prev of saved){prev.photo='';prev.palette=[];prev.selected=[];prev.prefer=[];if(prev.stage==='objects')prev.stage='photo'}}
-function reset(){dropImage();saved=[];s=blank();$('ask').value='';show()}
+function reset(){later.clear();dropImage();saved=[];s=blank();$('ask').value='';show()}
 function rooms(a='room'){return `<div class="row">${Object.entries(roomNames).map(([id,n])=>btn(n,a,id,'chip',active(s.room===id))).join('')}</div>`}
 function hero(id){return `<figure class="intro">${roomPic(id)}${btn(`<b>${room()}</b><span>Change</span>`,'rooms','','change')}</figure>`}
 const intro=()=>!s.room?reply('Which room shall we style?')+rooms():reply('Hello! Let’s style your '+room().toLowerCase()+'.','Where would you like to start? '+link('Change room','rooms'))+`<div class="choices">
@@ -354,6 +354,9 @@ function action(a,v,el){
  const start=$('entry')?.value;
  if($('sheet').open)dismiss();
  switch(a){
+ case 'planMode':staging=!staging;return refreshPlan('planMode');
+ case 'deferPiece':later.has(v)?later.delete(v):later.add(v);return refreshPlan(a,v);
+ case 'undoPlan':later.clear();return refreshPlan('planMode');
  case 'compare':return step('compare','See the before and after');
  case 'sampleRoom':return sampleRoom();
  case 'direction':return step(s.budget==null?'budget':'results',styleNames[v],{style:v,chosen:[],prefer:[],colour:'',cheap:false});
@@ -467,8 +470,9 @@ async function checkCards(){
  }
 }
 
+const later=new Set();let staging=params.get('plan')==='stages';
 const lookIds=['923136','A78884','W80849','309412'];
-if(params.get('view')==='room')s.stage='compare';
+if(staging||params.get('view')==='room')s.stage='compare';
 storeView();setMode(mode);
 
 
@@ -495,9 +499,7 @@ function compareRoom(){
  </figure>
  <div class="line compareBtns"><button data-cut="100">Before</button><button data-cut="46">Compare</button><button data-cut="0">After</button></div>
  <p class="muted">Illustrative room mock-up. Colours and scale may vary. Editing your shortlist won’t change this image.</p>
- <div class="line gap"><strong>Shop the look</strong><b>${money(sum(pieces))}</b></div>
- <p class="muted">4 pieces · Excludes delivery</p>
- <div class="shopExample">${pieces.map(p=>btn(productImg(p)+'<span>'+safe(p.name)+'</span><b>'+money(p.price)+'</b>','detail',p.id,'lookPiece')).join('')}</div>
+ <section id="planBox">${planMarkup(pieces)}</section>
  ${btn('Style my space','space','','cta block')}${link('Back to chat','back')}`;
 }
 function moveDivider(input,value){
@@ -510,3 +512,21 @@ function moveDivider(input,value){
 }
 document.addEventListener('input',e=>{if(e.target.matches('.reveal input'))moveDivider(e.target,+e.target.value)});
 document.addEventListener('click',e=>{if(e.target.matches('[data-cut]'))moveDivider(document.querySelector('.reveal input'),+e.target.dataset.cut)});
+
+function planMarkup(pieces){
+ const now=pieces.filter(p=>!later.has(p.id)),next=pieces.filter(p=>later.has(p.id));
+ const row=p=>`<div class="planRow">${btn(productImg(p)+'<span>'+safe(p.name)+'</span><b>'+money(p.price)+'</b>','detail',p.id,'lookPiece')}
+ ${staging?'<div class="line">'+btn(later.has(p.id)?'Move to now':'Keep for later','deferPiece',p.id,'link','aria-label="'+(later.has(p.id)?'Move to now':'Keep for later')+': '+safe(p.name)+'"')+(later.has(p.id)?'':btn('Quick Buy','quick',p.id,'chip'))+'</div>':''}</div>`;
+ return `<div class="line gap"><strong>Shop the look</strong><b>${money(sum(pieces))}</b></div>
+ <p class="muted">4 pieces · Saved prices · Excludes delivery</p>
+ ${btn(staging?'Show full list':'Shop in stages','planMode','','outline block gap',active(staging))}
+ ${staging?`<div class="split" role="status"><div class="line"><strong>Now · ${now.length}</strong><b>${money(sum(now))}</b></div><div class="line"><span>Later · ${next.length}</span><span>${money(sum(next))}</span></div></div>
+ <p class="muted">This plan lasts until you refresh or restart. Items aren’t reserved. Quick Buy checks price and stock.</p>
+ ${!now.length?'<p class="notice">All four pieces are in Later. Move one back to shop it.</p>':''}`:''}
+ <div class="shopExample">${(staging?now:pieces).map(row).join('')}</div>
+ ${staging&&next.length?`<div class="line gap"><b>Later</b>${link('Move all to now','undoPlan')}</div>${next.map(row).join('')}`:''}`;
+}
+function refreshPlan(a,v){
+ const box=$('planBox');box.innerHTML=planMarkup(lookIds.map(id=>byId[id]));
+ box.querySelector('[data-a="'+a+'"]'+(v?'[data-v="'+v+'"]':'')).focus();
+}

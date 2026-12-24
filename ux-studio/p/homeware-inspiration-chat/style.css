@@ -65,3 +65,4 @@ summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:13px;text-decora
 .shopExample{margin:8px 0}
 .lookPiece{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid #ddd;text-align:left}
 .lookPiece img{width:64px;height:76px;object-fit:cover}
+.planRow>.line{padding:0 0 12px 2px}.planRow .chip{min-height:40px}#planBox .outline{margin:12px 0}
