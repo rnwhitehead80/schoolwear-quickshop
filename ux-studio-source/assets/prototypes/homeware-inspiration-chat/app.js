@@ -139,7 +139,7 @@ function help(){return reply('Try giving me one detail.','Type a room, a colour,
  prompts.map(t=>btn('“'+t+'”','prompt',t,'sample')).join('')+`<p class="gap">Change your mind at any point. Try “no rugs”, “swap the lamp” or “make it warmer”.</p><div class="row gap">${btn('How to measure','measure')}${btn('Find similar','photo')}${btn('Ask a person','human')}</div>`}
 function screen(){
  if(s.stage==='pair')return pairScreen();
- if(s.stage==='together')return together();
+ if(s.stage==='together')return review?liveRoom():together();
  if(s.stage==='compare')return compareRoom();
 
  if(s.photo&&s.tone&&s.stage==='anchor'){
@@ -166,7 +166,9 @@ function show(noScroll=false){
  const history=s.log.map(l=>`<p class="previous">${safe(l.bot)}</p><div class="bubble">${safe(l.user)}</div>`).join('');
  const content=screen();const expanded=noScroll?[...$('messages').querySelectorAll('details')].map(d=>d.open):[];
  $('messages').innerHTML=`<div class="timestamp">Today ${s.when}</div>${history}<section class="current">${content}</section>`;
- $('shortcuts').innerHTML=saved.length?link('‹ Back','back')+link('My brief','brief'):'';
+ $('composer').hidden=!!(review&&s.stage==='together');
+ $('composer').style.display=$('composer').hidden?'none':'';
+ $('shortcuts').innerHTML=review&&s.stage==='together'?link('Check for updates','checkRoom'):saved.length?link('‹ Back','back')+link('My brief','brief'):'';
  const view=$('messages').querySelector('.current');view.querySelectorAll('details').forEach((d,i)=>d.open=!!expanded[i]);checkCards();
  if(!noScroll&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const cue=document.createElement('div');cue.className='typing';cue.setAttribute('aria-hidden','true');cue.innerHTML=icon('brand')+'<i></i><i></i><i></i>';view.prepend(cue);
@@ -311,6 +313,7 @@ function human(){
  ${btn('Copy brief','copy','','cta block')}<a class="outline block" target="_blank" rel="noopener noreferrer" href="https://zendesk.next.co.uk/hc/en-gb/articles/4408457874961-Contact-Us">Contact Next ↗</a>`);
 }
 function say(t){
+ if(review&&s.stage==='together'){if(/back|exit|leave/i.test(t))return reset();return syncReview()}
  t=t.trim();if(!t)return;
  if(s.stage==='pair'&&!/start again|reset|exit|back/i.test(t)){
   if(/swap|replace|change|another|different/i.test(t)&&/lamp|cushion/i.test(t))return pairSwap(/lamp/i.test(t)?0:1);
@@ -361,6 +364,13 @@ function action(a,v,el){
  const start=$('entry')?.value;
  if($('sheet').open)dismiss();
  switch(a){
+ case 'makeRoom':return createReview(el);
+ case 'liveVote':return castVote(v);
+ case 'copyRoom':return copyReview();
+ case 'checkRoom':return syncReview();
+ case 'endRoom':return sheet('End voting?', '<p>This removes the votes and turns off the link for both devices.</p>'+btn('End voting','confirmEnd','','cta block')+btn('Cancel','dismiss','','outline block'));
+ case 'confirmEnd':return syncReview('stop');
+ case 'leaveReview':review=null;history.replaceState(null,'',location.pathname+'?view=together');return reset();
  case 'together':return step('together','Style the example living room together',teamStart());
  case 'viewTeam':return step('together',v==='partner'?'Open partner preview':v==='joint'?'Review our choices':'Edit my shortlist',{who:v});
  case 'teamVote':{
@@ -497,9 +507,17 @@ const pairSet=[
  ['409262','ST436745','Sage Green Kit Table Lamp',22],['V55707','SU414701','Sage Green Mini Bobbin Table Lamp',30],['M31229','ST886888','Green Connor Table Lamp',50],
  ['W80849','SU803941','Sage Green Chenille Stripe Cushion',14],['G98067','SU222952','Sage Green Aspen Faux Fur Cushion',18],['V52014','SV003926','Sage Green Herringbone Cushion',16],['G05375','SU593065','Natural Chunky Fringe Velvet Chenille Cushion',20]
 ].map(([id,style,name,price])=>({id,name,price,image:'images/'+id+'.jpg',url:'https://www.next.co.uk/style/'+style.toLowerCase()+'/'+id.toLowerCase()}));
+const roomBase='https://next-ux-prototypes.vercel.app/prototypes/p/homeware-inspiration-chat/?view=together';
+let review=null,creating=false;
+const invite=location.hash.match(/^#vote=([a-f0-9]{48})[.]([a-f0-9]{48})$/);
+if(invite)review={id:invite[1],key:invite[2]};
+else if(params.get('view')==='together'){try{review=JSON.parse(sessionStorage.getItem('homeReviewV1'))}catch{}}
 if(params.get('view')==='together')Object.assign(s,teamStart(),{stage:'together'});
 if(params.get('view')==='pair')Object.assign(s,pairStart(),{stage:'pair'});
 storeView();setMode(mode);
+if(review)syncReview();
+setInterval(()=>{if(review&&!review.ended&&s.stage==='together'&&!document.hidden)syncReview()},3500);
+document.addEventListener('visibilitychange',()=>{if(review&&!document.hidden&&!review.ended)syncReview()});
 
 
 function snapshot(big){
@@ -606,9 +624,88 @@ function together(){
  ${first?'<img class="teamHero" src="rooms/styled.jpg" alt="Illustrative living room with sage cushion, throw, side table and lamp">':''}
  <div class="teamSum" role="status"><div class="line"><b>${first?'My shortlist · '+proposed.length:'Both like · '+yes.length}</b><strong>${money(total)}</strong></div>
  <small>${first?'Choose at least one piece to continue.':'Original '+money(sum(proposed))+' · '+pending.length+' pending · '+unsure.length+' maybe · '+owned.length+' owned'}</small></div>
- <p class="muted">Demo on one device. No invitation or photo is sent. Prices exclude delivery.</p>
+ ${first?liveEntry(proposed.length):'<p class="muted">One-device preview · Prices exclude delivery.</p>'}
  ${joint?action:''}
  ${(joint?[...yes,...unsure,...pending,...owned]:list).map(cardFor).join('')}
  ${joint?'':action}
  <div class="line gap">${first?link('Back to chat','back'):link('Edit my shortlist','viewTeam','owner')}${link('Compare room','compare')}</div>`
+}
+
+function liveEntry(count){
+ if(!['next-ux-prototypes.vercel.app','localhost','127.0.0.1'].includes(location.hostname))return '<a class="outline block" href="'+roomBase+'">Open live voting on Vercel</a>';
+ return `<div class="invitePanel">${btn('Create voting link','makeRoom','','cta block',count?'':'disabled')}<small>Share a fixed shortlist with one person for 24 hours. Anyone with the link can change the same votes. No chat or room photo is shared.</small><div role="status" id="syncNote"></div></div>`
+}
+async function callRoom(payload){
+ const r=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(12000)});
+ const x=await r.json();
+ if(!r.ok)throw Object.assign(Error(x.error||'Votes changed. Please retry.'),{status:r.status});
+ return x
+}
+function note(t){if($('syncNote'))$('syncNote').textContent=t}
+async function createReview(el){
+ if(creating||review)return;
+ creating=true;el.disabled=true;note('Creating a private link…');
+ try{
+ const x=await callRoom({action:'create',items:lookIds.filter(id=>s.mine[id]==='Yes')});
+ review={id:x.id,key:x.owner,guest:x.guest,state:x.state};
+ try{sessionStorage.setItem('homeReviewV1',JSON.stringify({id:x.id,key:x.owner,guest:x.guest}))}catch{}
+ history.replaceState(null,'',location.pathname+'?view=together');
+ s.stage='together';show();
+ }catch{note('Couldn’t create a link. Please try again.');el.disabled=false}finally{creating=false}
+}
+function voteURL(){return roomBase+'#vote='+review.id+'.'+review.guest}
+async function copyReview(){
+ const input=$('voteURL');
+ try{await navigator.clipboard.writeText(voteURL());note('Voting link copied. Send it to one reviewer.')}
+ catch{input.focus();input.select();note('Copy the selected voting link.')}
+}
+function liveRoom(){
+ const owner=!!review.guest;
+ if(review.ended)return reply('Voting has ended.','This link is no longer active.')+btn('Start again','leaveReview');
+ if(!review.state)return reply('Opening your shared room…')+'<p role="status" id="syncNote"></p>'+btn('Retry','checkRoom');
+ const {items,votes,expires}=review.state;
+ const chosen=items.filter(id=>votes[id]==='Yes'),answered=items.filter(id=>votes[id]);
+ return reply(owner?'Your shared room':'Help choose the look',owner?'Send the voting link and keep this tab open. Your shortlist stays unchanged.':'Tap a choice for each piece. Your feedback goes straight to the person who shared this room.')+
+ (owner?`<div class="invitePanel"><label>Voting link for one reviewer<input id="voteURL" class="field" readonly value="${safe(voteURL())}"></label>${btn('Copy voting link','copyRoom','','cta block')}<small>Anyone with this link can edit the same votes.</small></div>`:'')+
+ `<div id="syncNote" class="muted gap" role="status">Connected · Updates every few seconds</div>
+ <div class="teamSum" role="status"><div class="line"><b>${answered.length} of ${items.length} reviewed</b><strong>${money(sum(chosen.map(id=>byId[id])))}</strong></div>
+ <small>${chosen.length} agreed · Original ${money(sum(items.map(id=>byId[id])))} · Excludes delivery</small></div>
+ ${items.map(id=>{const p=byId[id],v=votes[id];return `<article class="teamPiece"><div class="teamProduct">${btn(productImg(p),'detail',id,'')}${btn('<b>'+safe(p.name)+'</b><br>'+money(p.price),'detail',id,'name')}</div>
+ ${owner?'<b class="decision">'+(v==='Yes'?'♥ Love it':v||'Waiting for feedback')+'</b>':'<div class="row" role="group" aria-label="'+safe(p.name)+'">'+['Yes','Maybe','Already own'].map(c=>btn(c==='Yes'?'Love it':c,'liveVote',id+'|'+c,'chip',active(v===c))).join('')+'</div>'}</article>`}).join('')}
+ <p class="muted gap">Voting ends ${new Date(expires).toLocaleString('en-GB')} local time. Demo prices only.</p>${owner?btn('End voting','endRoom','','outline block'):''}`
+}
+async function castVote(v){
+ const [item,vote]=v.split('|');
+ await syncReview('vote',{item,vote:review.state.votes[item]===vote?'':vote,version:review.state.version},v)
+}
+async function syncReview(action='read',extra={},focus){
+ const session=review;
+ if(!session||session.ended)return;
+ if(session.busy){if(action!=='read'){await session.busy;if(session===review&&!session.ended)return syncReview(action,extra,focus)}return}
+ if(action!=='read')note(action==='vote'?'Saving…':'Ending review…');
+ session.busy=(async()=>{
+ try{
+ const {state}=await callRoom({action,id:session.id,key:session.key,...extra});
+ if(session!==review)return;
+ const old=session.state,changed=old?.version!==state.version;
+ session.state=state;
+ if(s.stage!=='together')return;
+ if(changed){
+ const y=$('scroll').scrollTop;
+ const restore=focus||document.activeElement?.dataset?.v;
+ show(true);$('scroll').scrollTop=y;
+ if(restore)Array.from(document.querySelectorAll('[data-a="liveVote"]')).find(b=>b.dataset.v===restore)?.focus({preventScroll:true});
+ const id=state.items.find(k=>old?.votes[k]!==state.votes[k]);
+ note(action==='vote'?'Vote saved · Your partner can see your choice.':id&&old?'Updated · '+byId[id].category+' — '+(state.votes[id]==='Yes'?'Love it':state.votes[id]||'Vote removed'):'Connected · Updates every few seconds');
+ }else if(session.failed)note('Reconnected · Up to date');
+ session.failed=false;
+ }catch(e){
+ if(review!==session)return;
+ if([403,404,410].includes(e.status)){
+ session.ended=true;if(session.guest)try{sessionStorage.removeItem('homeReviewV1')}catch{}
+ if(s.stage==='together')show();
+ }else{session.failed=true;note(action==='read'?'Connection interrupted. Retrying…':action==='stop'?'Unable to confirm closure. Please retry.':'Vote not confirmed. Check your selection and retry.')}
+ }finally{session.busy=null}
+ })();
+ await session.busy
 }
