@@ -78,7 +78,7 @@ function photos(own){
  <details class="gap"><summary>Try an example room</summary><div class="photoGrid gap">${[['living','Soft neutrals'],['colour','Bold accents'],['bedroom','Layered bedding'],['dining','Natural dining']].map(([id,n])=>btn(roomPic(id)+n,'scene',id,'')).join('')}</div></details>`;
 }
 const spots={living:[['lamp',91,53],['cushion',48,52],['table',31,79],['rug',72,91],['vase',26,72],['sofa',64,66]],colour:[['sofa',32,67],['cushion',51,46],['table',60,70],['rug',78,90],['mirror',83,18]],bedroom:[['bedding',40,67],['cushion',76,39],['throw',69,53],['bedside table',39,42],['vase',38,33]],dining:[['dining chair',83,60],['dining table',56,45],['vase',73,37]]};
-const prefer={living:['791772','G05375','479456','191429','653838'],colour:['Y24370','191286','G55748','K80111'],bedroom:['309412','G05375'],dining:['E26637','181201','191429']};
+const prefer={living:['791772','G05375','479456','191429','653838'],colour:['Y24370','191286','G55748','K80111'],bedroom:['N76008','G05375'],dining:['E26637','181201','191429']};
 function imageChoice(){
  const custom=s.photo==='custom',tags=spots[s.photo]||[];
  const pic=custom?`<img src="${safe(objectUrl)}" style="max-height:240px;object-fit:contain" alt="Your local photo">`:roomPic(s.photo);
@@ -501,7 +501,7 @@ async function checkCards(){
 }
 
 const later=new Set();let staging=params.get('plan')==='stages';
-const lookIds=['923136','A78884','W80849','309412'];
+const lookIds=['923136','A78884','W80849','N76008'];
 if(staging||params.get('view')==='room')s.stage='compare';
 const pairSet=[
  ['409262','ST436745','Sage Green Kit Table Lamp',22],['V55707','SU414701','Sage Green Mini Bobbin Table Lamp',30],['M31229','ST886888','Green Connor Table Lamp',50],
@@ -536,7 +536,7 @@ function compareRoom(){
  return reply('Same sofa, a softer look','Drag the divider to see what changes with four new pieces.')+`
  <figure class="reveal" style="--cut:46%">
  <img src="rooms/living.jpg" alt="Before, neutral sofa with a pink cushion and turned wooden side table">
- <img class="styledRoom" src="rooms/styled.jpg" alt="After, a sage striped cushion, biscuit throw, oak effect side table and gold lamp">
+ <img class="styledRoom" src="rooms/styled.jpg" alt="After, a sage striped cushion, plain mink-brown throw, oak effect side table and gold lamp">
  <span class="beforeLabel">Before</span><span class="afterLabel">After</span>
  <div class="divider"><span>‹ &nbsp; ›</span></div>
  <input type="range" min="0" max="100" value="46" aria-label="Compare rooms, move left for the styled room" aria-valuetext="54% after">
@@ -607,7 +607,7 @@ function pairPick(v){
 }
 
 function teamStart(){
- return {room:'living',who:'owner',mine:Object.fromEntries(['923136','A78884','W80849','309412'].map(id=>[id,'Yes'])),theirs:{},photo:'',tone:'',budget:null,kept:[],exclude:[],want:[]}
+ return {room:'living',who:'owner',mine:Object.fromEntries(lookIds.map(id=>[id,'Yes'])),theirs:{},photo:'',tone:'',budget:null,kept:[],exclude:[],want:[]}
 }
 function together(){
  const first=s.who==='owner',joint=s.who==='joint',pieces=lookIds.map(id=>byId[id]);

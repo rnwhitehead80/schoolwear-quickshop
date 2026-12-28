@@ -124,8 +124,7 @@
       "bedroom"
     ],
     "styles": [
-      "natural",
-      "modern"
+      "colourful"
     ],
     "width": 130.0,
     "depth": 150.0,
@@ -133,8 +132,35 @@
     "dimensions": "130 × 150 cm",
     "option": "130 × 150 cm",
     "optionId": "26",
-    "detail": "A small natural fleece layer to drape over an armchair or the end of a bed.",
+    "detail": "A soft fleece throw with a printed biscuit-character pattern.",
     "checked": "2026-12-23"
+  },
+  {
+    "id": "N76008",
+    "name": "Mink Brown Plush Fleece Throw",
+    "category": "throw",
+    "colour": "Mink Brown",
+    "price": 12,
+    "stock": "In stock",
+    "inStock": true,
+    "url": "https://www.next.co.uk/style/su259155/n76008",
+    "image": "images/N76008.jpg",
+    "rooms": [
+      "living",
+      "bedroom"
+    ],
+    "styles": [
+      "natural",
+      "modern"
+    ],
+    "width": 125.0,
+    "depth": 160.0,
+    "height": null,
+    "dimensions": "125 × 160 cm",
+    "option": "125 × 160 cm",
+    "optionId": "89",
+    "detail": "A plain, soft mink-brown plush fleece throw for a sofa or bed.",
+    "checked": "2026-12-28"
   },
   {
     "id": "479456",
