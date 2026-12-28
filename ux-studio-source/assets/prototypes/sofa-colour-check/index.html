@@ -1,0 +1,33 @@
+<!doctype html><html lang="en-GB" data-theme="Next_Revision"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Against my sofa</title>
+<link rel="stylesheet" href="../../assets/themes.css"><link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:var(--grey-100);color:var(--text-primary);font:var(--global-body-1-font-size)/1.5 var(--global-body-1-font-family),sans-serif}main{margin:auto;max-width:520px;background:var(--background-paper);min-height:100vh;padding:0 20px 24px}header,footer,.row,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:63px;border-bottom:1px solid var(--grey-200)}header strong{font:500 23px var(--global-h1-font-family);letter-spacing:5px}h1,h2{font:var(--global-h1-font-weight) var(--global-h1-font-size)/1.4 var(--global-h1-font-family);margin:17px 0 10px}h2{font-size:var(--global-h2-font-size)}button,a{font:inherit;color:inherit;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;justify-content:center}button{border:1px solid var(--grey-400);background:var(--background-paper);padding:8px 12px;border-radius:var(--global-button-large-border-radius)}button[aria-pressed=true]{border:2px solid var(--primary-main);padding:7px 11px;background:var(--grey-100);font-weight:600}button.link{background:none;border:0;text-decoration:underline;padding:0}.cta{width:100%;background:var(--components-button-contained-primary-enabled-background-color);color:var(--components-button-contained-primary-enabled-contrast-text-color);font:var(--component-button-large-font-weight) var(--component-button-large-font-size) var(--component-button-large-font-family);letter-spacing:var(--component-button-large-letter-spacing);text-transform:var(--component-button-large-text-transform);border:none;margin:14px 0 6px;min-height:49px}.options{display:flex;gap:8px;flex-wrap:wrap}.options>*{flex:1;white-space:nowrap}img{display:block;object-fit:cover;max-width:100%}.panel,aside{background:var(--grey-100);padding:14px;margin-top:14px}footer{border-top:1px solid var(--grey-300);margin-top:20px;padding-top:14px}small,footer,aside{font-size:var(--global-body-2-font-size)}p{margin:8px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--interactive-focus-default-outline-color);outline-offset:2px}summary{cursor:pointer;padding:14px 0}.pair>*{width:calc(50% - 6px)}.product{display:flex;align-items:center;gap:14px;margin:12px 0}.product img{width:76px;height:92px}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-top:18px}.hero{width:calc(100% + 40px);max-width:none;margin:0 -20px;height:clamp(240px,41vh,440px);object-position:center 32%}section:empty{display:none}section{border-left:3px solid var(--primary-main);padding:8px 12px;margin:10px 0;background:var(--grey-100)}[hidden]{display:none!important}label{display:flex;align-items:center;min-height:46px}input{accent-color:var(--primary-main);width:20px;height:20px;margin:0 10px 0 0}
+</style>
+<main><header><img width="80" alt="Next" src="../../assets/optimisation-next-logo.svg"><small>UK &nbsp; / &nbsp; Demo</small><button class="link" onclick="location.reload()">Reset</button></header>
+<div class="eyebrow">From your post &nbsp; / &nbsp; Home</div>
+<h1>See it against your sofa</h1>
+<p>Compare the stripe you opened with velvet, against a colour close to your upholstery.</p>
+<div id="sw" class="options"><button onclick="tone(0)">Oat</button><button onclick="tone(1)">Slate</button><button onclick="tone(2)">Clay</button></div>
+<div class="pair" style="padding:22px 14px;margin:14px -20px 0" id="board">
+<img src="../homeware-inspiration-chat/images/W80849.jpg" alt="Sage green and ivory stripe cushion"><img src="../homeware-inspiration-chat/images/K80111.jpg" alt="Dark green velvet cushion with contrast piping"></div>
+<p><small>Illustrative background only. Screen colours and lighting vary.</small></p>
+<div id="fabrics" class="pair"><button onclick="selectItem(0)">Sage stripe · £14</button><button onclick="selectItem(1)">Dark velvet · £10</button></div>
+<div class="row"><h2 id="name"></h2><button class="link" onclick="selectItem(0)">Original</button></div>
+<p>50 × 50 cm &nbsp; · &nbsp; <span id="code">W80-849</span></p>
+<div class="row">Quantity<div class="options"><button aria-label="Remove one" onclick="qty(-1)">−</button><span id="num" style="align-self:center;text-align:center">1</span><button aria-label="Add one" onclick="qty(1)">+</button></div></div>
+<button id="add" class="cta" onclick="addBag()"></button>
+<section role="status" id="msg"></section>
+<details><summary>Try an unavailable option</summary><label><input id="stock" type="checkbox" onchange="sync()">Simulate velvet selling out</label></details>
+
+<footer>UK product snapshot · 28 Dec 2026<br>Demo only. No orders or bookings.<a href="https://www.next.co.uk/style/su803941/w80849">View product</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),pick=(id,v)=>$(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===v)),say=s=>$('msg').textContent=s;
+let i=0,q=1;
+function tone(n){pick('sw',n);$('board').style.background=['#c8b99f','#49515b','#ac6751'][n];say(['Oat','Slate','Clay'][n]+' background selected.')}
+function selectItem(n){i=n;sync()}
+function qty(v){if(q+v<1||q+v>4)return say('Choose between 1 and 4 for this preview.');q+=v;sync()}
+function sync(){pick('fabrics',i);$('num').textContent=q;$('name').textContent=i?'Contrast pipe velvet':'Chenille stripe';$('code').textContent=i?'K80-111':'W80-849';document.querySelector('footer a').href='https://www.next.co.uk/style/'+(i?'su183972/k80111':'su803941/w80849');let out=i&&$('stock').checked;$('add').disabled=!!out;$('add').textContent=out?'Unavailable':'Add to demo bag · £'+q*(i?10:14);say(out?'Velvet is unavailable. Choose Original to keep your quantity and background.':$('name').textContent+' · '+q+' × 50 × 50 cm · £'+q*(i?10:14)+' before delivery')}
+function addBag(){say('Demo bag updated. '+$('name').textContent+' × '+q+' · £'+q*(i?10:14)+' before delivery.')}
+tone(0);sync()
+
+</script></html>

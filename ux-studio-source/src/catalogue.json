@@ -674,5 +674,53 @@
       "https://www.next.co.uk/edited/newneutrals-home",
       "https://www.next.co.uk/style/st541215/h13967"
     ]
+  },
+  {
+    "id": "sofa-colour-check",
+    "title": "Against my sofa",
+    "bucket": "Social landing & PDP",
+    "description": "Compare two real cushions against a choice of upholstery colours.",
+    "path": "/p/sofa-colour-check/",
+    "visible": false,
+    "featured": false,
+    "customerBenefit": "Compare texture and cost while keeping the original item.",
+    "businessBenefit": "Test fewer exits from social traffic.",
+    "risks": "Illustrative colours, no precise colour matching.",
+    "evidenceStatus": "Next UK product snapshot 28 December 2026. Simulated interactions.",
+    "sources": [
+      "https://www.next.co.uk/style/su803941/w80849"
+    ]
+  },
+  {
+    "id": "one-delivery-day",
+    "title": "One delivery day",
+    "bucket": "Checkout",
+    "description": "Compare the earliest arrivals, one day at home and collection.",
+    "path": "/p/one-delivery-day/",
+    "visible": false,
+    "featured": false,
+    "customerBenefit": "See the timing trade-off and estimated total before signing in.",
+    "businessBenefit": "Test fewer exits at the checkout boundary.",
+    "risks": "Simulated delivery, dates and slots. No reservation.",
+    "evidenceStatus": "Next UK product snapshot 28 December 2026. Simulated interactions.",
+    "sources": [
+      "https://www.next.co.uk/style/ST436745/409262"
+    ]
+  },
+  {
+    "id": "reiss-fitting-note",
+    "title": "Reiss · The fitting note",
+    "bucket": "Luxury",
+    "description": "Take a layering preference and two sizes to a personal shopping conversation.",
+    "path": "/p/reiss-fitting-note/",
+    "visible": false,
+    "featured": false,
+    "customerBenefit": "Check what to try before travelling.",
+    "businessBenefit": "Test more qualified personal shopping enquiries.",
+    "risks": "Demo sizes only. No booking or stock hold.",
+    "evidenceStatus": "Next UK product snapshot 28 December 2026. Simulated interactions.",
+    "sources": [
+      "https://www.reiss.com/style/su802162/h77212"
+    ]
   }
 ]

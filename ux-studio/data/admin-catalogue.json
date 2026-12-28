@@ -551,6 +551,30 @@
       "bucket": "Home inspiration",
       "description": "Compare guided chat and an editable visual shortlist. Style a room from a brief, an inspiration photo or a measured space.",
       "path": "/schoolwear-quickshop/ux-studio/p/homeware-inspiration-chat/"
+    },
+    {
+      "archiveReady": false,
+      "id": "sofa-colour-check",
+      "title": "Against my sofa",
+      "bucket": "Social landing & PDP",
+      "description": "Compare two real cushions against a choice of upholstery colours.",
+      "path": "/schoolwear-quickshop/ux-studio/p/sofa-colour-check/"
+    },
+    {
+      "archiveReady": false,
+      "id": "one-delivery-day",
+      "title": "One delivery day",
+      "bucket": "Checkout",
+      "description": "Compare the earliest arrivals, one day at home and collection.",
+      "path": "/schoolwear-quickshop/ux-studio/p/one-delivery-day/"
+    },
+    {
+      "archiveReady": false,
+      "id": "reiss-fitting-note",
+      "title": "Reiss · The fitting note",
+      "bucket": "Luxury",
+      "description": "Take a layering preference and two sizes to a personal shopping conversation.",
+      "path": "/schoolwear-quickshop/ux-studio/p/reiss-fitting-note/"
     }
   ]
 }
