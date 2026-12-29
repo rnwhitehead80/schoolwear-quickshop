@@ -1,0 +1,35 @@
+<!doctype html><html lang="en-GB" data-theme="Seasons"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Seasons · Compare with my bag</title>
+<link rel="stylesheet" href="../../assets/themes.css"><link rel="stylesheet" href="../../assets/seasons-fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:var(--grey-100);color:var(--text-primary);font:var(--global-body-1-font-size)/1.5 var(--global-body-1-font-family),sans-serif}main{margin:auto;max-width:520px;background:var(--background-paper);min-height:100vh;padding:0 20px 24px}header,footer,.row,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:63px;border-bottom:1px solid var(--grey-200)}header strong{font:500 23px var(--global-h1-font-family);letter-spacing:5px}h1,h2{font:var(--global-h1-font-weight) var(--global-h1-font-size)/1.4 var(--global-h1-font-family);margin:17px 0 10px}h2{font-size:var(--global-h2-font-size)}button,a{font:inherit;color:inherit;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;justify-content:center}button{border:1px solid var(--grey-400);background:var(--background-paper);padding:8px 12px;border-radius:var(--global-button-large-border-radius)}button[aria-pressed=true]{border:2px solid var(--primary-main);padding:7px 11px;background:var(--grey-100);font-weight:600}button.link{background:none;border:0;text-decoration:underline;padding:0}.cta{width:100%;background:var(--components-button-contained-primary-enabled-background-color);color:var(--components-button-contained-primary-enabled-contrast-text-color);font:var(--component-button-large-font-weight) var(--component-button-large-font-size) var(--component-button-large-font-family);letter-spacing:var(--component-button-large-letter-spacing);text-transform:var(--component-button-large-text-transform);border:none;margin:14px 0 6px;min-height:49px}.options{display:flex;gap:8px;flex-wrap:wrap}.options>*{flex:1;white-space:nowrap}img{display:block;object-fit:cover;max-width:100%}.panel,aside{background:var(--grey-100);padding:14px;margin-top:14px}footer{border-top:1px solid var(--grey-300);margin-top:20px;padding-top:14px}small,footer,aside{font-size:var(--global-body-2-font-size)}p{margin:8px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--interactive-focus-default-outline-color);outline-offset:2px}summary{cursor:pointer;padding:14px 0}.pair>*{width:calc(50% - 6px)}.product{display:flex;align-items:center;gap:14px;margin:12px 0}.product img{width:76px;height:92px}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-top:18px}.hero{width:calc(100% + 40px);max-width:none;margin:0 -20px;height:clamp(240px,41vh,440px);object-position:center 32%}section:empty{display:none}section{border-left:3px solid var(--primary-main);padding:8px 12px;margin:10px 0;background:var(--grey-100)}[hidden]{display:none!important}label{display:flex;align-items:center;min-height:46px}input{accent-color:var(--primary-main);width:20px;height:20px;margin:0 10px 0 0}
+</style>
+<main><header><img alt="Seasons" width="104" src="logo.svg"><small>UK &nbsp; / &nbsp; Demo</small><button class="link" onclick="location.reload()">Reset</button></header>
+<img class="hero" style="object-fit:contain" src="bag.webp" alt="Brown leather saddle bag with gold tone hardware">
+<div class="eyebrow">Polo Ralph Lauren &nbsp; / &nbsp; D97-410</div>
+<div class="row"><h1>Small leather saddle bag</h1><b>£465</b></div>
+<h2>Compare with a bag you own</h2>
+<p>Measure across the widest point and from base to top, excluding handles. Enter centimetres.</p>
+<div class="pair"><label style="display:block">Width<input type="number" id="width" value="28" min="1" max="100"></label><label style="display:block">Height<input type="number" id="height" value="18" min="1" max="100"></label></div>
+<style>input[type=number]{width:100%;font:inherit;border:1px solid var(--grey-400);padding:10px;height:46px}.shape{margin:auto;box-sizing:border-box;max-width:100%;border:2px solid var(--primary-main)}</style>
+<label><input id="sample" type="checkbox">Try illustrative dimensions only</label>
+<div id="overlay" hidden><aside>Example only · 24 × 16 cm. These are not the dimensions of this product.</aside><div class="pair" style="margin-top:18px;text-align:center"><div><div class="shape" id="mine"></div>Your bag</div><div><div class="shape" id="theirs" style="background:var(--grey-200)"></div>Example</div></div></div>
+<section role="status" id="msg"></section>
+<button class="cta" id="note">Prepare a product question</button>
+<p id="result" role="status"></p>
+
+<footer>UK product snapshot · 29 Dec 2026<br>Demo only. No orders or bookings.<a href="https://www.next.co.uk/seasons/style/sv163178/d97410">View product</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),pick=(id,v)=>$(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===v)),say=s=>$('msg').textContent=s;
+function draw(){
+ let w=$('width').valueAsNumber,h=$('height').valueAsNumber,ok=w>=1&&h>=1&&w<=100&&h<=100;
+ $('result').textContent='';$('note').disabled=!ok;$('overlay').hidden=!ok||!$('sample').checked;
+ if(!ok)return say('Enter both measurements between 1 and 100 cm.');
+ if(!$('sample').checked)return say('Verified dimensions are unavailable in this preview. Ask for measurements before deciding.');
+ let s=110/Math.max(w,h,24);
+ for(let [id,x,y] of [['mine',w,h],['theirs',24,16]])Object.assign($(id).style,{width:x*s+'px',height:y*s+'px'});
+ let delta=(a,p,m)=>a===0?'the same':Number(Math.abs(a).toFixed(2))+' cm '+(a>0?p:m);
+ say('Illustration only. Width is '+delta(24-w,'wider','narrower')+'. Height is '+delta(16-h,'taller','shorter')+'. Outer dimensions cannot confirm what fits inside.')
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);$('note').onclick=()=>{$('result').textContent='Could you confirm the width, height, depth and usable opening of D97-410? My current bag measures '+$('width').value+' × '+$('height').value+' cm. (Draft only, nothing sent.)'};draw()
+
+</script></html>

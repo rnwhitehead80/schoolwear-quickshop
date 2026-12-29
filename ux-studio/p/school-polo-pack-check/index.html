@@ -1,0 +1,36 @@
+<!doctype html><html lang="en-GB" data-theme="Next_Revision"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>School polos · Compare pack costs</title>
+<link rel="stylesheet" href="../../assets/themes.css"><link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:var(--grey-100);color:var(--text-primary);font:var(--global-body-1-font-size)/1.5 var(--global-body-1-font-family),sans-serif}main{margin:auto;max-width:520px;background:var(--background-paper);min-height:100vh;padding:0 20px 24px}header,footer,.row,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:63px;border-bottom:1px solid var(--grey-200)}header strong{font:500 23px var(--global-h1-font-family);letter-spacing:5px}h1,h2{font:var(--global-h1-font-weight) var(--global-h1-font-size)/1.4 var(--global-h1-font-family);margin:17px 0 10px}h2{font-size:var(--global-h2-font-size)}button,a{font:inherit;color:inherit;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;justify-content:center}button{border:1px solid var(--grey-400);background:var(--background-paper);padding:8px 12px;border-radius:var(--global-button-large-border-radius)}button[aria-pressed=true]{border:2px solid var(--primary-main);padding:7px 11px;background:var(--grey-100);font-weight:600}button.link{background:none;border:0;text-decoration:underline;padding:0}.cta{width:100%;background:var(--components-button-contained-primary-enabled-background-color);color:var(--components-button-contained-primary-enabled-contrast-text-color);font:var(--component-button-large-font-weight) var(--component-button-large-font-size) var(--component-button-large-font-family);letter-spacing:var(--component-button-large-letter-spacing);text-transform:var(--component-button-large-text-transform);border:none;margin:14px 0 6px;min-height:49px}.options{display:flex;gap:8px;flex-wrap:wrap}.options>*{flex:1;white-space:nowrap}img{display:block;object-fit:cover;max-width:100%}.panel,aside{background:var(--grey-100);padding:14px;margin-top:14px}footer{border-top:1px solid var(--grey-300);margin-top:20px;padding-top:14px}small,footer,aside{font-size:var(--global-body-2-font-size)}p{margin:8px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--interactive-focus-default-outline-color);outline-offset:2px}summary{cursor:pointer;padding:14px 0}.pair>*{width:calc(50% - 6px)}.product{display:flex;align-items:center;gap:14px;margin:12px 0}.product img{width:76px;height:92px}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-top:18px}.hero{width:calc(100% + 40px);max-width:none;margin:0 -20px;height:clamp(240px,41vh,440px);object-position:center 32%}section:empty{display:none}section{border-left:3px solid var(--primary-main);padding:8px 12px;margin:10px 0;background:var(--grey-100)}[hidden]{display:none!important}label{display:flex;align-items:center;min-height:46px}input{accent-color:var(--primary-main);width:20px;height:20px;margin:0 10px 0 0}
+</style>
+<main><header><img alt="Next" width="80" src="../../assets/optimisation-next-logo.svg"><small>UK &nbsp; / &nbsp; Demo</small><button class="link" onclick="location.reload()">Reset</button></header>
+<div class="eyebrow">Schoolwear &nbsp; / &nbsp; White polos</div>
+<h1>How many shirts do you need?</h1>
+<p>Compare whole packs for a budget of <b>under £20</b> before delivery.</p>
+<h2>Age in years</h2><div class="options" id="age"><button>6</button><button>7</button><button>11</button></div>
+<h2>Shirts needed</h2><div class="options" id="count"><button>2</button><button>4</button><button>5</button><button>6</button></div>
+<div class="pair" style="margin-top:20px"><img src="five.jpg" alt="White school polos, five pack"><img src="two2.jpg" alt="Regular fit white polos, two pack"></div>
+<div class="pair"><div><b>5 pack</b><p id="a"></p></div><div><b>2 pack · Regular fit</b><p id="b"></p></div></div>
+<section role="status" id="msg"></section>
+<button class="cta" id="add">Add to demo bag</button>
+<details><summary>How we compare packs</summary>We compare these two styles separately, rounding up to full packs. Styles may fit differently. No mixing or automatic substitution. Price snapshot only. Stock is simulated.<label><input type="checkbox" id="lost">Five-pack unavailable</label><a href="https://www.next.co.uk/style/st179394/250111">View the two-pack</a></details>
+
+<footer>UK product snapshot · 29 Dec 2026<br>Demo only. No orders or bookings.<a href="https://www.next.co.uk/style/su706222/631025">View product</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),pick=(id,v)=>$(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===v)),say=s=>$('msg').textContent=s;
+let age=1,count=2,choice;
+function draw(){
+ pick('age',age);pick('count',count);
+ let n=[2,4,5,6][count], list=[5,2].map((size,j)=>{
+ let price=[[15,19,23],[6,8,10]][j][age],qty=Math.ceil(n/size),total=price*qty,extra=size*qty-n,missing=!j&&$('lost').checked;
+ $(j?'b':'a').innerText=missing?'Unavailable':qty+' × £'+price+' = £'+total+'\n£'+(price/size).toFixed(2)+' per shirt\n'+(extra?extra+' spare':'Exact quantity');
+ return {total,missing,name:qty+' × '+size+' pack · age '+[6,7,11][age]+' · £'+total}
+ }).filter(x=>!x.missing).sort((a,b)=>a.total-b.total);
+ choice=list[0];let ok=choice.total<20;
+ say(ok?'Lowest cost shown · '+choice.name+'. £'+(20-choice.total)+' left before delivery.':'Neither option is available under £20. Lowest available total · £'+choice.total+'. Change the quantity or keep looking.');
+ $('add').disabled=!ok;$('add').textContent=ok?'Add to demo bag · £'+choice.total:'No match under £20'
+}
+for(let id of ['age','count'])$(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(id==='age')age=i;else count=i;draw()});
+$('lost').onchange=draw;$('add').onclick=()=>say('Demo bag updated · '+choice.name+' before delivery.');draw()
+
+</script></html>

@@ -575,6 +575,22 @@
       "bucket": "Luxury",
       "description": "Take a layering preference and two sizes to a personal shopping conversation.",
       "path": "/schoolwear-quickshop/ux-studio/p/reiss-fitting-note/"
+    },
+    {
+      "archiveReady": false,
+      "id": "school-polo-pack-check",
+      "title": "School polos · Compare pack costs",
+      "bucket": "Schoolwear",
+      "description": "Check two pack sizes against age, quantity and budget.",
+      "path": "/schoolwear-quickshop/ux-studio/p/school-polo-pack-check/"
+    },
+    {
+      "archiveReady": false,
+      "id": "seasons-my-bag-scale",
+      "title": "Seasons · Compare with my bag",
+      "bucket": "Luxury",
+      "description": "Compare a familiar bag with an illustrative silhouette or prepare a measurement enquiry.",
+      "path": "/schoolwear-quickshop/ux-studio/p/seasons-my-bag-scale/"
     }
   ]
 }

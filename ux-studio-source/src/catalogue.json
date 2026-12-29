@@ -722,5 +722,37 @@
     "sources": [
       "https://www.reiss.com/style/su802162/h77212"
     ]
+  },
+  {
+    "id": "school-polo-pack-check",
+    "title": "School polos · Compare pack costs",
+    "bucket": "Schoolwear",
+    "description": "Check two pack sizes against age, quantity and budget.",
+    "customerBenefit": "See full spend and spare shirts.",
+    "businessBenefit": "Test fewer abandoned budget searches.",
+    "risks": "Prices captured by age. Stock and bag simulated.",
+    "path": "/p/school-polo-pack-check/",
+    "visible": false,
+    "featured": false,
+    "evidenceStatus": "UK snapshot 29 December 2026. Prices captured by age. Stock and bag simulated.",
+    "sources": [
+      "https://www.next.co.uk/style/su706222/631025"
+    ]
+  },
+  {
+    "id": "seasons-my-bag-scale",
+    "title": "Seasons · Compare with my bag",
+    "bucket": "Luxury",
+    "description": "Compare a familiar bag with an illustrative silhouette or prepare a measurement enquiry.",
+    "customerBenefit": "Understand scale before purchasing.",
+    "businessBenefit": "Test fewer size-related returns.",
+    "risks": "Illustrative dimensions only. No capacity guarantee or enquiry sent.",
+    "path": "/p/seasons-my-bag-scale/",
+    "visible": false,
+    "featured": false,
+    "evidenceStatus": "UK snapshot 29 December 2026. Illustrative dimensions only. No capacity guarantee or enquiry sent.",
+    "sources": [
+      "https://www.next.co.uk/seasons/style/sv163178/d97410"
+    ]
   }
 ]
