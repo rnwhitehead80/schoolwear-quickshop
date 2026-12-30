@@ -789,5 +789,22 @@
       "https://www.next.co.uk/style/su670501/f77520",
       "https://www.next.co.uk/style/su670504/f77540"
     ]
+  },
+  {
+    "id": "homeware-variant-room-edit",
+    "title": "Homeware inspiration · A complete room edit",
+    "bucket": "Homeware / Sierra",
+    "description": "Keep room size, quantity and budget as hard requirements; compare exact variant totals and recover with explicit edits.",
+    "customerBenefit": "Know whether the full set meets the brief without manual arithmetic.",
+    "businessBenefit": "Test more qualifying complete sets and useful onward journeys.",
+    "risks": "Limited UK catalogue snapshot; stock, AI and bag simulated. No guarantee of price or fit.",
+    "path": "/p/homeware-variant-room-edit/",
+    "visible": false,
+    "featured": false,
+    "evidenceStatus": "UK catalogue snapshot · 30 December 2026; guided local calculation, no live AI or stock.",
+    "sources": [
+      "https://www.next.co.uk/style/su220889/939174",
+      "https://www.next.co.uk/style/sv003145/g85756"
+    ]
   }
 ]

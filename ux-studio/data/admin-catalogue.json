@@ -607,6 +607,14 @@
       "bucket": "Luxury",
       "description": "Review jacket and trouser sizes and lengths together before adding.",
       "path": "/schoolwear-quickshop/ux-studio/p/reiss-complete-suit-check/"
+    },
+    {
+      "archiveReady": false,
+      "id": "homeware-variant-room-edit",
+      "title": "Homeware inspiration · A complete room edit",
+      "bucket": "Homeware / Sierra",
+      "description": "Keep room size, quantity and budget as hard requirements; compare exact variant totals and recover with explicit edits.",
+      "path": "/schoolwear-quickshop/ux-studio/p/homeware-variant-room-edit/"
     }
   ]
 }
