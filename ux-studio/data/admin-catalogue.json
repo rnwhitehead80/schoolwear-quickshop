@@ -591,6 +591,22 @@
       "bucket": "Luxury",
       "description": "Compare a familiar bag with an illustrative silhouette or prepare a measurement enquiry.",
       "path": "/schoolwear-quickshop/ux-studio/p/seasons-my-bag-scale/"
+    },
+    {
+      "archiveReady": false,
+      "id": "bedding-depth-check",
+      "title": "Fitted sheets · Fit around your topper",
+      "bucket": "Fit / Style",
+      "description": "PDP size-guide tray with depth check and genuine sheet alternatives.",
+      "path": "/schoolwear-quickshop/ux-studio/p/bedding-depth-check/"
+    },
+    {
+      "archiveReady": false,
+      "id": "reiss-complete-suit-check",
+      "title": "Reiss · Complete suit availability",
+      "bucket": "Luxury",
+      "description": "Review jacket and trouser sizes and lengths together before adding.",
+      "path": "/schoolwear-quickshop/ux-studio/p/reiss-complete-suit-check/"
     }
   ]
 }

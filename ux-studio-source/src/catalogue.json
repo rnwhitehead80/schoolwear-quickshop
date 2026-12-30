@@ -754,5 +754,40 @@
     "sources": [
       "https://www.next.co.uk/seasons/style/sv163178/d97410"
     ]
+  },
+  {
+    "id": "bedding-depth-check",
+    "title": "Fitted sheets · Fit around your topper",
+    "bucket": "Fit / Style",
+    "description": "PDP size-guide tray with depth check and genuine sheet alternatives.",
+    "customerBenefit": "Choose a sheet that accommodates the measured mattress and topper.",
+    "businessBenefit": "Test better qualified additions and fewer depth-related returns.",
+    "risks": "Catalogue snapshot; variant stock not checked. No fit guarantee.",
+    "path": "/p/bedding-depth-check/",
+    "visible": false,
+    "featured": false,
+    "evidenceStatus": "UK snapshot 30 December 2026. Catalogue snapshot; variant stock not checked. No fit guarantee.",
+    "sources": [
+      "https://www.next.co.uk/style/st560538/ay5115",
+      "https://www.next.co.uk/style/st560538/f47902",
+      "https://www.next.co.uk/style/su164523/e93400"
+    ]
+  },
+  {
+    "id": "reiss-complete-suit-check",
+    "title": "Reiss · Complete suit availability",
+    "bucket": "Luxury",
+    "description": "Review jacket and trouser sizes and lengths together before adding.",
+    "customerBenefit": "See the full look, selected sizes and unavailable-piece recovery.",
+    "businessBenefit": "Test more completed suit purchases.",
+    "risks": "Simulated variant availability and bag. Next GB product snapshot; confirm Reiss prices and inventory.",
+    "path": "/p/reiss-complete-suit-check/",
+    "visible": false,
+    "featured": false,
+    "evidenceStatus": "UK snapshot 30 December 2026. Simulated variant availability and bag. Next GB product snapshot; confirm Reiss prices and inventory.",
+    "sources": [
+      "https://www.next.co.uk/style/su670501/f77520",
+      "https://www.next.co.uk/style/su670504/f77540"
+    ]
   }
 ]
